@@ -99,7 +99,7 @@ gemini/
 
 ## 📚 5. Документация проекта
 
-- 📊 [docs/BUSINESS_PROCESSES.md](docs/BUSINESS_PROCESSES.md) - Моделирование и анализ бизнес-процессов (IDEF0, BPMN 2.0, RACI, WMS).
+- 📊 [docs/BUSINESS_PROCESSES.md](docs/BUSINESS_PROCESSES.md) - Моделирование и анализ бизнес-процессов (цепочка заказа, WMS, роли).
 - 📄 [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) - Исчерпывающая спецификация всех эндпоинтов REST API, форматов JSON и ролей доступа.
 - 📄 [docs/DEPLOY_AND_BACKUP.md](docs/DEPLOY_AND_BACKUP.md) - Инструкция по сетевой настройке, установке в локальной сети, бэкапу SQLite WAL и аварийному восстановлению.
 - ☁️ [docs/DEPLOY_RENDER_RAILWAY.md](docs/DEPLOY_RENDER_RAILWAY.md) - Пошаговое руководство по облачному деплою 24/7 на Render.com и Railway.app с постоянным диском для базы данных.
