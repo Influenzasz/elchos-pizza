@@ -87,6 +87,12 @@ namespace PizzaSystem
                 pgConnStr = envPgUrl;
                 dbProvider = "PostgreSQL";
             }
+            else if (!string.IsNullOrEmpty(envDb) ||
+                     !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("RENDER")) ||
+                     Environment.OSVersion.Platform == PlatformID.Unix)
+            {
+                dbProvider = "SQLite";
+            }
 
             IDatabase db = null;
             try
