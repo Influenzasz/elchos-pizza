@@ -1,0 +1,1707 @@
+/* Elcho's Pizza - Shared UI System (Material You 4-Theme Palette + Sonner + cmdk) */
+:root, [data-theme="obsidian"], [data-theme="dark"] {
+  --ui-bg: #0D0F14;
+  --ui-fg: #F1F5F9;
+  --ui-card: #161A22;
+  --ui-muted: #1E2430;
+  --ui-muted-fg: #94A3B8;
+  --ui-border: rgba(255, 255, 255, 0.10);
+  --ui-primary: #FF7849;
+  --ui-primary-hover: #EA580C;
+  --ui-img-bg: transparent;
+}
+
+[data-theme="cyber"] {
+  --ui-bg: #0B101B;
+  --ui-fg: #F1F5F9;
+  --ui-card: #131B2E;
+  --ui-muted: #1B2742;
+  --ui-muted-fg: #94A3B8;
+  --ui-border: rgba(77, 232, 224, 0.18);
+  --ui-primary: #22D3EE;
+  --ui-primary-hover: #06B6D4;
+  --ui-img-bg: transparent;
+}
+
+[data-theme="porcelain"], [data-theme="gray"] {
+  --ui-bg: #F6F4F0;
+  --ui-fg: #18181B;
+  --ui-card: #FFFFFF;
+  --ui-muted: #ECE8E1;
+  --ui-muted-fg: #52525B;
+  --ui-border: #E2DDD5;
+  --ui-primary: #D4451A;
+  --ui-primary-hover: #B83710;
+  --ui-img-bg: transparent;
+}
+
+[data-theme="sage"] {
+  --ui-bg: #EFF3F0;
+  --ui-fg: #13221C;
+  --ui-card: #FFFFFF;
+  --ui-muted: #E3EAE5;
+  --ui-muted-fg: #4B6056;
+  --ui-border: #D2DDD6;
+  --ui-primary: #1B6B50;
+  --ui-primary-hover: #14533E;
+  --ui-img-bg: transparent;
+}
+
+/* Material You 4-Theme Floating Swatches (matching index.html) */
+.ui-m3-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  background: var(--ui-card);
+  border: 1.5px solid var(--ui-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(12px);
+}
+.ui-m3-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.ui-m3-swatch:hover {
+  transform: scale(1.12);
+}
+.ui-m3-swatch.active {
+  border-color: var(--ui-fg);
+  box-shadow: 0 0 0 2px var(--ui-card), 0 0 0 4px var(--ui-primary);
+  transform: scale(1.08);
+}
+
+body.ui-themed,
+body.ui-themed .header,
+body.ui-themed .category-bar,
+body.ui-themed .product-card,
+body.ui-themed .cart-drawer,
+body.ui-themed .modal-content,
+body.ui-themed .nav-pill,
+body.ui-themed .cat-btn,
+body.ui-themed .cat-pill,
+body.ui-themed .btn-select {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+}
+
+body.ui-themed {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+}
+
+/* Компактный Hero-баннер на обычном фоне системной темы */
+body.ui-themed .hero,
+body.ui-themed .hero-banner,
+body.ui-themed .hero-section {
+  background: var(--ui-bg) !important;
+  background-color: var(--ui-bg) !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+  padding: 18px 20px 16px !important;
+  min-height: auto !important;
+}
+
+body.ui-themed .hero-float-pizza,
+body.ui-themed .loyalty-section::before,
+body.ui-themed section.hero-section::before {
+  display: none !important;
+  background: none !important;
+}
+
+body.ui-themed .hero-eyebrow {
+  padding: 4px 12px !important;
+  font-size: 0.72rem !important;
+  margin-bottom: 8px !important;
+  background: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-primary) !important;
+}
+
+body.ui-themed .hero h1,
+body.ui-themed .hero-title,
+body.ui-themed .hero-headline {
+  font-size: clamp(1.55rem, 3.5vw, 2.25rem) !important;
+  line-height: 1.08 !important;
+  margin-bottom: 6px !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: var(--ui-fg) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .hero p,
+body.ui-themed .hero-subtitle,
+body.ui-themed .hero-sub {
+  font-size: 0.88rem !important;
+  line-height: 1.35 !important;
+  margin-bottom: 12px !important;
+  max-width: 640px !important;
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .hero-features,
+body.ui-themed .hero-perks,
+body.ui-themed .hero-badges {
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+body.ui-themed .hero-feature,
+body.ui-themed .hero-perk,
+body.ui-themed .promo-badge-card {
+  padding: 9px 14px !important;
+  min-width: 170px !important;
+  border-radius: 12px !important;
+  background: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .promo-badge-card .badge-title {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .promo-badge-card .badge-desc {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .promo-badge-card .badge-icon {
+  font-size: 1.25rem !important;
+  margin-bottom: 2px !important;
+}
+
+body.ui-themed .promo-chips {
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+body.ui-themed .promo-chip {
+  padding: 5px 14px !important;
+  font-size: 0.78rem !important;
+  background: var(--ui-card) !important;
+  border-color: var(--ui-primary) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .hero-countdown {
+  padding: 6px 16px !important;
+  border-radius: 10px !important;
+  background: var(--ui-card) !important;
+  border: 1px solid var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .hero-countdown .cd-num,
+body.ui-themed .hero-countdown .cd-sep {
+  font-size: 1.2rem !important;
+  min-width: 26px !important;
+  color: var(--ui-primary) !important;
+}
+
+body.ui-themed .hero-countdown .cd-label {
+  color: var(--ui-muted-fg) !important;
+}
+
+/* На светлых темах (Porcelain / Sage) растворяем белый фон пиццы в фоне карточки */
+html[data-theme="porcelain"] body.ui-themed .product-img-wrap,
+html[data-theme="sage"] body.ui-themed .product-img-wrap,
+html[data-theme="porcelain"] body.ui-themed .kiosk-prod-img-wrap,
+html[data-theme="sage"] body.ui-themed .kiosk-prod-img-wrap {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .product-img-wrap img,
+html[data-theme="sage"] body.ui-themed .product-img-wrap img,
+html[data-theme="porcelain"] body.ui-themed .product-img,
+html[data-theme="sage"] body.ui-themed .product-img,
+html[data-theme="porcelain"] body.ui-themed .kiosk-prod-img,
+html[data-theme="sage"] body.ui-themed .kiosk-prod-img {
+  mix-blend-mode: multiply !important;
+}
+
+/* Универсальное покрытие всех 7 модулей (index, pos, kitchen, board, kiosk, courier, admin) */
+body.ui-themed .header,
+body.ui-themed header,
+body.ui-themed nav,
+body.ui-themed aside,
+body.ui-themed .sidebar,
+body.ui-themed .category-bar,
+body.ui-themed .categories-bar,
+body.ui-themed .topbar,
+body.ui-themed .pos-header,
+body.ui-themed .kds-header,
+body.ui-themed .admin-header,
+body.ui-themed .board-header {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+/* Все тексты и цены */
+body.ui-themed,
+body.ui-themed p,
+body.ui-themed span,
+body.ui-themed label,
+body.ui-themed td,
+body.ui-themed th,
+body.ui-themed li,
+body.ui-themed a,
+body.ui-themed .logo-text,
+body.ui-themed .section-title,
+body.ui-themed .product-title,
+body.ui-themed .product-price,
+body.ui-themed .price,
+body.ui-themed .card-price,
+body.ui-themed .product-footer,
+body.ui-themed h1,
+body.ui-themed h2,
+body.ui-themed h3,
+body.ui-themed h4,
+body.ui-themed strong {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .product-desc,
+body.ui-themed .logo-sub,
+body.ui-themed .section-count,
+body.ui-themed .text-muted,
+body.ui-themed small {
+  color: var(--ui-muted-fg) !important;
+}
+
+/* Все кнопки, вкладки, пилюли */
+body.ui-themed .nav-pill,
+body.ui-themed .cat-btn,
+body.ui-themed .cat-pill,
+body.ui-themed .size-btn,
+body.ui-themed .btn-outline,
+body.ui-themed .btn-secondary,
+body.ui-themed .btn-select,
+body.ui-themed .header-btn,
+body.ui-themed .tab-btn,
+body.ui-themed .filter-btn {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .btn-select:hover,
+body.ui-themed .nav-pill.active,
+body.ui-themed .cat-btn.active,
+body.ui-themed .cat-pill.active,
+body.ui-themed .size-btn.active,
+body.ui-themed .tab-btn.active,
+body.ui-themed .filter-btn.active {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+/* Все карточки, панели, POS, KDS, Табло, Курьер, Админка */
+body.ui-themed .product-card,
+body.ui-themed .cart-drawer,
+body.ui-themed .cart-panel,
+body.ui-themed .pos-cart,
+body.ui-themed .pos-sidebar,
+body.ui-themed .modal-content,
+body.ui-themed .modal-box,
+body.ui-themed .card,
+body.ui-themed .panel,
+body.ui-themed .box,
+body.ui-themed .stat-card,
+body.ui-themed .kpi-card,
+body.ui-themed .kds-card,
+body.ui-themed .order-card,
+body.ui-themed .courier-card,
+body.ui-themed .board-col,
+body.ui-themed .board-column,
+body.ui-themed .admin-section,
+body.ui-themed .ui-card {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed table,
+body.ui-themed th,
+body.ui-themed td {
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed th {
+  background-color: var(--ui-muted) !important;
+}
+
+body.ui-themed input,
+body.ui-themed select,
+body.ui-themed textarea {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+/* Возвращаем кнопки категорий в шапку и скрываем только дублирующую нижнюю полосу */
+body.ui-themed .category-bar-sticky {
+  display: none !important;
+}
+
+body.ui-themed header.main-header .header-container {
+  max-width: 1520px !important;
+  padding: 8px 16px !important;
+  gap: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+body.ui-themed .logo-box {
+  flex-shrink: 0 !important;
+  gap: 8px !important;
+}
+
+body.ui-themed .logo-icon {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 1.25rem !important;
+}
+
+body.ui-themed .logo-text h1 {
+  font-size: 1.05rem !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+
+body.ui-themed .logo-text span {
+  font-size: 0.62rem !important;
+  white-space: nowrap !important;
+}
+
+body.ui-themed header.main-header nav.category-nav,
+body.ui-themed #categoryNav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: safe center !important;
+  gap: 5px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 4px !important;
+}
+
+body.ui-themed #categoryNav::-webkit-scrollbar {
+  display: none !important;
+}
+
+body.ui-themed .category-btn {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+  border-radius: 9999px !important;
+}
+
+body.ui-themed .section-header {
+  border-bottom-color: var(--ui-border) !important;
+}
+
+body.ui-themed .header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+body.ui-themed .header-actions > * {
+  padding: 6px 10px !important;
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1180px) {
+  body.ui-themed header.main-header .header-container {
+    flex-wrap: wrap !important;
+  }
+  body.ui-themed #categoryNav {
+    order: 3 !important;
+    width: 100% !important;
+    flex-basis: 100% !important;
+    padding-top: 4px !important;
+  }
+}
+
+body.ui-themed .category-btn.active,
+body.ui-themed .category-btn:hover {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+/* Фото товаров: чистая белая рамка-подложка, чтобы ни одно фото не обрезалось */
+body.ui-themed .product-img-wrap {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 10px 10px 0 !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  height: 195px !important;
+  min-height: 195px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+body.ui-themed .product-img-wrap img,
+body.ui-themed .product-img {
+  position: static !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+
+body.ui-themed .product-card:hover .product-img {
+  transform: scale(1.06) rotate(1.5deg) !important;
+}
+
+.ui-img-frame {
+  background-color: var(--ui-img-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-img-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Magic UI Shimmer */
+@keyframes uiShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.ui-shimmer-btn {
+  background: linear-gradient(110deg, #EA580C 0%, #FB923C 45%, #FED7AA 50%, #FB923C 55%, #EA580C 100%);
+  background-size: 200% 100%;
+  animation: uiShimmer 3s infinite linear;
+  color: #FFFFFF !important;
+}
+
+/* Sonner Toast */
+@keyframes uiToastIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#ui-sonner-container {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+}
+
+.ui-sonner-toast {
+  animation: uiToastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  background-color: var(--ui-card);
+  color: var(--ui-fg);
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Floating Theme Switcher */
+.ui-theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--ui-muted);
+  border: 1px solid var(--ui-border);
+  font-size: 12px;
+}
+
+.ui-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted-fg);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.ui-theme-btn.active {
+  background-color: var(--ui-card);
+  color: var(--ui-fg);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* cmdk Modal */
+#ui-cmdk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 96px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+#ui-cmdk-modal.open {
+  display: flex;
+}
+
+.ui-cmdk-box {
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--ui-card);
+  color: var(--ui-fg);
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* Гарантированный контраст текста на Серой и Чёрной темах */
+body.ui-themed .product-price,
+body.ui-themed .price,
+body.ui-themed [class*="price"] {
+  color: var(--ui-fg) !important;
+  font-weight: 700 !important;
+}
+
+body.ui-themed .btn-primary,
+body.ui-themed .btn-checkout,
+body.ui-themed .btn-order,
+body.ui-themed .btn-pay,
+body.ui-themed .cat-btn.active,
+body.ui-themed .cat-pill.active,
+body.ui-themed .nav-pill.active,
+body.ui-themed .size-btn.active,
+body.ui-themed .dough-btn.active {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .btn-select,
+body.ui-themed .size-btn,
+body.ui-themed .dough-btn {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .btn-select:hover {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .hero,
+body.ui-themed .hero * ,
+body.ui-themed .hero-banner,
+body.ui-themed .hero-banner * {
+  color: #FFFFFF !important;
+}
+
+body.ui-themed input::placeholder,
+body.ui-themed textarea::placeholder {
+  color: var(--ui-muted-fg) !important;
+  opacity: 0.85 !important;
+}
+
+body.ui-themed select,
+body.ui-themed option {
+  background-color: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+}
+
+/* Полная адаптация шапки, кнопок действий и секций под Серую и Чёрную темы */
+body.ui-themed .main-header {
+  background-color: var(--ui-card) !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+  backdrop-filter: none !important;
+}
+
+body.ui-themed .top-bar,
+body.ui-themed .defense-bar {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .defense-pill {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .defense-pill.active,
+body.ui-themed .defense-pill:hover {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .history-btn,
+body.ui-themed .user-btn {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .history-btn:hover,
+body.ui-themed .user-btn:hover {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .btn-add {
+  background: var(--ui-muted) !important;
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .btn-add:hover {
+  background: var(--ui-primary) !important;
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .product-footer {
+  border-top: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .segmented-control {
+  background-color: var(--ui-muted) !important;
+}
+
+body.ui-themed .segment-btn {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .segment-btn.active {
+  background-color: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .card-qty-selector {
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .card-qty-selector button {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .card-qty-selector .qty-val {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .features-section,
+body.ui-themed .how-section,
+body.ui-themed .site-footer {
+  background-color: var(--ui-bg) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .review-card-modern {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .feature-text h4,
+body.ui-themed .how-step h4,
+body.ui-themed .reviews-header h3 {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .feature-text p,
+body.ui-themed .how-step p,
+body.ui-themed .reviews-header p {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .loyalty-section,
+body.ui-themed .loyalty-section * {
+  color: #FFFFFF !important;
+}
+
+body.ui-themed .loyalty-section .ls-num {
+  color: var(--ui-primary) !important;
+}
+
+body.ui-themed .skeleton {
+  background-color: var(--ui-muted) !important;
+}
+
+/* Модальные окна, корзина, конструктор пиццы и трекер заказа */
+body.ui-themed .modal-window,
+body.ui-themed .modal-header,
+body.ui-themed .modal-body,
+body.ui-themed .modal-footer {
+  background-color: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .btn-close {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .btn-close:hover {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+
+body.ui-themed .cart-drawer,
+body.ui-themed .cart-header,
+body.ui-themed .cart-body,
+body.ui-themed .cart-footer {
+  background-color: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .cart-item {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .cart-item-title,
+body.ui-themed .cart-item-price,
+body.ui-themed .cart-footer span,
+body.ui-themed .cart-footer strong {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .cart-item-meta {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .cart-item-qty {
+  background-color: var(--ui-card) !important;
+  border: 1px solid var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .cart-item-qty button {
+  background-color: transparent !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .pizza-preview-wrap {
+  background: var(--ui-muted) !important;
+  border: 1.5px dashed var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .pizza-preview-img {
+  background: #FFFFFF !important;
+  border-radius: 16px !important;
+  padding: 10px !important;
+}
+
+body.ui-themed .topping-chip {
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .topping-chip:hover {
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .topping-chip.active {
+  background-color: rgba(234, 88, 12, 0.18) !important;
+  border-color: var(--ui-primary) !important;
+  color: var(--ui-fg) !important;
+}
+
+/* Трекер заказа: переопределение inline-стилей светлых карточек */
+body.ui-themed #trackerSearchBox,
+body.ui-themed #trackerModal .modal-body > div[style*="#F8FAFC"],
+body.ui-themed #trackerModal .modal-body > div[style*="#fff"],
+body.ui-themed #trackerModal .modal-body > div[style*="#FFF"],
+body.ui-themed #trackerModal .modal-body > div[style*="white"] {
+  background: var(--ui-muted) !important;
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed #trackerModal .modal-body > div[style*="#FFF7ED"],
+body.ui-themed #trackerModal .modal-body > div[style*="#FFEDD5"],
+body.ui-themed #trackerModal .modal-body > div[style*="linear-gradient"] {
+  background: rgba(234, 88, 12, 0.14) !important;
+  border-color: rgba(234, 88, 12, 0.4) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed #trackerModal .modal-body > div[style*="#FFF7ED"] div[style*="#fff"],
+body.ui-themed #trackerModal .modal-body > div[style*="#FFF7ED"] div[style*="white"],
+body.ui-themed #trackerModal .modal-body > div[style*="linear-gradient"] div[style*="#fff"],
+body.ui-themed #trackerModal .modal-body > div[style*="linear-gradient"] div[style*="white"] {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed #trackerModal .modal-body label,
+body.ui-themed #trackerModal .modal-body p,
+body.ui-themed #trackerModal .modal-body div:not(.badge),
+body.ui-themed #trackerModal .tracker-step {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed #trackerTypeBadge {
+  background: rgba(234, 88, 12, 0.2) !important;
+  color: var(--ui-primary) !important;
+}
+
+body.ui-themed .tracker-icon {
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   КИОСК ЗАЛА (kiosk.html)
+   ═══════════════════════════════════════════════════════════════ */
+body.ui-themed .kiosk-header,
+body.ui-themed .kiosk-cats-nav,
+body.ui-themed .kiosk-bottom-bar {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kiosk-products-area {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+  padding: 16px !important;
+  gap: 14px !important;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)) !important;
+  grid-auto-rows: max-content !important;
+}
+
+body.ui-themed .kiosk-brand-title,
+body.ui-themed .kiosk-prod-title,
+body.ui-themed .kiosk-prod-price,
+body.ui-themed .kiosk-total-price {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kiosk-prod-title {
+  font-size: 0.96rem !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2px !important;
+}
+
+body.ui-themed .kiosk-prod-price {
+  font-size: 1.15rem !important;
+  white-space: nowrap !important;
+}
+
+body.ui-themed .kiosk-brand-sub,
+body.ui-themed .kiosk-prod-meta,
+body.ui-themed .kiosk-cart-count-label {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .kiosk-prod-meta {
+  font-size: 0.76rem !important;
+  margin-bottom: 8px !important;
+}
+
+body.ui-themed .kiosk-cat-card {
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kiosk-cat-name {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kiosk-cat-card.active,
+body.ui-themed .kiosk-cat-card:hover {
+  background: var(--ui-primary) !important;
+  background-color: var(--ui-primary) !important;
+  border-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+
+body.ui-themed .kiosk-cat-card.active .kiosk-cat-name,
+body.ui-themed .kiosk-cat-card:hover .kiosk-cat-name {
+  color: #FFFFFF !important;
+}
+
+body.ui-themed .kiosk-prod-card {
+  background: var(--ui-card) !important;
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px !important;
+  border-radius: 16px !important;
+  overflow: visible !important;
+}
+
+body.ui-themed .kiosk-prod-img-wrap {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  height: 125px !important;
+  min-height: 125px !important;
+  margin-bottom: 8px !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body.ui-themed .kiosk-prod-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 113px !important;
+  object-fit: contain !important;
+}
+
+body.ui-themed .kiosk-pill-cancel {
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #F87171 !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+
+body.ui-themed .kiosk-prod-footer {
+  border-top-color: var(--ui-border) !important;
+  padding-top: 8px !important;
+  gap: 6px !important;
+}
+
+body.ui-themed .kiosk-btn-add,
+body.ui-themed .kiosk-pill-exit {
+  background: var(--ui-muted) !important;
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .kiosk-btn-add {
+  padding: 6px 12px !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap !important;
+}
+
+body.ui-themed .kiosk-prod-card:hover .kiosk-btn-add {
+  background: var(--ui-primary) !important;
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+body.ui-themed .kiosk-type-wrap {
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .kiosk-type-btn {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .kiosk-type-btn.active {
+  background-color: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ПАНЕЛЬ УПРАВЛЕНИЯ (admin.html)
+   ═══════════════════════════════════════════════════════════════ */
+body.ui-themed .admin-sidebar {
+  background-color: var(--ui-card) !important;
+  border-right: 1px solid var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .admin-main,
+body.ui-themed .admin-content {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .admin-topbar {
+  background-color: var(--ui-card) !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .topbar-title,
+body.ui-themed .kpi-val,
+body.ui-themed .table-card,
+body.ui-themed .table-card-head {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .topbar-subtitle,
+body.ui-themed .kpi-lbl,
+body.ui-themed .sidebar-section-title {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .topbar-clock,
+body.ui-themed .btn-refresh,
+body.ui-themed .sidebar-quick-link,
+body.ui-themed .sidebar-toggle {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .sidebar-nav-item {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .sidebar-nav-item.active,
+body.ui-themed .sidebar-nav-item:hover {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .table-card,
+body.ui-themed .table-card-head {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .kpi-icon {
+  background-color: var(--ui-muted) !important;
+}
+
+body.ui-themed .kpi-trend.up {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #10B981 !important;
+}
+
+body.ui-themed .kpi-trend.down {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  color: #EF4444 !important;
+}
+
+body.ui-themed .kpi-trend.neutral {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .spark-bar:not(.active),
+body.ui-themed .stock-bar-track {
+  background-color: var(--ui-muted) !important;
+}
+
+body.ui-themed .status-created { background: rgba(148, 163, 184, 0.2) !important; color: var(--ui-fg) !important; }
+body.ui-themed .status-cooking { background: rgba(59, 130, 246, 0.2) !important; color: #60A5FA !important; }
+body.ui-themed .status-oven { background: rgba(245, 158, 11, 0.2) !important; color: #FBBF24 !important; }
+body.ui-themed .status-ready { background: rgba(16, 185, 129, 0.2) !important; color: #34D399 !important; }
+body.ui-themed .status-ontheway { background: rgba(249, 115, 22, 0.2) !important; color: #FB923C !important; }
+body.ui-themed .status-delivered { background: rgba(34, 197, 94, 0.2) !important; color: #4ADE80 !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   КУХНЯ KDS (kitchen.html)
+   ═══════════════════════════════════════════════════════════════ */
+body.ui-themed .kds-body,
+body.ui-themed .kds-cards-list {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kds-header,
+body.ui-themed .kds-stats-bar,
+body.ui-themed .kds-column,
+body.ui-themed .kds-order-card {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kds-item-row,
+body.ui-themed .kds-ord-type,
+body.ui-themed .kds-timer,
+body.ui-themed .kds-sound-btn,
+body.ui-themed .kds-progress-wrap {
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kds-title,
+body.ui-themed .kds-ord-num,
+body.ui-themed .kds-item-title,
+body.ui-themed .kds-col-header {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .kds-stat-label,
+body.ui-themed .kds-item-sub {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .kds-btn-action.btn-work,
+body.ui-themed .kds-btn-action.btn-ready {
+  color: #FFFFFF !important;
+}
+
+body.ui-themed .kds-btn-action.btn-oven {
+  color: #111827 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   КАССА POS (pos.html)
+   ═══════════════════════════════════════════════════════════════ */
+body.ui-themed .pos-container,
+body.ui-themed .pos-main,
+body.ui-themed .pos-grid {
+  background-color: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .pos-header,
+body.ui-themed .pos-sidebar,
+body.ui-themed .pos-card,
+body.ui-themed .pos-bill-header,
+body.ui-themed .pos-bill-footer {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .pos-bill-item,
+body.ui-themed .pos-cat-btn,
+body.ui-themed .pos-type-btn,
+body.ui-themed .pos-pay-method-btn,
+body.ui-themed .pos-shortcut-pill,
+body.ui-themed .pos-change-block,
+body.ui-themed .pos-report-btn {
+  background-color: var(--ui-muted) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .pos-cat-btn.active,
+body.ui-themed .pos-type-btn.active,
+body.ui-themed .pos-pay-method-btn.active {
+  background-color: var(--ui-primary) !important;
+  border-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+
+body.ui-themed .pos-card-title,
+body.ui-themed .pos-card-price,
+body.ui-themed .pos-item-name,
+body.ui-themed .pos-item-price,
+body.ui-themed .pos-clock {
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .pos-item-meta,
+body.ui-themed .pos-shift-timer {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .pos-category-bar,
+body.ui-themed .pos-hotkeys-legend {
+  background-color: var(--ui-card) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .pos-card-img-wrap {
+  height: auto !important;
+  background-color: var(--ui-card) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 6px 6px 0 !important;
+}
+
+body.ui-themed .pos-card-img {
+  width: 100% !important;
+  height: 105px !important;
+  object-fit: contain !important;
+  background-color: #FFFFFF !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .pos-card-img,
+html[data-theme="sage"] body.ui-themed .pos-card-img {
+  background-color: transparent !important;
+  mix-blend-mode: multiply !important;
+}
+
+body.ui-themed .pos-card-img-overlay {
+  position: static !important;
+  background: transparent !important;
+  padding: 6px 4px 2px !important;
+}
+
+body.ui-themed .pos-card-img-title {
+  color: var(--ui-fg) !important;
+  font-size: 0.82rem !important;
+}
+
+body.ui-themed .pos-card-add-btn {
+  background-color: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .pos-card:hover .pos-card-add-btn {
+  background-color: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-primary) !important;
+}
+
+/* =====================================================
+   COURIER (courier.html)
+   ===================================================== */
+
+body.ui-themed .courier-phone-frame,
+body.ui-themed .courier-orders-container {
+  background: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+}
+
+body.ui-themed .courier-header {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-bottom: 1px solid var(--ui-border) !important;
+}
+
+body.ui-themed .courier-shift-stats {
+  background: var(--ui-border) !important;
+}
+
+body.ui-themed .courier-stat-cell,
+body.ui-themed .courier-order-card {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+body.ui-themed .courier-stat-cell .stat-lbl,
+body.ui-themed .courier-section-head {
+  color: var(--ui-muted-fg) !important;
+}
+
+body.ui-themed .courier-addr-box,
+body.ui-themed .courier-btn-map {
+  background: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+
+
+/* Fix POS Shift Modal contrast on Gray & Dark themes */
+body.ui-themed #shiftModal .modal-window {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+body.ui-themed #shiftModal .modal-header,
+body.ui-themed #shiftModal .modal-footer {
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed #shiftModalBody > div {
+  background: var(--ui-muted) !important;
+  border: 1px solid var(--ui-border) !important;
+  color: var(--ui-fg) !important;
+}
+body.ui-themed #shiftModalBody h4,
+body.ui-themed #shiftModalBody strong,
+body.ui-themed #shiftModalBody label {
+  color: var(--ui-fg) !important;
+}
+body.ui-themed #shiftModalBody p,
+body.ui-themed #shiftModalBody span {
+  color: var(--ui-muted-fg) !important;
+}
+body.ui-themed #shiftModalBody input.form-control {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+
+/* =====================================================
+   KIOSK (kiosk.html) — Material You 4-Theme Sync
+   ===================================================== */
+body.ui-themed .kiosk-body,
+body.ui-themed .kiosk-products-wrap {
+  background: var(--ui-bg) !important;
+  color: var(--ui-fg) !important;
+}
+body.ui-themed .kiosk-header,
+body.ui-themed .kiosk-cats-nav,
+body.ui-themed .kiosk-cart-panel,
+body.ui-themed .kiosk-cart-footer,
+body.ui-themed .kiosk-prod-card,
+body.ui-themed .modal-window {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed .kiosk-cat-card,
+body.ui-themed .kiosk-cart-item,
+body.ui-themed .kiosk-type-wrap,
+body.ui-themed .cfg-hero,
+body.ui-themed .cfg-opt-btn,
+body.ui-themed .upsell-card,
+body.ui-themed .pay-method-card,
+body.ui-themed .pay-step-pill,
+body.ui-themed .kiosk-receipt-mini {
+  background: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed .kiosk-cat-card.active,
+body.ui-themed .cfg-opt-btn.active,
+body.ui-themed .pay-method-card.active,
+body.ui-themed .pay-step-pill.active {
+  border-color: var(--ui-primary) !important;
+  background: color-mix(in srgb, var(--ui-primary) 16%, var(--ui-card)) !important;
+}
+body.ui-themed .kiosk-type-btn.active {
+  background: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+body.ui-themed .kiosk-prod-price,
+body.ui-themed .kiosk-order-num-badge {
+  color: var(--ui-primary) !important;
+}
+body.ui-themed .kiosk-btn-pay,
+body.ui-themed .btn-primary-k {
+  background: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+body.ui-themed .kiosk-btn-pay span,
+body.ui-themed .btn-primary-k span,
+body.ui-themed .kiosk-welcome-screen,
+body.ui-themed .kiosk-welcome-screen h1,
+body.ui-themed .kiosk-welcome-screen span,
+body.ui-themed .kiosk-welcome-screen div,
+body.ui-themed .pay-terminal-box,
+body.ui-themed .pay-terminal-box div,
+body.ui-themed .pay-terminal-box strong {
+  color: #FFFFFF !important;
+}
+
+/* =====================================================
+   UNIVERSAL 4-THEME CONTRAST GUARANTEES (ALL STATIONS)
+   ===================================================== */
+
+/* 1. ADMIN: Status badges, stock badges, shift pills, action buttons & alerts */
+html[data-theme="obsidian"] body.ui-themed .status-created,
+html[data-theme="cyber"] body.ui-themed .status-created {
+  background: rgba(148, 163, 184, 0.20) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .status-cooking,
+html[data-theme="cyber"] body.ui-themed .status-cooking {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #93C5FD !important;
+  border: 1px solid rgba(59, 130, 246, 0.38) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .status-oven,
+html[data-theme="cyber"] body.ui-themed .status-oven {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #FCD34D !important;
+  border: 1px solid rgba(245, 158, 11, 0.38) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .status-ready,
+html[data-theme="cyber"] body.ui-themed .status-ready,
+html[data-theme="obsidian"] body.ui-themed .status-delivered,
+html[data-theme="cyber"] body.ui-themed .status-delivered,
+html[data-theme="obsidian"] body.ui-themed .stock-badge-ok,
+html[data-theme="cyber"] body.ui-themed .stock-badge-ok,
+html[data-theme="obsidian"] body.ui-themed .shift-open-pill,
+html[data-theme="cyber"] body.ui-themed .shift-open-pill,
+html[data-theme="obsidian"] body.ui-themed .btn-toggle-on,
+html[data-theme="cyber"] body.ui-themed .btn-toggle-on {
+  background: rgba(16, 185, 129, 0.20) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.38) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .status-ontheway,
+html[data-theme="cyber"] body.ui-themed .status-ontheway {
+  background: rgba(255, 120, 73, 0.22) !important;
+  color: #FDBA74 !important;
+  border: 1px solid rgba(255, 120, 73, 0.38) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .status-cancelled,
+html[data-theme="cyber"] body.ui-themed .status-cancelled,
+html[data-theme="obsidian"] body.ui-themed .stock-badge-low,
+html[data-theme="cyber"] body.ui-themed .stock-badge-low,
+html[data-theme="obsidian"] body.ui-themed .btn-toggle-off,
+html[data-theme="cyber"] body.ui-themed .btn-toggle-off,
+html[data-theme="obsidian"] body.ui-themed .btn-action-del,
+html[data-theme="cyber"] body.ui-themed .btn-action-del,
+html[data-theme="obsidian"] body.ui-themed .kiosk-pill-cancel,
+html[data-theme="cyber"] body.ui-themed .kiosk-pill-cancel {
+  background: rgba(239, 68, 68, 0.20) !important;
+  color: #FCA5A5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.38) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .btn-action-edit,
+html[data-theme="cyber"] body.ui-themed .btn-action-edit {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #C7D2FE !important;
+  border: 1px solid rgba(99, 102, 241, 0.40) !important;
+}
+html[data-theme="obsidian"] body.ui-themed .alert-card.danger,
+html[data-theme="cyber"] body.ui-themed .alert-card.danger {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+  color: #FECACA !important;
+}
+html[data-theme="obsidian"] body.ui-themed .alert-card.warning,
+html[data-theme="cyber"] body.ui-themed .alert-card.warning {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #FDE68A !important;
+}
+
+/* Light themes (Porcelain / Sage) — crisp dark semantic text on pastel badges */
+html[data-theme="porcelain"] body.ui-themed .status-created,
+html[data-theme="sage"] body.ui-themed .status-created {
+  background: #E2E8F0 !important;
+  color: #1E293B !important;
+}
+html[data-theme="porcelain"] body.ui-themed .status-cooking,
+html[data-theme="sage"] body.ui-themed .status-cooking {
+  background: #DBEAFE !important;
+  color: #1E40AF !important;
+}
+html[data-theme="porcelain"] body.ui-themed .status-oven,
+html[data-theme="sage"] body.ui-themed .status-oven {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+}
+html[data-theme="porcelain"] body.ui-themed .status-ready,
+html[data-theme="sage"] body.ui-themed .status-ready,
+html[data-theme="porcelain"] body.ui-themed .status-delivered,
+html[data-theme="sage"] body.ui-themed .status-delivered,
+html[data-theme="porcelain"] body.ui-themed .stock-badge-ok,
+html[data-theme="sage"] body.ui-themed .stock-badge-ok,
+html[data-theme="porcelain"] body.ui-themed .shift-open-pill,
+html[data-theme="sage"] body.ui-themed .shift-open-pill,
+html[data-theme="porcelain"] body.ui-themed .btn-toggle-on,
+html[data-theme="sage"] body.ui-themed .btn-toggle-on {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+}
+html[data-theme="porcelain"] body.ui-themed .status-ontheway,
+html[data-theme="sage"] body.ui-themed .status-ontheway {
+  background: #FFEDD5 !important;
+  color: #9A3412 !important;
+}
+html[data-theme="porcelain"] body.ui-themed .status-cancelled,
+html[data-theme="sage"] body.ui-themed .status-cancelled,
+html[data-theme="porcelain"] body.ui-themed .stock-badge-low,
+html[data-theme="sage"] body.ui-themed .stock-badge-low,
+html[data-theme="porcelain"] body.ui-themed .btn-toggle-off,
+html[data-theme="sage"] body.ui-themed .btn-toggle-off,
+html[data-theme="porcelain"] body.ui-themed .btn-action-del,
+html[data-theme="sage"] body.ui-themed .btn-action-del,
+html[data-theme="porcelain"] body.ui-themed .kiosk-pill-cancel,
+html[data-theme="sage"] body.ui-themed .kiosk-pill-cancel {
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+html[data-theme="porcelain"] body.ui-themed .btn-action-edit,
+html[data-theme="sage"] body.ui-themed .btn-action-edit {
+  background: #E0E7FF !important;
+  color: #3730A3 !important;
+}
+
+/* Admin chrome & primary buttons */
+body.ui-themed .admin-topbar,
+body.ui-themed .table-card,
+body.ui-themed .admin-sidebar {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed .topbar-clock,
+body.ui-themed .btn-refresh,
+body.ui-themed .bar-chart-track,
+body.ui-themed .stock-bar-track,
+body.ui-themed .spark-bar {
+  background: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+}
+body.ui-themed .btn-add-primary,
+body.ui-themed .btn-add-primary span {
+  background: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* 2. POS: Paper receipts MUST stay black-on-white; buttons follow theme */
+body.ui-themed .receipt-paper,
+body.ui-themed #fiscalReportPaper {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+body.ui-themed .receipt-paper *,
+body.ui-themed #fiscalReportPaper * {
+  color: #000000 !important;
+}
+body.ui-themed .pos-shortcut-pill,
+body.ui-themed .pos-cat-btn,
+body.ui-themed .pos-pay-method-btn,
+body.ui-themed .pos-cash-quick-btns button,
+body.ui-themed .pos-qty-btn {
+  background: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed .pos-cat-btn.active,
+body.ui-themed .pos-type-btn.active,
+body.ui-themed .pos-btn-pay,
+body.ui-themed .pos-btn-pay span {
+  background: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. KITCHEN (KDS): Adapt dark-only columns/cards for Light themes too */
+body.ui-themed .kds-column {
+  background: var(--ui-bg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+body.ui-themed .kds-order-card {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border: 1.5px solid var(--ui-border) !important;
+}
+body.ui-themed .kds-timer,
+body.ui-themed .kds-sound-btn {
+  background: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border: 1px solid var(--ui-border) !important;
+}
+body.ui-themed .btn-work,
+body.ui-themed .btn-ready {
+  color: #FFFFFF !important;
+}
+body.ui-themed .btn-oven {
+  color: #111827 !important;
+}
+
+/* 4. BOARD: High-contrast columns on all 4 themes */
+body.ui-themed .board-col-cooking,
+body.ui-themed .board-col-ready {
+  background: var(--ui-card) !important;
+  border: 1.5px solid var(--ui-border) !important;
+}
+body.ui-themed .col-cooking-head,
+body.ui-themed .badge-cooking {
+  color: #D97706 !important;
+}
+html[data-theme="obsidian"] body.ui-themed .col-cooking-head,
+html[data-theme="cyber"] body.ui-themed .col-cooking-head,
+html[data-theme="obsidian"] body.ui-themed .badge-cooking,
+html[data-theme="cyber"] body.ui-themed .badge-cooking {
+  color: #FBBF24 !important;
+}
+body.ui-themed .col-ready-head,
+body.ui-themed .badge-ready {
+  color: #059669 !important;
+}
+html[data-theme="obsidian"] body.ui-themed .col-ready-head,
+html[data-theme="cyber"] body.ui-themed .col-ready-head,
+html[data-theme="obsidian"] body.ui-themed .badge-ready,
+html[data-theme="cyber"] body.ui-themed .badge-ready {
+  color: #34D399 !important;
+}
+
+/* 5. COURIER & KIOSK controls */
+body.ui-themed .courier-nav-bar,
+body.ui-themed .courier-sheet {
+  background: var(--ui-card) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed .courier-btn-complete,
+body.ui-themed .courier-fab-nav,
+body.ui-themed .badge-pill {
+  color: #FFFFFF !important;
+}
+body.ui-themed .kiosk-btn-add,
+body.ui-themed .kiosk-qty-btn,
+body.ui-themed .kiosk-pill-exit,
+body.ui-themed .btn-secondary-k,
+body.ui-themed .modal-close {
+  background: var(--ui-muted) !important;
+  color: var(--ui-fg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.ui-themed .kiosk-prod-card:hover .kiosk-btn-add,
+body.ui-themed .kiosk-prod-badge,
+body.ui-themed .kiosk-prod-qty-badge,
+body.ui-themed .kiosk-cart-badge {
+  background: var(--ui-primary) !important;
+  color: #FFFFFF !important;
+}

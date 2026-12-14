@@ -34,6 +34,10 @@ namespace PizzaSystem
             int port = 5000;
             bool autoOpen = false;
             string targetPath = "/";
+            string dbProvider = "PostgreSQL";
+            string pgConnStr = "Host=127.0.0.1;Port=5432;Database=elchos_pizza;Username=elchos;Password=elchos2026;Pooling=true";
+            string pgBinPath = @"D:\projects\_deps\pgsql\bin";
+            string pgDataPath = @"D:\projects\_deps\pgdata";
 
             // Чтение конфигурации
             if (File.Exists(configPath))
@@ -45,6 +49,10 @@ namespace PizzaSystem
                     var cfg = ser.Deserialize<System.Collections.Generic.Dictionary<string, object>>(json);
                     if (cfg.ContainsKey("Port")) port = Convert.ToInt32(cfg["Port"]);
                     if (cfg.ContainsKey("AutoOpenBrowser")) autoOpen = Convert.ToBoolean(cfg["AutoOpenBrowser"]);
+                    if (cfg.ContainsKey("DbProvider") && cfg["DbProvider"] != null) dbProvider = cfg["DbProvider"].ToString();
+                    if (cfg.ContainsKey("PostgresConnection") && cfg["PostgresConnection"] != null) pgConnStr = cfg["PostgresConnection"].ToString();
+                    if (cfg.ContainsKey("PostgresBinPath") && cfg["PostgresBinPath"] != null) pgBinPath = cfg["PostgresBinPath"].ToString();
+                    if (cfg.ContainsKey("PostgresDataPath") && cfg["PostgresDataPath"] != null) pgDataPath = cfg["PostgresDataPath"].ToString();
                 }
                 catch { }
             }
@@ -55,6 +63,8 @@ namespace PizzaSystem
                 if (arg == "--open-browser") autoOpen = true;
                 if (arg == "--no-browser") autoOpen = false;
                 if (arg.StartsWith("--open=")) targetPath = arg.Substring(7);
+                if (arg == "--sqlite") dbProvider = "SQLite";
+                if (arg == "--postgres") dbProvider = "PostgreSQL";
             }
 
             // Переменные окружения для облачных платформ (Render, Railway, Docker)
@@ -71,11 +81,29 @@ namespace PizzaSystem
                 dbPath = envDb;
             }
 
-            Console.WriteLine("[DB] Инициализация базы данных: " + dbPath);
-            SQLiteDatabase db = null;
+            string envPgUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+            if (!string.IsNullOrEmpty(envPgUrl))
+            {
+                pgConnStr = envPgUrl;
+                dbProvider = "PostgreSQL";
+            }
+
+            IDatabase db = null;
             try
             {
-                db = new SQLiteDatabase(dbPath);
+                if (dbProvider.Equals("PostgreSQL", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine("[DB] Подключение к серверу PostgreSQL 16 (Npgsql)...");
+                    db = new PostgresDatabase(pgConnStr, pgBinPath, pgDataPath);
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("[DB] Успешное подключение: " + db.ServerVersion);
+                    Console.ResetColor();
+                }
+                else
+                {
+                    Console.WriteLine("[DB] Инициализация локальной базы SQLite: " + dbPath);
+                    db = new SQLiteDatabase(dbPath);
+                }
                 DbInitializer.Initialize(db);
             }
             catch (Exception ex)

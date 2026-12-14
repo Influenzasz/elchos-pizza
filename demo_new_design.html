@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elcho's Pizza - Переключатель тем (Чёрная / Серая / Додо-оранжевая)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root, [data-theme="dodo"] {
+      --bg: #FFFFFF;
+      --fg: #18181B;
+      --card: #FFFFFF;
+      --muted: #F4F4F5;
+      --muted-fg: #71717A;
+      --border: #E4E4E7;
+      --primary: #FF6900;
+      --primary-hover: #E55E00;
+      --hero-bg: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 50%, #FEF3C7 100%);
+      --img-bg: #FFF7ED;
+      --badge-bg: #FFF7ED;
+      --badge-fg: #C2410C;
+      --badge-border: #FED7AA;
+    }
+    [data-theme="gray"] {
+      --bg: #E5E7EB;
+      --fg: #111827;
+      --card: #F9FAFB;
+      --muted: #D1D5DB;
+      --muted-fg: #4B5563;
+      --border: #CBD5E1;
+      --primary: #EA580C;
+      --primary-hover: #C2410C;
+      --hero-bg: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+      --img-bg: #E5E7EB;
+      --badge-bg: #E5E7EB;
+      --badge-fg: #1F2937;
+      --badge-border: #9CA3AF;
+    }
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --fg: #FAFAFA;
+      --card: #121215;
+      --muted: #27272A;
+      --muted-fg: #A1A1AA;
+      --border: #27272A;
+      --primary: #FF6900;
+      --primary-hover: #EA580C;
+      --hero-bg: linear-gradient(135deg, #18181B 0%, #27272A 100%);
+      --img-bg: #18181B;
+      --badge-bg: rgba(255, 105, 0, 0.15);
+      --badge-fg: #FB923C;
+      --badge-border: rgba(255, 105, 0, 0.35);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .t-card { background-color: var(--card); border-color: var(--border); }
+    .t-muted { background-color: var(--muted); }
+    .t-muted-fg { color: var(--muted-fg); }
+    .t-border { border-color: var(--border); }
+    .t-primary { background-color: var(--primary); color: #FFFFFF; }
+    .t-primary:hover { background-color: var(--primary-hover); }
+    .t-hero { background: var(--hero-bg); border-color: var(--border); }
+    .t-img-bg { background-color: var(--img-bg); }
+    .t-badge { background-color: var(--badge-bg); color: var(--badge-fg); border-color: var(--badge-border); }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .magic-shimmer {
+      background: linear-gradient(110deg, #FF6900 0%, #FB923C 45%, #FED7AA 50%, #FB923C 55%, #FF6900 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite linear;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sonner-toast {
+      animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body data-theme="gray" class="min-h-screen antialiased">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 w-full border-b t-border backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg) 88%, transparent);">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-md" style="background-color: var(--primary);">
+          <i data-lucide="pizza" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <span class="font-bold tracking-tight text-lg">Elcho's Pizza</span>
+          <span class="ml-2 hidden rounded-full border px-2.5 py-0.5 text-[11px] font-semibold t-badge sm:inline-block">
+            Додо-стиль
+          </span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 rounded-xl border t-border t-muted p-1">
+        <button onclick="switchTab('store')" id="tab-store" class="tab-btn rounded-lg px-3 py-1.5 text-sm font-semibold transition t-card shadow-sm">
+          🍕 Витрина
+        </button>
+        <button onclick="switchTab('kds')" id="tab-kds" class="tab-btn rounded-lg px-3 py-1.5 text-sm font-medium t-muted-fg transition">
+          👨‍🍳 Кухня (KDS)
+        </button>
+        <button onclick="switchTab('board')" id="tab-board" class="tab-btn rounded-lg px-3 py-1.5 text-sm font-medium t-muted-fg transition">
+          📺 Табло зала
+        </button>
+        <button onclick="switchTab('wms')" id="tab-wms" class="tab-btn rounded-lg px-3 py-1.5 text-sm font-medium t-muted-fg transition">
+          📦 Склад (WMS)
+        </button>
+      </nav>
+
+      <!-- Theme Switcher + Search + Cart -->
+      <div class="flex items-center gap-2">
+        <!-- 2-Theme Switcher -->
+        <div class="flex items-center gap-1 rounded-lg border t-border t-muted p-1 text-xs" title="Переключить тему">
+          <button onclick="setTheme('dark')" id="theme-dark" class="flex items-center gap-1 rounded-md px-2 py-1 font-medium transition t-muted-fg">
+            <span class="h-2.5 w-2.5 rounded-full bg-zinc-900 border border-zinc-600"></span>
+            <span class="hidden sm:inline">Чёрная</span>
+          </button>
+          <button onclick="setTheme('gray')" id="theme-gray" class="flex items-center gap-1 rounded-md px-2 py-1 font-semibold t-card shadow-sm transition">
+            <span class="h-2.5 w-2.5 rounded-full bg-gray-400 border border-gray-500"></span>
+            <span class="hidden sm:inline">Серая</span>
+          </button>
+        </div>
+
+        <button onclick="openCmdk()" class="hidden sm:flex items-center gap-1.5 rounded-lg border t-border t-card px-2.5 py-2 text-xs t-muted-fg transition">
+          <i data-lucide="search" class="h-3.5 w-3.5"></i>
+          <kbd class="rounded border t-border t-muted px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 rounded-lg t-primary px-3.5 py-2 text-sm font-semibold transition shadow-md">
+          <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+          <span class="hidden sm:inline">Корзина</span>
+          <span id="cart-badge" class="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white/25 px-1.5 text-xs font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+
+    <!-- TAB 1: ВИТРИНА -->
+    <section id="view-store" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl border t-hero p-6 sm:p-10 shadow-sm">
+        <div class="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+          <div class="space-y-4 md:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold t-badge shadow-sm">
+              <span class="h-2 w-2 rounded-full animate-pulse" style="background-color: var(--primary);"></span>
+              Готовим за 13 минут - 100% моцарелла
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl leading-tight">
+              Горячая пицца из печи прямо к вашему столу
+            </h1>
+            <p class="text-sm t-muted-fg sm:text-base max-w-xl">
+              Выбирайте диаметр 25, 30 или 35 см, добавляйте сырный бортик и отслеживайте каждый этап приготовления на кухне в реальном времени.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="applyPromoQuick()" class="magic-shimmer rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:scale-[1.02]">
+                Активировать ELCHOS20 (-20%)
+              </button>
+              <button onclick="switchTab('kds')" class="rounded-xl border t-border t-card px-5 py-3 text-sm font-semibold transition shadow-sm">
+                Посмотреть экран кухни →
+              </button>
+            </div>
+          </div>
+          <div class="hidden md:flex justify-center md:col-span-5">
+            <div class="h-64 w-64 overflow-hidden rounded-3xl border-4 t-border t-card p-2 shadow-xl">
+              <img src="project/wwwroot/img/pizza_1.png" alt="Пепперони" class="h-full w-full rounded-2xl object-contain" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setCategory('all')" id="cat-all" class="cat-btn rounded-full t-primary px-4 py-1.5 text-xs font-semibold shadow-sm transition">Все меню</button>
+          <button onclick="setCategory('pizza')" id="cat-pizza" class="cat-btn rounded-full border t-border t-card px-4 py-1.5 text-xs font-medium t-muted-fg transition">🍕 Пиццы</button>
+          <button onclick="setCategory('combo')" id="cat-combo" class="cat-btn rounded-full border t-border t-card px-4 py-1.5 text-xs font-medium t-muted-fg transition">🎁 Комбо</button>
+          <button onclick="setCategory('dessert')" id="cat-dessert" class="cat-btn rounded-full border t-border t-card px-4 py-1.5 text-xs font-medium t-muted-fg transition">🍰 Десерты</button>
+          <button onclick="setCategory('drink')" id="cat-drink" class="cat-btn rounded-full border t-border t-card px-4 py-1.5 text-xs font-medium t-muted-fg transition">🥤 Напитки</button>
+        </div>
+        <span class="text-xs t-muted-fg">Кликните по размеру или добавьте сырный борт</span>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- TAB 2: КУХНЯ (KDS) -->
+    <section id="view-kds" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">Кухонный дисплей (KDS)</h2>
+          <p class="text-sm t-muted-fg">Безбумажная передача заказов на кухню с таймером и граммовками</p>
+        </div>
+        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-500">
+          SSE Live Sync
+        </span>
+      </div>
+      <div id="kds-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- TAB 3: ТАБЛО ЗАЛА -->
+    <section id="view-board" class="hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Табло очереди в зале</h2>
+        <p class="text-sm t-muted-fg">Мгновенно обновляется при нажатии кнопок на кухне</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border t-border t-card p-6">
+          <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-amber-500">
+            <i data-lucide="flame" class="h-5 w-5"></i> Готовятся
+          </h3>
+          <div id="board-cooking" class="flex flex-wrap gap-3"></div>
+        </div>
+        <div class="rounded-2xl border border-emerald-500/30 t-card p-6">
+          <h3 class="mb-4 flex items-center gap-2 text-lg font-bold text-emerald-500">
+            <i data-lucide="check-circle-2" class="h-5 w-5"></i> Готовы к выдаче
+          </h3>
+          <div id="board-ready" class="flex flex-wrap gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: СКЛАД (WMS) -->
+    <section id="view-wms" class="hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Складской учет сырья (WMS)</h2>
+        <p class="text-sm t-muted-fg">Автоматическое списание в граммах при каждом заказе</p>
+      </div>
+      <div class="overflow-hidden rounded-2xl border t-border t-card shadow-sm">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b t-border t-muted text-xs uppercase t-muted-fg">
+            <tr>
+              <th class="px-5 py-3.5">Ингредиент</th>
+              <th class="px-5 py-3.5">Остаток</th>
+              <th class="px-5 py-3.5">Уровень запаса</th>
+              <th class="px-5 py-3.5">Статус</th>
+            </tr>
+          </thead>
+          <tbody id="wms-table" class="divide-y t-border"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Vaul-style Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="fixed right-0 top-0 flex h-full w-full max-w-md flex-col border-l t-border t-card shadow-2xl">
+      <div class="flex items-center justify-between border-b t-border px-6 py-4">
+        <h3 class="text-lg font-bold">Ваш заказ</h3>
+        <button onclick="toggleCart(false)" class="rounded-md p-1 t-muted-fg">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto p-6"></div>
+      <div class="border-t t-border p-6 space-y-4 t-muted">
+        <div class="flex items-center justify-between text-sm">
+          <span class="t-muted-fg">Скидка (ELCHOS20):</span>
+          <span id="cart-discount" class="font-semibold text-emerald-500">0 ₽</span>
+        </div>
+        <div class="flex items-center justify-between text-lg font-bold">
+          <span>Итого:</span>
+          <span id="cart-total">0 ₽</span>
+        </div>
+        <button onclick="checkout()" class="w-full rounded-xl t-primary py-3 text-sm font-semibold transition shadow-md">
+          Оформить и отправить на кухню
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- cmdk Command Palette -->
+  <div id="cmdk-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24">
+    <div onclick="closeCmdk()" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg overflow-hidden rounded-xl border t-border t-card shadow-2xl">
+      <div class="flex items-center border-b t-border px-4">
+        <i data-lucide="search" class="h-4 w-4 t-muted-fg"></i>
+        <input id="cmdk-input" oninput="filterCmdk()" type="text" placeholder="Поиск пиццы или переход к модулю..." class="w-full bg-transparent px-3 py-3.5 text-sm outline-none" />
+        <kbd class="rounded border t-border t-muted px-1.5 py-0.5 text-[10px] t-muted-fg">ESC</kbd>
+      </div>
+      <div id="cmdk-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Sonner Toast Container -->
+  <div id="sonner-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-80"></div>
+
+  <script>
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      ['dark', 'gray'].forEach(t => {
+        const btn = document.getElementById(`theme-${t}`);
+        if (t === theme) {
+          btn.classList.add('t-card', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('font-medium', 't-muted-fg');
+        } else {
+          btn.classList.remove('t-card', 'shadow-sm', 'font-semibold');
+          btn.classList.add('font-medium', 't-muted-fg');
+        }
+      });
+      const names = { dark: 'Чёрная', gray: 'Серая' };
+      showToast(`Тема: ${names[theme]}`, 'success');
+    }
+
+    const menuItems = [
+      { id: 1, cat: 'pizza', name: 'Пепперони', desc: 'Томатный соус, моцарелла, пикантные колбаски пепперони', basePrice: 590, tag: 'Хит продаж', img: 'project/wwwroot/img/pizza_1.png' },
+      { id: 2, cat: 'pizza', name: 'Маргарита', desc: 'Классический томатный соус, двойная моцарелла, свежий базилик', basePrice: 490, tag: 'Классика', img: 'project/wwwroot/img/pizza_2.png' },
+      { id: 3, cat: 'pizza', name: 'Четыре сыра', desc: 'Моцарелла, чеддер, пармезан, дорблю на сливочном соусе', basePrice: 650, tag: 'Выбор гостей', img: 'project/wwwroot/img/pizza_3.png' },
+      { id: 4, cat: 'pizza', name: 'Мясная', desc: 'Пепперони, ветчина, бекон, куриное филе, соус барбекю', basePrice: 690, tag: 'Сытная', img: 'project/wwwroot/img/pizza_4.png' },
+      { id: 5, cat: 'combo', name: 'Комбо На двоих', desc: '2 средние пиццы 30 см на выбор + 2 напитка 0.5 л', basePrice: 1190, tag: 'Выгода 20%', img: 'project/wwwroot/img/combo_41.png' },
+      { id: 6, cat: 'combo', name: 'Комбо Вечеринка', desc: '3 большие пиццы 35 см + соусы и напитки для компании', basePrice: 1990, tag: 'Для друзей', img: 'project/wwwroot/img/combo_42.png' },
+      { id: 7, cat: 'dessert', name: 'Чизкейк Нью-Йорк', desc: 'Нежный сливочный десерт с ванильным ароматом', basePrice: 240, tag: 'Десерт', img: 'project/wwwroot/img/dessert_23.png' },
+      { id: 8, cat: 'dessert', name: 'Шоколадный фондан', desc: 'Теплый кекс с жидким бельгийским шоколадом внутри', basePrice: 270, tag: 'Горячий', img: 'project/wwwroot/img/dessert_24.png' },
+      { id: 9, cat: 'drink', name: 'Кола 0.5 л', desc: 'Освежающий газированный напиток со льдом', basePrice: 130, tag: 'Напиток', img: 'project/wwwroot/img/drink_28.png' }
+    ];
+
+    let activeCat = 'all';
+    let cart = [];
+    let promoActive = false;
+    let orderCounter = 104;
+    let orders = [
+      { id: 101, items: 'Пепперони 30 см (x1)', status: 'ready' },
+      { id: 102, items: 'Четыре сыра 35 см + Сырный борт', status: 'cooking' },
+      { id: 103, items: 'Мясная 30 см (x2)', status: 'new' }
+    ];
+    let wms = [
+      { name: 'Тесто дрожжевое', amount: 14500, max: 20000, unit: 'г' },
+      { name: 'Сыр Моцарелла', amount: 6200, max: 10000, unit: 'г' },
+      { name: 'Томатный соус', amount: 4800, max: 8000, unit: 'г' },
+      { name: 'Колбаски Пепперони', amount: 1100, max: 5000, unit: 'г' }
+    ];
+
+    const selectedSize = {};
+    const cheeseRim = {};
+    menuItems.forEach(p => { selectedSize[p.id] = 30; cheeseRim[p.id] = false; });
+
+    function setCategory(cat) {
+      activeCat = cat;
+      ['all', 'pizza', 'combo', 'dessert', 'drink'].forEach(c => {
+        const btn = document.getElementById(`cat-${c}`);
+        if (c === cat) {
+          btn.className = 'cat-btn rounded-full t-primary px-4 py-1.5 text-xs font-semibold shadow-sm transition';
+        } else {
+          btn.className = 'cat-btn rounded-full border t-border t-card px-4 py-1.5 text-xs font-medium t-muted-fg transition';
+        }
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const items = activeCat === 'all' ? menuItems : menuItems.filter(i => i.cat === activeCat);
+      grid.innerHTML = items.map(p => {
+        const isPizza = p.cat === 'pizza';
+        const size = selectedSize[p.id];
+        const mult = isPizza ? (size === 25 ? 0.8 : size === 35 ? 1.25 : 1) : 1;
+        const rimCost = (isPizza && cheeseRim[p.id]) ? 120 : 0;
+        const price = Math.round(p.basePrice * mult) + rimCost;
+
+        return `
+          <div class="group flex flex-col justify-between overflow-hidden rounded-2xl border t-border t-card shadow-sm transition hover:shadow-lg">
+            <div>
+              <div class="relative flex h-52 w-full items-center justify-center overflow-hidden t-img-bg p-4">
+                <img src="${p.img}" alt="${p.name}" class="max-h-full max-w-full rounded-xl object-contain transition duration-300 group-hover:scale-105" />
+                <span class="absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold t-badge shadow-sm">
+                  ${p.tag}
+                </span>
+              </div>
+              <div class="p-5 pb-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-lg font-bold">${p.name}</h3>
+                  <span class="text-lg font-extrabold shrink-0" style="color: var(--primary);">${price} ₽</span>
+                </div>
+                <p class="mt-1.5 text-xs leading-relaxed t-muted-fg">${p.desc}</p>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-3">
+              ${isPizza ? `
+                <div class="grid grid-cols-3 gap-1 rounded-lg border t-border t-muted p-1 text-xs">
+                  ${[25, 30, 35].map(s => `
+                    <button onclick="setSize(${p.id}, ${s})" class="rounded-md py-1 font-medium transition ${size === s ? 't-card shadow-sm font-semibold' : 't-muted-fg'}">
+                      ${s} см
+                    </button>
+                  `).join('')}
+                </div>
+                <label class="flex cursor-pointer items-center justify-between rounded-lg border t-border t-muted px-3 py-1.5 text-xs">
+                  <span class="font-medium">🧀 Сырный бортик (+120 ₽)</span>
+                  <input type="checkbox" ${cheeseRim[p.id] ? 'checked' : ''} onchange="toggleRim(${p.id})" class="accent-[#FF6900] h-3.5 w-3.5" />
+                </label>
+              ` : ''}
+              <button onclick="addToCart(${p.id})" class="flex w-full items-center justify-center gap-2 rounded-xl t-primary py-2.5 text-xs font-semibold transition">
+                <i data-lucide="plus" class="h-4 w-4"></i> В корзину
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function setSize(id, size) { selectedSize[id] = size; renderMenu(); }
+    function toggleRim(id) { cheeseRim[id] = !cheeseRim[id]; renderMenu(); }
+
+    function addToCart(id) {
+      const p = menuItems.find(x => x.id === id);
+      const isPizza = p.cat === 'pizza';
+      const size = selectedSize[id];
+      const mult = isPizza ? (size === 25 ? 0.8 : size === 35 ? 1.25 : 1) : 1;
+      const rimCost = (isPizza && cheeseRim[id]) ? 120 : 0;
+      const price = Math.round(p.basePrice * mult) + rimCost;
+      const label = isPizza ? `${p.name} (${size} см${cheeseRim[id] ? ', сырный борт' : ''})` : p.name;
+
+      cart.push({ name: label, price, img: p.img });
+      updateCartUI();
+      showToast(`Добавлено: ${label}`, 'success');
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-badge').textContent = cart.length;
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-sm t-muted-fg">Корзина пока пуста</div>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center justify-between gap-3 rounded-xl border t-border t-muted p-2.5 text-sm">
+            <div class="h-12 w-12 shrink-0 overflow-hidden rounded-lg t-card p-1 border t-border">
+              <img src="${item.img}" class="h-full w-full object-contain" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="truncate font-semibold">${item.name}</div>
+              <div class="text-xs font-bold" style="color: var(--primary);">${item.price} ₽</div>
+            </div>
+            <button onclick="removeFromCart(${idx})" class="p-1 t-muted-fg hover:text-red-500">
+              <i data-lucide="trash-2" class="h-4 w-4"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+      const sum = cart.reduce((a, b) => a + b.price, 0);
+      const discount = promoActive ? Math.round(sum * 0.2) : 0;
+      document.getElementById('cart-discount').textContent = `-${discount} ₽`;
+      document.getElementById('cart-total').textContent = `${sum - discount} ₽`;
+      lucide.createIcons();
+    }
+
+    function removeFromCart(idx) { cart.splice(idx, 1); updateCartUI(); }
+
+    function applyPromoQuick() {
+      promoActive = true;
+      updateCartUI();
+      showToast('Промокод ELCHOS20 применен (-20%)', 'success');
+    }
+
+    function checkout() {
+      if (cart.length === 0) return showToast('Добавьте хотя бы одно блюдо', 'error');
+      const summary = cart.map(c => c.name).join(', ');
+      orders.unshift({ id: orderCounter++, items: summary, status: 'new' });
+      wms[0].amount = Math.max(0, wms[0].amount - 280 * cart.length);
+      wms[1].amount = Math.max(0, wms[1].amount - 140 * cart.length);
+      wms[2].amount = Math.max(0, wms[2].amount - 70 * cart.length);
+      wms[3].amount = Math.max(0, wms[3].amount - 80 * cart.length);
+      cart = [];
+      updateCartUI();
+      toggleCart(false);
+      renderKDS();
+      renderBoard();
+      renderWMS();
+      showToast(`Заказ #${orderCounter - 1} отправлен на кухню!`, 'success');
+    }
+
+    function renderKDS() {
+      document.getElementById('kds-grid').innerHTML = orders.map(o => {
+        const badge = o.status === 'new' ? 'bg-blue-500/15 text-blue-500 border-blue-500/30'
+                    : o.status === 'cooking' ? 'bg-amber-500/15 text-amber-500 border-amber-500/30'
+                    : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30';
+        const label = o.status === 'new' ? 'Новый' : o.status === 'cooking' ? 'В печи' : 'Готово';
+        const nextBtn = o.status === 'new' ? `<button onclick="setOrderStatus(${o.id}, 'cooking')" class="w-full rounded-lg bg-amber-500 py-2 text-xs font-semibold text-white hover:bg-amber-600 transition">В печь</button>`
+                      : o.status === 'cooking' ? `<button onclick="setOrderStatus(${o.id}, 'ready')" class="w-full rounded-lg bg-emerald-600 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition">Готово</button>`
+                      : `<span class="block text-center text-xs font-semibold text-emerald-500">Ожидает выдачи</span>`;
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border t-border t-card p-5 shadow-sm space-y-4">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-bold">Заказ #${o.id}</span>
+                <span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badge}">${label}</span>
+              </div>
+              <p class="mt-2 text-sm t-muted-fg">${o.items}</p>
+            </div>
+            <div>${nextBtn}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setOrderStatus(id, status) {
+      const o = orders.find(x => x.id === id);
+      if (o) o.status = status;
+      renderKDS();
+      renderBoard();
+      showToast(`Заказ #${id}: статус обновлен`, 'success');
+    }
+
+    function renderBoard() {
+      const cooking = orders.filter(o => o.status !== 'ready');
+      const ready = orders.filter(o => o.status === 'ready');
+      document.getElementById('board-cooking').innerHTML = cooking.map(o => `<span class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xl font-bold text-amber-500 shadow-sm">#${o.id}</span>`).join('') || '<span class="text-sm t-muted-fg">Нет заказов</span>';
+      document.getElementById('board-ready').innerHTML = ready.map(o => `<span class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xl font-bold text-emerald-500 shadow-sm">#${o.id}</span>`).join('') || '<span class="text-sm t-muted-fg">Нет заказов</span>';
+    }
+
+    function renderWMS() {
+      document.getElementById('wms-table').innerHTML = wms.map(w => {
+        const pct = Math.round((w.amount / w.max) * 100);
+        const low = pct < 30;
+        return `
+          <tr>
+            <td class="px-5 py-3.5 font-semibold">${w.name}</td>
+            <td class="px-5 py-3.5 t-muted-fg">${w.amount} ${w.unit}</td>
+            <td class="px-5 py-3.5 w-48">
+              <div class="h-2.5 w-full overflow-hidden rounded-full t-muted">
+                <div class="h-full ${low ? 'bg-red-500' : 'bg-emerald-500'}" style="width: ${pct}%"></div>
+              </div>
+            </td>
+            <td class="px-5 py-3.5">
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${low ? 'bg-red-500/15 text-red-500 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'}">
+                ${low ? 'Мало' : 'В норме'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      ['store', 'kds', 'board', 'wms'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.classList.add('t-card', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('t-muted-fg', 'font-medium');
+        } else {
+          btn.classList.remove('t-card', 'shadow-sm', 'font-semibold');
+          btn.classList.add('t-muted-fg', 'font-medium');
+        }
+      });
+    }
+
+    function toggleCart(open) { document.getElementById('cart-drawer').classList.toggle('hidden', !open); }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('sonner-container');
+      const el = document.createElement('div');
+      const icon = type === 'success' ? 'check-circle-2' : 'alert-circle';
+      const color = type === 'success' ? 'text-emerald-500' : 'text-red-500';
+      el.className = 'sonner-toast flex items-center gap-3 rounded-xl border t-border t-card px-4 py-3 text-sm font-medium shadow-xl';
+      el.innerHTML = `<i data-lucide="${icon}" class="h-4 w-4 ${color} shrink-0"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    const commands = [
+      { label: 'Перейти: Витрина заказов', action: () => switchTab('store') },
+      { label: 'Перейти: Кухня (KDS)', action: () => switchTab('kds') },
+      { label: 'Перейти: Табло очереди', action: () => switchTab('board') },
+      { label: 'Перейти: Склад (WMS)', action: () => switchTab('wms') },
+      { label: 'Применить промокод ELCHOS20', action: () => applyPromoQuick() }
+    ];
+
+    function openCmdk() {
+      const m = document.getElementById('cmdk-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('cmdk-input').value = '';
+      filterCmdk();
+      setTimeout(() => document.getElementById('cmdk-input').focus(), 50);
+    }
+
+    function closeCmdk() {
+      const m = document.getElementById('cmdk-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function filterCmdk() {
+      const q = document.getElementById('cmdk-input').value.toLowerCase();
+      const filtered = commands.filter(c => c.label.toLowerCase().includes(q));
+      document.getElementById('cmdk-list').innerHTML = filtered.map(c => `
+        <button onclick="runCmd(${commands.indexOf(c)})" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:opacity-80 transition">
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5 t-muted-fg"></i>
+          <span>${c.label}</span>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function runCmd(idx) { commands[idx].action(); closeCmdk(); }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdk(); }
+      else if (e.key === 'Escape') { closeCmdk(); toggleCart(false); }
+    });
+
+    renderMenu();
+    updateCartUI();
+    renderKDS();
+    renderBoard();
+    renderWMS();
+  </script>
+</body>
+</html>

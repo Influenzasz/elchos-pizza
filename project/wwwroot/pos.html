@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -657,6 +657,7 @@
         .receipt-line { display: flex; justify-content: space-between; }
         .receipt-divider { border-bottom: 1px dashed black; margin: 8px 0; }
     </style>
+  <link rel="stylesheet" href="/css/ui-system.css" />
 </head>
 <body>
 
@@ -1132,10 +1133,12 @@
                 if (res.success) {
                     closeModal('shiftModal');
                     await loadShiftInfo();
-                    alert(`Смена #${res.shiftId} успешно открыта!`);
+                    showPosToast(`Смена #${res.shiftId} успешно открыта!`, 'success');
+                } else {
+                    showPosToast('Не удалось открыть смену: ' + (res.message || 'ошибка'), 'error');
                 }
             } catch (err) {
-                alert('Ошибка открытия смены: ' + err);
+                showPosToast('Ошибка открытия смены: ' + err, 'error');
             }
         }
 
@@ -1170,7 +1173,7 @@
                 closeModal('shiftModal');
                 document.getElementById('fiscalReportModal').classList.add('open');
             } catch (err) {
-                alert('Ошибка получения X-отчета: ' + err);
+                showPosToast('Ошибка получения X-отчета: ' + err, 'error');
             }
         }
 
@@ -1217,10 +1220,10 @@
                     await loadShiftInfo();
                     document.getElementById('fiscalReportModal').classList.add('open');
                 } else {
-                    alert('Не удалось закрыть смену: ' + (res.message || 'неизвестная ошибка'));
+                    showPosToast('Не удалось закрыть смену: ' + (res.message || 'неизвестная ошибка'), 'error');
                 }
             } catch (err) {
-                alert('Ошибка закрытия смены: ' + err);
+                showPosToast('Ошибка закрытия смены: ' + err, 'error');
             }
         }
 
@@ -1389,7 +1392,7 @@
 
         function openPaymentModal() {
             if (posCart.length === 0) {
-                alert('Добавьте позиции в чек перед оплатой');
+                showPosToast('Добавьте позиции в чек перед оплатой', 'warn');
                 return;
             }
             const subtotal = posCart.reduce((sum, it) => sum + (it.unitPrice * it.quantity), 0);
@@ -1429,6 +1432,14 @@
             const subtotal = posCart.reduce((sum, it) => sum + (it.unitPrice * it.quantity), 0);
             const discountPct = getDiscountPct();
             const discountAmt = Math.round(subtotal * discountPct / 100);
+            const totalToPay = subtotal - discountAmt;
+            if (posPaymentMethod === 'Cash') {
+                const received = parseFloat(document.getElementById('cashReceivedInput').value) || 0;
+                if (received < totalToPay) {
+                    showPosToast(`Недостаточно наличных: нужно ${totalToPay} ₽, получено ${received} ₽`, 'warn');
+                    return;
+                }
+            }
             const customerName = document.getElementById('posCustomerName').value.trim() || 'Гость пиццерии (Касса)';
 
             const payload = {
@@ -1456,7 +1467,8 @@
                     document.getElementById('recType').textContent = posOrderType === 'DineIn' ? 'В зале' : 'С собой (На вынос)';
                     document.getElementById('recTotal').textContent = res.totalAmount + ' ₽';
                     document.getElementById('recVat').textContent = (Math.round(res.totalAmount * 20 / 120)) + ' ₽';
-                    document.getElementById('recPayment').textContent = posPaymentMethod === 'Cash' ? 'Наличные' : 'Банковская карта';
+                    const payLabels = { Cash: 'Наличные', CardTerminal: 'Банковская карта', SBP: 'СБП (QR-код)' };
+                    document.getElementById('recPayment').textContent = payLabels[posPaymentMethod] || 'Банковская карта';
 
                     document.getElementById('recItemsList').innerHTML = posCart.map(it => `
                         <div class="receipt-line">
@@ -1467,15 +1479,34 @@
 
                     clearPosOrder();
                     document.getElementById('receiptModal').classList.add('open');
+                } else {
+                    showPosToast('Ошибка оформления чека: ' + (res.message || 'проверьте наличие позиций'), 'error');
                 }
             } catch (err) {
-                alert('Ошибка создания заказа на сервере: ' + err);
+                showPosToast('Ошибка создания заказа на сервере: ' + err, 'error');
             }
+        }
+
+        function showPosToast(msg, type) {
+            let el = document.getElementById('posToastBar');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'posToastBar';
+                el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:14px;font-weight:800;font-size:0.95rem;z-index:9999;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,0.3);transition:opacity 0.2s;';
+                document.body.appendChild(el);
+            }
+            el.style.background = type === 'error' ? '#DC2626' : (type === 'warn' ? '#D97706' : '#059669');
+            el.textContent = msg;
+            el.style.opacity = '1';
+            clearTimeout(el._t);
+            el._t = setTimeout(() => { el.style.opacity = '0'; }, 3000);
         }
 
         function closeModal(id) {
             document.getElementById(id).classList.remove('open');
         }
     </script>
+  <script src="/js/ui-system.js"></script>
 </body>
 </html>
+

@@ -5,9 +5,9 @@ namespace PizzaSystem.Data
 {
     public static class DbInitializer
     {
-        public static void Initialize(SQLiteDatabase db)
+        public static void Initialize(IDatabase db)
         {
-            // 1. Создание схемы таблиц
+            // 1. Создание схемы таблиц (совместимо с PostgreSQL 16 и SQLite)
             string schema = @"
                 CREATE TABLE IF NOT EXISTS Users (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -19,7 +19,8 @@ namespace PizzaSystem.Data
                     Role TEXT NOT NULL DEFAULT 'Client',
                     CreatedAt TEXT NOT NULL,
                     LastLogin TEXT,
-                    IsActive INTEGER NOT NULL DEFAULT 1
+                    IsActive INTEGER NOT NULL DEFAULT 1,
+                    BonusBalance DOUBLE PRECISION NOT NULL DEFAULT 300.0
                 );
 
                 CREATE TABLE IF NOT EXISTS Categories (
@@ -156,9 +157,52 @@ namespace PizzaSystem.Data
                     CreatedAt TEXT NOT NULL,
                     IsApproved INTEGER NOT NULL DEFAULT 1
                 );
+
+                CREATE TABLE IF NOT EXISTS UserAddresses (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    UserId INTEGER NOT NULL REFERENCES Users(Id) ON DELETE CASCADE,
+                    Label TEXT NOT NULL DEFAULT 'Дом',
+                    Address TEXT NOT NULL,
+                    Entrance TEXT,
+                    Floor TEXT,
+                    Apartment TEXT,
+                    Intercom TEXT,
+                    IsDefault INTEGER NOT NULL DEFAULT 0,
+                    CreatedAt TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS BonusTransactions (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    UserId INTEGER NOT NULL REFERENCES Users(Id) ON DELETE CASCADE,
+                    OrderId INTEGER,
+                    Delta DOUBLE PRECISION NOT NULL,
+                    Reason TEXT NOT NULL,
+                    CreatedAt TEXT NOT NULL
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_orders_status ON Orders(Status);
+                CREATE INDEX IF NOT EXISTS idx_orders_userid ON Orders(UserId);
+                CREATE INDEX IF NOT EXISTS idx_orders_createdat ON Orders(CreatedAt);
+                CREATE INDEX IF NOT EXISTS idx_orderitems_orderid ON OrderItems(OrderId);
+                CREATE INDEX IF NOT EXISTS idx_products_categoryid ON Products(CategoryId);
+                CREATE INDEX IF NOT EXISTS idx_useraddresses_userid ON UserAddresses(UserId);
+                CREATE INDEX IF NOT EXISTS idx_bonustx_userid ON BonusTransactions(UserId);
             ";
 
             db.ExecuteScript(schema);
+
+            // Мягкая миграция BonusBalance для уже существовавших БД
+            try
+            {
+                if (db.ProviderName == "PostgreSQL")
+                    db.ExecuteScript("ALTER TABLE Users ADD COLUMN IF NOT EXISTS BonusBalance DOUBLE PRECISION NOT NULL DEFAULT 300.0;");
+                else
+                    db.ExecuteScalar("SELECT BonusBalance FROM Users LIMIT 1;");
+            }
+            catch
+            {
+                try { db.ExecuteScript("ALTER TABLE Users ADD COLUMN BonusBalance REAL NOT NULL DEFAULT 300.0;"); } catch { }
+            }
 
             // Гарантируем наличие отзывов гостей и открытой смены кассира
             var revCheck = db.ExecuteScalar("SELECT COUNT(*) FROM CustomerReviews;");
@@ -351,7 +395,21 @@ namespace PizzaSystem.Data
             ", now);
 
             db.ExecuteScript(seedData);
-            Console.WriteLine("[DB] База данных успешно инициализирована: ассортимент Elcho's Pizza готов к работе.");
+
+            // Синхронизация SERIAL последовательностей PostgreSQL после вставки Orders с явными Id 101..103
+            if (db.ProviderName == "PostgreSQL")
+            {
+                db.ExecuteScript(@"
+                    SELECT setval(pg_get_serial_sequence('orders', 'id'), COALESCE((SELECT MAX(id) FROM orders), 103));
+                    SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1));
+                    SELECT setval(pg_get_serial_sequence('products', 'id'), COALESCE((SELECT MAX(id) FROM products), 1));
+                    SELECT setval(pg_get_serial_sequence('categories', 'id'), COALESCE((SELECT MAX(id) FROM categories), 1));
+                    SELECT setval(pg_get_serial_sequence('customerreviews', 'id'), COALESCE((SELECT MAX(id) FROM customerreviews), 1));
+                    SELECT setval(pg_get_serial_sequence('cashiershifts', 'id'), COALESCE((SELECT MAX(id) FROM cashiershifts), 1));
+                ");
+            }
+
+            Console.WriteLine("[DB] База данных (" + db.ServerVersion + ") успешно инициализирована: ассортимент Elcho's Pizza готов к работе.");
         }
     }
 }

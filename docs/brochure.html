@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elcho's Pizza — Брошюра проекта</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #ea580c;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --todo: #d97706;
+      --todo-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px 16px;
+    }
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+    header {
+      padding: 36px 40px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #ffedd5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; max-width: 660px; }
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 110px;
+    }
+    .stat-box strong { display: block; font-size: 20px; color: var(--text); }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+    main { padding: 32px 40px 40px; display: grid; gap: 32px; }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fafafa;
+    }
+    .card h3 { font-size: 15px; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .pill.todo { background: var(--todo-bg); color: var(--todo); }
+    ul.checklist { list-style: none; display: grid; gap: 10px; }
+    ul.checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .dot.ok { background: var(--ok); }
+    .dot.todo { background: var(--todo); }
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 500;
+    }
+    footer {
+      padding: 18px 40px;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .print-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; border: none; }
+      .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <span class="badge">Брошюра проекта • ВКР / Диплом</span>
+        <h1>АИС «Elcho's Pizza»</h1>
+        <p class="subtitle">
+          Клиент-серверная система управления заказами и логистикой пиццерии: от онлайн-заказа и киоска до кухни KDS, табло очереди, курьеров и ERP/WMS аналитики.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><strong>7</strong><span>Модулей</span></div>
+        <div class="stat-box"><strong>40 / 40</strong><span>Автотестов</span></div>
+        <div class="stat-box"><strong>SSE</strong><span>Реальное время</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Технологический стек</h2>
+        <div class="stack">
+          <span class="tag">C# / .NET (Server.exe)</span>
+          <span class="tag">REST API + SSE (EventBus)</span>
+          <span class="tag">SQLite (WAL Mode)</span>
+          <span class="tag">HTML5 / CSS3 / Vanilla JS</span>
+          <span class="tag">UI-система (Серая / Чёрная темы)</span>
+          <span class="tag">7 десктопных лаунчеров (.exe)</span>
+          <span class="tag">Автовалидатор Тест_Системы.exe</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Реализованные модули (Готово)</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>1. Клиентский портал</h3>
+            <p>Каталог, конструктор пиццы, корзина, промокоды, онлайн-трекер заказа и история покупок (<code>index.html</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>2. Киоск самообслуживания</h3>
+            <p>Сенсорное меню, выбор «В пиццерии / С собой», быстрое оформление и выдача номера (<code>kiosk.html</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>3. Касса POS</h3>
+            <p>Быстрый чек, скидки, оплата (Карта/СБП/Нал), кассовые смены, X/Z-отчёты и горячие клавиши (<code>pos.html</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>4. Кухня KDS</h3>
+            <p>Поток заказов по SSE, статусы «Новые → Готовится → В печи», техкарты, таймеры и звук (<code>kitchen.html</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>5. Табло очереди</h3>
+            <p>Экран для гостей в зале со статусами «Готовятся» и «Готовы к выдаче» в реальном времени (<code>board.html</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>6. Модуль курьера</h3>
+            <p>Очередь доставок, адреса, статусы «В пути / Доставлен», зона и статистика смены (<code>courier.html</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill ok">Реализовано</span>
+            <h3>7. Админка ERP/WMS</h3>
+            <p>KPI-дашборд, реестр заказов, управление меню, склад ингредиентов, смены, отзывы и аудит (<code>admin.html</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div>
+          <h2>Что уже сделано по качеству</h2>
+          <ul class="checklist">
+            <li><span class="dot ok"></span><span>Единая дизайн-система <code>ui-system.css</code>: Серая и Чёрная темы на всех 7 модулях без сливания текста.</span></li>
+            <li><span class="dot ok"></span><span>Корректное отображение всех фото товаров (<code>object-fit: contain</code>, без обрезки) на сайте, киоске и кассе.</span></li>
+            <li><span class="dot ok"></span><span>Пройдено 40 из 40 сценариев в <code>Тест_Системы.exe</code> (0 ошибок).</span></li>
+            <li><span class="dot ok"></span><span>Подготовлено Техническое задание по ГОСТ 34.602-2020 для диплома.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Что осталось доделать (План)</h2>
+          <ul class="checklist">
+            <li><span class="dot todo"></span><span>Заменить оставшиеся браузерные <code>alert()</code> (например, профиль курьера) на встроенные toast/модалки.</span></li>
+            <li><span class="dot todo"></span><span>Финальный прогон <code>Тест_Системы.exe</code> после последних правок CSS и проверка <code>board.html</code> на обеих темах.</span></li>
+            <li><span class="dot todo"></span><span>Оформить пояснительную записку ВКР, скриншоты всех 7 модулей и презентацию к защите.</span></li>
+            <li><span class="dot todo"></span><span>Опционально (для продакшена): HTTPS/TLS, экспорт отчётов в PDF/Excel и интеграция с реальным эквайрингом/ОФД.</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>АИС «Elcho's Pizza» • Клиент-серверная система управления заказами и логистикой пиццерии</span>
+      <button class="print-btn" onclick="window.print()">Печать / Сохранить в PDF</button>
+    </footer>
+  </div>
+</body>
+</html>

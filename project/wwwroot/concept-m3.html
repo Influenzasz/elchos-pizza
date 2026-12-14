@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elcho's Pizza — Spatial Material 3 Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       MATERIAL DESIGN 3 EXPRESSIVE + SPATIAL FUTURISTIC DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Shape scale */
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+
+      /* Motion curves (M3 Emphasized) */
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --dur-fast: 150ms;
+      --dur-med: 260ms;
+      --dur-slow: 420ms;
+
+      /* Layout dimensions */
+      --rail-w: 88px;
+      --cart-w: 392px;
+      --topbar-h: 72px;
+    }
+
+    /* THEME 1: Obsidian Ember (Default Futuristic Dark M3) */
+    html[data-theme="obsidian"] {
+      color-scheme: dark;
+      --md-surface: #0E1014;
+      --md-surface-dim: #0A0C0F;
+      --md-surface-lowest: #12151B;
+      --md-surface-low: #171B22;
+      --md-surface-container: #1D222B;
+      --md-surface-high: #242A35;
+      --md-surface-highest: #2E3543;
+
+      --md-on-surface: #F2F4F8;
+      --md-on-surface-variant: #9BA3B4;
+      --md-outline: #3B4354;
+      --md-outline-variant: rgba(255, 255, 255, 0.08);
+
+      --md-primary: #FF7A45;
+      --md-on-primary: #1A0A03;
+      --md-primary-container: #3D1D11;
+      --md-on-primary-container: #FFD2C0;
+
+      --md-secondary: #B4C2D9;
+      --md-secondary-container: #262E3D;
+      --md-on-secondary-container: #DAE4F5;
+
+      --md-tertiary: #4FE3B8;
+      --md-on-tertiary: #04241B;
+      --md-tertiary-container: #12332A;
+      --md-on-tertiary-container: #B5F7E3;
+
+      --md-error: #FF6B6B;
+      --md-error-container: #3D161A;
+      --md-on-error-container: #FFD6D6;
+
+      --md-scrim: rgba(6, 8, 12, 0.72);
+      --md-photo-stage: radial-gradient(circle at 50% 45%, #262D3B 0%, #191E27 72%);
+      --md-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --md-elev-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* THEME 2: Titanium Cyber (Cool Futuristic Cyan/Indigo M3) */
+    html[data-theme="cyber"] {
+      color-scheme: dark;
+      --md-surface: #0B0F17;
+      --md-surface-dim: #080B11;
+      --md-surface-lowest: #0F141F;
+      --md-surface-low: #141B29;
+      --md-surface-container: #1A2334;
+      --md-surface-high: #212C42;
+      --md-surface-highest: #2B3954;
+
+      --md-on-surface: #EEF4FF;
+      --md-on-surface-variant: #93A4C3;
+      --md-outline: #354769;
+      --md-outline-variant: rgba(148, 184, 255, 0.12);
+
+      --md-primary: #5CE1E6;
+      --md-on-primary: #031F22;
+      --md-primary-container: #10363E;
+      --md-on-primary-container: #C6F8FA;
+
+      --md-secondary: #A5B4FC;
+      --md-secondary-container: #202849;
+      --md-on-secondary-container: #E0E7FF;
+
+      --md-tertiary: #FBBF24;
+      --md-on-tertiary: #231802;
+      --md-tertiary-container: #382A08;
+      --md-on-tertiary-container: #FDE68A;
+
+      --md-error: #FB7185;
+      --md-error-container: #3F1522;
+      --md-on-error-container: #FFE4E6;
+
+      --md-scrim: rgba(4, 8, 16, 0.76);
+      --md-photo-stage: radial-gradient(circle at 50% 45%, #23304A 0%, #151D2C 72%);
+      --md-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --md-elev-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    /* THEME 3: Porcelain Studio (Clean Light Futuristic M3) */
+    html[data-theme="porcelain"] {
+      color-scheme: light;
+      --md-surface: #F4F5F8;
+      --md-surface-dim: #E9ECF2;
+      --md-surface-lowest: #FFFFFF;
+      --md-surface-low: #F9FAFC;
+      --md-surface-container: #FFFFFF;
+      --md-surface-high: #ECEFF5;
+      --md-surface-highest: #E1E6F0;
+
+      --md-on-surface: #12151C;
+      --md-on-surface-variant: #525B6E;
+      --md-outline: #C6CEDD;
+      --md-outline-variant: rgba(18, 21, 28, 0.08);
+
+      --md-primary: #D9461F;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #FFE3DA;
+      --md-on-primary-container: #5C1907;
+
+      --md-secondary: #435570;
+      --md-secondary-container: #E4EBF7;
+      --md-on-secondary-container: #1B2A40;
+
+      --md-tertiary: #0F8A68;
+      --md-on-tertiary: #FFFFFF;
+      --md-tertiary-container: #D5F5EA;
+      --md-on-tertiary-container: #063D2D;
+
+      --md-error: #BA1A1A;
+      --md-error-container: #FFDAD6;
+      --md-on-error-container: #410002;
+
+      --md-scrim: rgba(15, 23, 42, 0.46);
+      --md-photo-stage: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F1F4F9 85%);
+      --md-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --md-elev-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    /* THEME 4: Sage Organic (Light Stone & Botanical M3) */
+    html[data-theme="sage"] {
+      color-scheme: light;
+      --md-surface: #F2F4F1;
+      --md-surface-dim: #E5EAE4;
+      --md-surface-lowest: #FFFFFF;
+      --md-surface-low: #F7F9F6;
+      --md-surface-container: #FFFFFF;
+      --md-surface-high: #E8EEE7;
+      --md-surface-highest: #DCE5DB;
+
+      --md-on-surface: #141C16;
+      --md-on-surface-variant: #4F5E53;
+      --md-outline: #BCC8BD;
+      --md-outline-variant: rgba(20, 28, 22, 0.09);
+
+      --md-primary: #1F6F54;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #D3F2E5;
+      --md-on-primary-container: #083324;
+
+      --md-secondary: #536356;
+      --md-secondary-container: #E2ECE3;
+      --md-on-secondary-container: #1C2B20;
+
+      --md-tertiary: #C85A28;
+      --md-on-tertiary: #FFFFFF;
+      --md-tertiary-container: #FCE3D7;
+      --md-on-tertiary-container: #4A1C07;
+
+      --md-error: #BA1A1A;
+      --md-error-container: #FFDAD6;
+      --md-on-error-container: #410002;
+
+      --md-scrim: rgba(16, 28, 20, 0.46);
+      --md-photo-stage: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFF3EE 85%);
+      --md-card-shadow: 0 1px 3px rgba(16, 28, 20, 0.06);
+      --md-elev-shadow: 0 12px 32px rgba(16, 28, 20, 0.14);
+    }
+
+    /* =====================================================================
+       BASE RESET & ACCESSIBILITY
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color var(--dur-med) var(--ease-standard), color var(--dur-med) var(--ease-standard);
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    :focus-visible {
+      outline: 2px solid var(--md-primary);
+      outline-offset: 2px;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .ms {
+      font-family: 'Material Symbols Rounded';
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+    }
+    .ms.fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+    /* Material Ripple container */
+    .ripple-host { position: relative; overflow: hidden; }
+    .md-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: currentColor;
+      opacity: 0.16;
+      pointer-events: none;
+      animation: mdRipple 520ms var(--ease-standard) forwards;
+    }
+    @keyframes mdRipple {
+      to { transform: scale(3.5); opacity: 0; }
+    }
+
+    /* =====================================================================
+       APP SHELL: NAVIGATION RAIL + MAIN STAGE + M3 CART SIDE SHEET
+       ===================================================================== */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--cart-w);
+      min-height: 100vh;
+    }
+
+    /* Navigation Rail (M3) */
+    .nav-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--md-surface-lowest);
+      border-right: 1px solid var(--md-outline-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 8px 20px;
+      gap: 8px;
+      z-index: 30;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+      transition: transform var(--dur-fast) var(--ease-standard);
+    }
+    .brand-mark:hover { transform: scale(1.04); }
+
+    .rail-items {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      flex: 1;
+    }
+    .rail-btn {
+      width: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+      color: var(--md-on-surface-variant);
+      transition: color var(--dur-fast) var(--ease-standard);
+      position: relative;
+    }
+    .rail-pill {
+      width: 56px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      display: grid;
+      place-items: center;
+      transition: background-color var(--dur-med) var(--ease-emphasized), color var(--dur-fast);
+    }
+    .rail-btn:hover .rail-pill { background: var(--md-surface-high); color: var(--md-on-surface); }
+    .rail-btn.active { color: var(--md-on-surface); }
+    .rail-btn.active .rail-pill {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .rail-btn.active .ms { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+    .rail-label { font-size: 11px; font-weight: 500; text-align: center; line-height: 1.15; }
+    .rail-dot {
+      position: absolute;
+      top: 4px;
+      right: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--md-tertiary);
+      display: none;
+    }
+    .rail-dot.show { display: block; }
+
+    .rail-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .rail-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      color: var(--md-on-surface-variant);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      transition: background-color var(--dur-fast), color var(--dur-fast);
+    }
+    .rail-icon-btn:hover { background: var(--md-surface-high); color: var(--md-on-surface); }
+
+    /* Main Workspace */
+    .main-stage {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top App Bar (M3) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: var(--topbar-h);
+      padding: 12px 24px;
+      background: color-mix(in srgb, var(--md-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* M3 Segmented Fulfillment Switch */
+    .segmented {
+      display: inline-flex;
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-fast), color var(--dur-fast);
+      white-space: nowrap;
+    }
+    .seg-btn .ms { font-size: 17px; }
+    .seg-btn:hover { color: var(--md-on-surface); }
+    .seg-btn.active {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .seg-badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+      font-family: var(--font-mono);
+    }
+
+    /* Address Pill */
+    .address-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--md-on-surface);
+      max-width: 240px;
+      transition: border-color var(--dur-fast), background-color var(--dur-fast);
+    }
+    .address-btn:hover { background: var(--md-surface-high); border-color: var(--md-outline); }
+    .address-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* M3 Search Bar */
+    .search-trigger {
+      flex: 1;
+      min-width: 200px;
+      max-width: 380px;
+      height: 44px;
+      padding: 0 14px 0 16px;
+      border-radius: var(--radius-full);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--md-on-surface-variant);
+      transition: border-color var(--dur-fast), background-color var(--dur-fast);
+    }
+    .search-trigger:focus-within {
+      border-color: var(--md-primary);
+      background: var(--md-surface-high);
+    }
+    .search-trigger input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: var(--md-on-surface);
+    }
+    .search-trigger input::placeholder { color: var(--md-on-surface-variant); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface-variant);
+      border: 1px solid var(--md-outline-variant);
+      white-space: nowrap;
+    }
+
+    /* Theme Swatch Selector (Material You) */
+    .theme-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: var(--radius-full);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      margin-left: auto;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      position: relative;
+      transition: transform var(--dur-fast);
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border-color: var(--md-on-surface); }
+    .swatch[data-set-theme="obsidian"] { background: linear-gradient(135deg, #171B22 50%, #FF7A45 50%); }
+    .swatch[data-set-theme="cyber"] { background: linear-gradient(135deg, #141B29 50%, #5CE1E6 50%); }
+    .swatch[data-set-theme="porcelain"] { background: linear-gradient(135deg, #FFFFFF 50%, #D9461F 50%); }
+    .swatch[data-set-theme="sage"] { background: linear-gradient(135deg, #F2F4F1 50%, #1F6F54 50%); }
+
+    /* Live Kitchen Telemetry Chip */
+    .telemetry-chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--md-tertiary);
+    }
+
+    /* =====================================================================
+       CONTENT VIEWS
+       ===================================================================== */
+    .view-container {
+      padding: 24px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .view-panel { display: none; animation: fadeRise var(--dur-med) var(--ease-emphasized); }
+    .view-panel.active { display: block; }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Spatial Module (Asymmetric Bento — Quiet Chrome + One Rich Moment) */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .hero-main {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--md-card-shadow);
+    }
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .m3-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      background: var(--md-surface-high);
+      color: var(--md-on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .m3-tag.accent {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+    }
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--md-on-surface-variant);
+      max-width: 48ch;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* M3 Buttons */
+    .btn-filled {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-full);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter var(--dur-fast), transform var(--dur-fast);
+    }
+    .btn-filled:hover { filter: brightness(1.06); }
+    .btn-filled:active { transform: scale(0.98); }
+
+    .btn-tonal {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-full);
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter var(--dur-fast), transform var(--dur-fast);
+    }
+    .btn-tonal:hover { filter: brightness(1.05); }
+
+    .btn-outlined {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--md-outline);
+      color: var(--md-on-surface);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--dur-fast);
+    }
+    .btn-outlined:hover { background: var(--md-surface-high); }
+
+    /* Hero Side Card: Interactive Featured Dish / Kitchen Telemetry */
+    .hero-feature {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 16px;
+      align-items: center;
+      box-shadow: var(--md-card-shadow);
+    }
+    .hero-feature-visual {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--md-photo-stage);
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      border: 1px solid var(--md-outline-variant);
+    }
+    .hero-feature-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+    }
+    .hero-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .mini-stat {
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+    .mini-stat-label { font-size: 11px; color: var(--md-on-surface-variant); }
+    .mini-stat-val { font-family: var(--font-mono); font-size: 14px; font-weight: 600; margin-top: 2px; }
+
+    /* =====================================================================
+       CATEGORIES & FILTER CHIPS (M3)
+       ===================================================================== */
+    .controls-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      color: var(--md-on-surface-variant);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .cat-chip:hover { background: var(--md-surface-high); color: var(--md-on-surface); }
+    .cat-chip.active {
+      background: var(--md-primary-container);
+      border-color: transparent;
+      color: var(--md-on-primary-container);
+    }
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .f-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--md-outline-variant);
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .f-chip .ms { font-size: 16px; }
+    .f-chip:hover { background: var(--md-surface-high); color: var(--md-on-surface); }
+    .f-chip.active {
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      border-color: transparent;
+    }
+
+    .sort-select {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-xs);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      font-size: 13px;
+      color: var(--md-on-surface);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       PRODUCT GRID — M3 TONAL CARDS WITH UNCROPPED PRODUCT PHOTOS
+       ===================================================================== */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 24px 0 14px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+      gap: 16px;
+    }
+    .p-card {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--dur-fast), background-color var(--dur-fast), transform var(--dur-fast);
+      box-shadow: var(--md-card-shadow);
+    }
+    .p-card:hover {
+      border-color: var(--md-outline);
+      background: var(--md-surface-high);
+      transform: translateY(-2px);
+    }
+    .p-media {
+      position: relative;
+      height: 164px;
+      border-radius: var(--radius-md);
+      background: var(--md-photo-stage);
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .p-media img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform var(--dur-med) var(--ease-emphasized);
+    }
+    .p-card:hover .p-media img { transform: scale(1.04); }
+    .p-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .p-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
+      border: 1px solid var(--md-outline-variant);
+    }
+    .p-badge.primary {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: transparent;
+    }
+    .p-kcal {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--md-surface-lowest) 85%, transparent);
+      color: var(--md-on-surface-variant);
+    }
+
+    .p-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      padding: 0 4px;
+    }
+    .p-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+    .p-desc {
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .p-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 2px;
+      margin-top: auto;
+    }
+    .p-price-wrap { display: flex; flex-direction: column; }
+    .p-price {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .p-weight {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--md-on-surface-variant);
+    }
+    .p-add-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-full);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color var(--dur-fast), color var(--dur-fast);
+    }
+    .p-add-btn:hover {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    /* =====================================================================
+       VIEW 2: HALF & HALF PIZZA LAB (50/50 INTERACTIVE CONSTRUCTOR)
+       ===================================================================== */
+    .half-lab {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 20px;
+      align-items: start;
+    }
+    .half-stage-card {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .half-disc-wrap {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--md-photo-stage);
+      border: 1px solid var(--md-outline-variant);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .half-layer {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      place-items: center;
+      transition: transform var(--dur-slow) var(--ease-emphasized);
+    }
+    .half-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .half-layer.left { clip-path: inset(0 50% 0 0); }
+    .half-layer.right { clip-path: inset(0 0 0 50%); }
+    .half-divider {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 50%;
+      width: 2px;
+      background: var(--md-primary);
+      transform: translateX(-50%);
+      opacity: 0.8;
+    }
+    .half-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+    .half-slot-pill {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .half-slot-pill.selected { border-color: var(--md-primary); background: var(--md-surface-high); }
+    .half-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .half-opt {
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: border-color var(--dur-fast), background-color var(--dur-fast);
+    }
+    .half-opt:hover { background: var(--md-surface-high); }
+    .half-opt.active { border-color: var(--md-primary); background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .half-opt img { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
+    .half-opt-name { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+    .half-opt-price { font-family: var(--font-mono); font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+    .macro-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .macro-cell {
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+    .macro-cell .val { font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
+    .macro-cell .lbl { font-size: 11px; color: var(--md-on-surface-variant); }
+
+    /* =====================================================================
+       VIEW 3: COMBO BUILDER
+       ===================================================================== */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .combo-slot {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .combo-slot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .combo-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-low);
+    }
+    .combo-preview img { width: 56px; height: 56px; object-fit: contain; }
+    .combo-summary-bar {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       VIEW 4: LIVE ORDER TELEMETRY TRACKER
+       ===================================================================== */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+    .tracker-card {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pipeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pipe-step {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      opacity: 0.55;
+      transition: opacity var(--dur-med), border-color var(--dur-med), background-color var(--dur-med);
+    }
+    .pipe-step.done { opacity: 1; }
+    .pipe-step.done .pipe-icon { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .pipe-step.current {
+      opacity: 1;
+      border-color: var(--md-primary);
+      background: var(--md-surface-high);
+    }
+    .pipe-step.current .pipe-icon { background: var(--md-primary); color: var(--md-on-primary); }
+    .pipe-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--md-surface-highest);
+      display: grid;
+      place-items: center;
+    }
+    .map-canvas {
+      width: 100%;
+      height: 290px;
+      border-radius: var(--radius-lg);
+      background: var(--md-surface-lowest);
+      border: 1px solid var(--md-outline-variant);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* =====================================================================
+       VIEW 5: ELCHO'S PASS LOYALTY & HISTORY
+       ===================================================================== */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .loyalty-card {
+      background: linear-gradient(145deg, var(--md-surface-highest) 0%, var(--md-surface-lowest) 100%);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .history-item {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       RIGHT SIDE SHEET: SMART CART (M3 STANDARD / MODAL SIDE SHEET)
+       ===================================================================== */
+    .cart-sheet {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--md-surface-lowest);
+      border-left: 1px solid var(--md-outline-variant);
+      display: flex;
+      flex-direction: column;
+      z-index: 35;
+    }
+    .cart-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cart-header h2 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-count-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    /* Free delivery bar */
+    .delivery-meter {
+      padding: 12px 20px;
+      background: var(--md-surface-low);
+      border-bottom: 1px solid var(--md-outline-variant);
+    }
+    .meter-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 6px;
+    }
+    .meter-track {
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--md-surface-highest);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-full);
+      background: var(--md-tertiary);
+      transition: width var(--dur-slow) var(--ease-emphasized);
+    }
+
+    .cart-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-empty {
+      margin: auto 0;
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--md-on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-empty .ms {
+      font-size: 44px;
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-xl);
+      background: var(--md-surface-container);
+    }
+
+    .c-item {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .c-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-xs);
+      background: var(--md-photo-stage);
+      object-fit: contain;
+      padding: 4px;
+    }
+    .c-item-title { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+    .c-item-meta { font-size: 11.5px; color: var(--md-on-surface-variant); margin-top: 2px; }
+    .c-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--md-surface-high);
+      border-radius: var(--radius-full);
+      padding: 2px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      color: var(--md-on-surface);
+    }
+    .qty-btn:hover { background: var(--md-surface-highest); }
+    .qty-val { font-family: var(--font-mono); font-size: 12.5px; min-width: 20px; text-align: center; }
+
+    /* Smart Upsell Strip inside Cart */
+    .upsell-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-low);
+      border: 1px dashed var(--md-outline);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .upsell-box img { width: 38px; height: 38px; object-fit: contain; }
+
+    /* Cart Footer Controls: Promo, Points, Split Bill, Total */
+    .cart-footer {
+      border-top: 1px solid var(--md-outline-variant);
+      padding: 14px 20px 18px;
+      background: var(--md-surface-low);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .promo-row {
+      display: flex;
+      gap: 6px;
+    }
+    .promo-input {
+      flex: 1;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-xs);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      text-transform: uppercase;
+    }
+    .promo-hints {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .promo-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--md-surface-high);
+      color: var(--md-on-surface-variant);
+    }
+    .promo-pill:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
+    }
+
+    /* M3 Switch */
+    .m3-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--md-surface-highest);
+      border: 1px solid var(--md-outline);
+      position: relative;
+      transition: background-color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .m3-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--md-on-surface-variant);
+      transition: transform var(--dur-fast) var(--ease-emphasized), background-color var(--dur-fast);
+    }
+    .m3-switch.on {
+      background: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+    .m3-switch.on::after {
+      transform: translateX(18px);
+      background: var(--md-on-primary);
+    }
+
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+    }
+    .sum-row { display: flex; justify-content: space-between; color: var(--md-on-surface-variant); }
+    .sum-row.total {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--md-on-surface);
+      padding-top: 6px;
+      border-top: 1px solid var(--md-outline-variant);
+      margin-top: 2px;
+    }
+    .split-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-xs);
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .split-box.show { display: flex; }
+
+    /* =====================================================================
+       M3 DIALOGS & MODALS (CONFIGURATOR, COMMAND PALETTE, CHECKOUT)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--md-scrim);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 180ms var(--ease-standard); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .m3-dialog {
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--md-elev-shadow);
+      animation: dialogIn 240ms var(--ease-emphasized);
+    }
+    @keyframes dialogIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dialog-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dialog-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .dialog-foot {
+      padding: 16px 24px;
+      border-top: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-low);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cfg-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+    }
+    .cfg-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .cfg-photo-box {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: var(--md-photo-stage);
+      border: 1px solid var(--md-outline-variant);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+    .cfg-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform var(--dur-med) var(--ease-emphasized);
+    }
+
+    .toppings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .top-chip {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      text-align: left;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color var(--dur-fast), background-color var(--dur-fast);
+    }
+    .top-chip:hover { background: var(--md-surface-high); }
+    .top-chip.active {
+      border-color: var(--md-primary);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    /* Command Palette */
+    .cmd-dialog { max-width: 560px; }
+    .cmd-input-wrap {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cmd-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 15px;
+    }
+    .cmd-results {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmd-row {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .cmd-row:hover { background: var(--md-surface-high); }
+
+    /* Snackbar (M3) */
+    .snackbar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--md-on-surface);
+      color: var(--md-surface);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-fast), transform var(--dur-med) var(--ease-emphasized);
+      z-index: 90;
+      box-shadow: var(--md-elev-shadow);
+    }
+    .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Mobile Bottom Bar & Floating Cart FAB */
+    .mobile-nav { display: none; }
+    .mobile-cart-fab { display: none; }
+    .cart-close-mobile { display: none; }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1180px) {
+      .app-shell { grid-template-columns: var(--rail-w) minmax(0, 1fr); }
+      .cart-sheet {
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: min(400px, 100vw);
+        transform: translateX(100%);
+        transition: transform var(--dur-med) var(--ease-emphasized);
+        box-shadow: var(--md-elev-shadow);
+      }
+      .cart-sheet.open { transform: translateX(0); }
+      .cart-close-mobile { display: grid; }
+      .mobile-cart-fab {
+        display: inline-flex;
+        position: fixed;
+        right: 20px;
+        bottom: 24px;
+        height: 56px;
+        padding: 0 20px;
+        border-radius: var(--radius-md);
+        background: var(--md-primary);
+        color: var(--md-on-primary);
+        font-weight: 600;
+        align-items: center;
+        gap: 10px;
+        box-shadow: var(--md-elev-shadow);
+        z-index: 40;
+      }
+      .hero-bento, .half-lab, .tracker-grid, .pass-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { grid-template-columns: 1fr; padding-bottom: 78px; }
+      .nav-rail { display: none; }
+      .top-bar { padding: 10px 14px; gap: 10px; }
+      .view-container { padding: 14px; }
+      .cfg-layout { grid-template-columns: 1fr; }
+      .hero-feature { grid-template-columns: 1fr; }
+      .mobile-cart-fab { bottom: 84px; right: 14px; }
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 68px;
+        background: var(--md-surface-lowest);
+        border-top: 1px solid var(--md-outline-variant);
+        z-index: 45;
+        padding: 4px 6px;
+      }
+      .m-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: var(--md-on-surface-variant);
+        font-size: 11px;
+      }
+      .m-nav-btn.active { color: var(--md-primary); font-weight: 600; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== LEFT M3 NAVIGATION RAIL ==================== -->
+    <aside class="nav-rail" aria-label="Основная навигация">
+      <button class="brand-mark ripple-host" onclick="switchView('menu')" title="Elcho's Pizza — На главную">EP</button>
+      <nav class="rail-items">
+        <button class="rail-btn active" data-view="menu" onclick="switchView('menu')">
+          <span class="rail-pill"><span class="ms">local_pizza</span></span>
+          <span class="rail-label">Меню</span>
+        </button>
+        <button class="rail-btn" data-view="half" onclick="switchView('half')">
+          <span class="rail-pill"><span class="ms">contrast</span></span>
+          <span class="rail-label">50 / 50</span>
+        </button>
+        <button class="rail-btn" data-view="combo" onclick="switchView('combo')">
+          <span class="rail-pill"><span class="ms">bento</span></span>
+          <span class="rail-label">Комбо</span>
+        </button>
+        <button class="rail-btn" data-view="tracker" onclick="switchView('tracker')">
+          <span class="rail-pill"><span class="ms">radar</span></span>
+          <span class="rail-label">Трекинг</span>
+          <span class="rail-dot" id="trackerDot"></span>
+        </button>
+        <button class="rail-btn" data-view="profile" onclick="switchView('profile')">
+          <span class="rail-pill"><span class="ms">loyalty</span></span>
+          <span class="rail-label">Pass</span>
+        </button>
+      </nav>
+      <div class="rail-footer">
+        <button class="rail-icon-btn" onclick="openCmd()" title="Быстрый поиск и команды (Ctrl+K)" aria-label="Поиск">
+          <span class="ms">terminal</span>
+        </button>
+        <a class="rail-icon-btn" href="index.html" title="Вернуться к текущему сайту" aria-label="Текущая версия">
+          <span class="ms">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-stage">
+      <!-- M3 Top App Bar -->
+      <header class="top-bar">
+        <div class="segmented" role="tablist" aria-label="Способ получения">
+          <button class="seg-btn active" data-mode="delivery" onclick="setFulfillment('delivery')">
+            <span class="ms">two_wheeler</span>Доставка
+          </button>
+          <button class="seg-btn" data-mode="pickup" onclick="setFulfillment('pickup')">
+            <span class="ms">storefront</span>Самовывоз <span class="seg-badge">-10%</span>
+          </button>
+          <button class="seg-btn" data-mode="dinein" onclick="setFulfillment('dinein')">
+            <span class="ms">table_restaurant</span>В зале
+          </button>
+        </div>
+
+        <button class="address-btn ripple-host" onclick="cycleAddress()" title="Сменить адрес или стол">
+          <span class="ms" style="font-size:18px; color:var(--md-primary)">location_on</span>
+          <span class="address-text" id="addressDisplay">ул. Тверская, 14, кв. 42</span>
+        </button>
+
+        <div class="search-trigger">
+          <span class="ms">search</span>
+          <input type="text" id="searchInput" placeholder="Пицца, состав, ккал..." aria-label="Поиск блюд" oninput="onSearchInput(this.value)" />
+          <button class="kbd" onclick="openCmd()" title="Открыть палитру команд">Ctrl K</button>
+        </div>
+
+        <div class="telemetry-chip" title="Живая телеметрия кухни KDS">
+          <span class="live-dot"></span>
+          <span>Печь 380°C • 24 мин</span>
+        </div>
+
+        <div class="theme-swatches" role="group" aria-label="Цветовая схема Material You">
+          <button class="swatch active" data-set-theme="obsidian" onclick="setTheme('obsidian')" title="Obsidian Ember (Тёмная)"></button>
+          <button class="swatch" data-set-theme="cyber" onclick="setTheme('cyber')" title="Titanium Cyber (Неон)"></button>
+          <button class="swatch" data-set-theme="porcelain" onclick="setTheme('porcelain')" title="Porcelain Studio (Светлая)"></button>
+          <button class="swatch" data-set-theme="sage" onclick="setTheme('sage')" title="Sage Organic (Светло-зелёная)"></button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="view-container">
+        <!-- ========== VIEW 1: MENU ========== -->
+        <section class="view-panel active" id="view-menu">
+          <!-- Asymmetric Spatial Hero -->
+          <div class="hero-bento">
+            <div class="hero-main">
+              <div>
+                <div class="hero-meta-row" style="margin-bottom:14px">
+                  <span class="m3-tag accent"><span class="ms" style="font-size:15px">bolt</span>SLA доставки 30 мин</span>
+                  <span class="m3-tag"><span class="ms" style="font-size:15px">local_fire_department</span>Дровяная печь</span>
+                  <span class="m3-tag mono">44 позиции</span>
+                </div>
+                <h1 class="hero-title">Пиццерия нового поколения Elcho's Pizza</h1>
+                <p class="hero-subtitle" style="margin-top:10px">
+                  Собирайте половинки 50/50 с живым расчётом КБЖУ, отслеживайте температуру в термосумке на карте и делите чек на компанию в один клик.
+                </p>
+              </div>
+              <div class="hero-actions">
+                <button class="btn-filled ripple-host" onclick="switchView('half')">
+                  <span class="ms">contrast</span>Собрать 50 / 50
+                </button>
+                <button class="btn-tonal ripple-host" onclick="switchView('combo')">
+                  <span class="ms">bento</span>Конструктор комбо −18%
+                </button>
+                <button class="btn-outlined ripple-host" onclick="switchView('tracker')">
+                  <span class="ms">radar</span>Live-трекер
+                </button>
+              </div>
+            </div>
+
+            <!-- Single Rich Focal Moment: Chef Pick + Kitchen Telemetry -->
+            <div class="hero-feature">
+              <div>
+                <span class="m3-tag accent" style="margin-bottom:8px">Выбор шефа</span>
+                <h3 style="font-family:var(--font-display); font-size:20px; font-weight:600; line-height:1.2">Elcho's Special</h3>
+                <p style="font-size:12.5px; color:var(--md-on-surface-variant); margin:6px 0 12px">
+                  Бекон, митболы из говядины, пепперони, моцарелла и 5 свежих овощей.
+                </p>
+                <button class="btn-tonal ripple-host" style="height:36px; padding:0 14px; font-size:13px" onclick="openConfigModal(2)">
+                  Настроить • 589 ₽
+                </button>
+                <div class="hero-telemetry-grid">
+                  <div class="mini-stat">
+                    <div class="mini-stat-label">Печь</div>
+                    <div class="mini-stat-val">380°C</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div class="mini-stat-label">Очередь</div>
+                    <div class="mini-stat-val">3 зак.</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div class="mini-stat-label">Кэшбэк</div>
+                    <div class="mini-stat-val">7%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-feature-visual" onclick="openConfigModal(2)" style="cursor:pointer" title="Открыть конфигуратор">
+                <img src="img/pizza_2.png" alt="Elcho's Special" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Tabs & Smart Filters -->
+          <div class="controls-strip">
+            <div class="cat-bar" id="catBar" role="tablist" aria-label="Категории меню"></div>
+            <div class="filter-row">
+              <div class="filter-chips" id="filterChips">
+                <button class="f-chip" data-tag="hit" onclick="toggleTag('hit')"><span class="ms">stars</span>Хиты</button>
+                <button class="f-chip" data-tag="spicy" onclick="toggleTag('spicy')"><span class="ms">whatshot</span>Острое</button>
+                <button class="f-chip" data-tag="veggie" onclick="toggleTag('veggie')"><span class="ms">eco</span>Без мяса</button>
+                <button class="f-chip" data-tag="protein" onclick="toggleTag('protein')"><span class="ms">fitness_center</span>Сытное</button>
+              </div>
+              <select class="sort-select" id="sortSelect" aria-label="Сортировка" onchange="renderCatalog()">
+                <option value="default">По популярности</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="kcal-asc">Меньше калорий</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Catalog -->
+          <div id="catalogMount"></div>
+        </section>
+
+        <!-- ========== VIEW 2: HALF & HALF 50/50 LAB ========== -->
+        <section class="view-panel" id="view-half">
+          <div class="section-head" style="margin-top:0">
+            <h2>Лаборатория половинок 50 / 50</h2>
+            <span>Соберите две разные пиццы на одном тесте</span>
+          </div>
+          <div class="half-lab">
+            <div class="half-stage-card">
+              <div class="half-disc-wrap">
+                <div class="half-layer left" id="halfLeftImg"><img src="img/pizza_1.png" alt="Левая половина" /></div>
+                <div class="half-layer right" id="halfRightImg"><img src="img/pizza_4.png" alt="Правая половина" /></div>
+                <div class="half-divider"></div>
+              </div>
+
+              <div class="half-labels">
+                <button class="half-slot-pill selected" id="slotLeftBtn" onclick="selectHalfSide('left')">
+                  <span style="font-size:11px; color:var(--md-on-surface-variant)">ЛЕВАЯ ПОЛОВИНА</span>
+                  <strong id="halfLeftName" style="font-size:15px">Пепперони</strong>
+                </button>
+                <button class="half-slot-pill" id="slotRightBtn" onclick="selectHalfSide('right')">
+                  <span style="font-size:11px; color:var(--md-on-surface-variant)">ПРАВАЯ ПОЛОВИНА</span>
+                  <strong id="halfRightName" style="font-size:15px">Четыре сыра</strong>
+                </button>
+              </div>
+
+              <div class="macro-bar" id="halfMacros"></div>
+
+              <div style="width:100%">
+                <div style="font-size:12px; color:var(--md-on-surface-variant); margin-bottom:8px">
+                  Выберите пиццу для <strong id="halfSideHint" style="color:var(--md-primary)">левой половины</strong>:
+                </div>
+                <div class="half-picker-grid" id="halfPickerGrid"></div>
+              </div>
+            </div>
+
+            <div class="tracker-card">
+              <h3 style="font-family:var(--font-display); font-size:18px">Параметры сборки</h3>
+              <div>
+                <div style="font-size:12px; color:var(--md-on-surface-variant); margin-bottom:8px">Диаметр</div>
+                <div class="segmented" style="width:100%" id="halfSizeGroup">
+                  <button class="seg-btn" style="flex:1; justify-content:center" onclick="setHalfSize(30, 1.0, this)">30 см</button>
+                  <button class="seg-btn active" style="flex:1; justify-content:center" onclick="setHalfSize(35, 1.32, this)">35 см</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--md-on-surface-variant); margin-bottom:8px">Тесто и борт</div>
+                <div class="filter-chips" id="halfDoughGroup">
+                  <button class="f-chip active" onclick="setHalfDough('Традиционное', 0, this)">Традиционное</button>
+                  <button class="f-chip" onclick="setHalfDough('Тонкое', 0, this)">Тонкое</button>
+                  <button class="f-chip" onclick="setHalfDough('Сырный борт', 149, this)">Сырный борт +149 ₽</button>
+                </div>
+              </div>
+              <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--md-outline-variant)">
+                <div class="sum-row" style="margin-bottom:6px">
+                  <span>Вес готовой пиццы</span>
+                  <span class="mono" id="halfWeightOut">680 г</span>
+                </div>
+                <div class="sum-row total" style="border:none; padding:0; margin-bottom:14px">
+                  <span>Итого</span>
+                  <span class="mono" id="halfPriceOut">719 ₽</span>
+                </div>
+                <button class="btn-filled ripple-host" style="width:100%" onclick="addHalfToCart()">
+                  <span class="ms">add_shopping_cart</span>Добавить половинчатую в корзину
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 3: COMBO BUILDER ========== -->
+        <section class="view-panel" id="view-combo">
+          <div class="section-head" style="margin-top:0">
+            <h2>Интерактивный комбо-сборщик</h2>
+            <span>Соберите сет из 4 позиций со скидкой 18%</span>
+          </div>
+          <div class="combo-grid" id="comboSlotsMount"></div>
+          <div class="combo-summary-bar">
+            <div>
+              <div style="font-size:12.5px; color:var(--md-on-surface-variant)">Ваш персональный сет (выгода 18%)</div>
+              <div style="display:flex; align-items:baseline; gap:12px; margin-top:4px">
+                <span class="mono" style="font-size:26px; font-weight:700" id="comboTotalOut">0 ₽</span>
+                <span class="mono" style="font-size:14px; color:var(--md-on-surface-variant); text-decoration:line-through" id="comboOldOut">0 ₽</span>
+                <span class="m3-tag accent mono" id="comboSaveOut">Экономия 0 ₽</span>
+              </div>
+            </div>
+            <button class="btn-filled ripple-host" onclick="addCustomComboToCart()">
+              <span class="ms">bento</span>Добавить комбо в корзину
+            </button>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 4: LIVE TELEMETRY TRACKER ========== -->
+        <section class="view-panel" id="view-tracker">
+          <div class="section-head" style="margin-top:0">
+            <h2>Live-телеметрия заказа <span class="mono" id="trackOrderId">#EP-4092</span></h2>
+            <button class="btn-outlined" onclick="advanceTrackerStep()">
+              <span class="ms">fast_forward</span>Симуляция: следующий этап
+            </button>
+          </div>
+          <div class="tracker-grid">
+            <div class="tracker-card">
+              <div style="display:flex; align-items:center; justify-content:space-between">
+                <div>
+                  <div style="font-size:12px; color:var(--md-on-surface-variant)">Прогноз прибытия (SLA)</div>
+                  <div class="mono" style="font-size:32px; font-weight:700; line-height:1.15" id="trackEta">24:15</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="m3-tag accent" id="trackStatusBadge">Дровяная печь 380°C</div>
+                  <div style="font-size:12px; color:var(--md-on-surface-variant); margin-top:6px" id="trackAddrOut">ул. Тверская, 14, кв. 42</div>
+                </div>
+              </div>
+
+              <div class="pipeline-steps" id="pipelineMount"></div>
+            </div>
+
+            <div class="tracker-card">
+              <div style="display:flex; align-items:center; justify-content:space-between">
+                <h3 style="font-family:var(--font-display); font-size:17px">Маршрут и датчики доставки</h3>
+                <span class="m3-tag mono"><span class="ms" style="font-size:15px">thermostat</span>Термосумка 74°C</span>
+              </div>
+              <div class="map-canvas">
+                <svg viewBox="0 0 500 290" width="100%" height="100%" aria-label="Схема маршрута доставки">
+                  <defs>
+                    <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
+                    </pattern>
+                  </defs>
+                  <rect width="500" height="290" fill="url(#gridPat)" />
+                  <!-- Stylized city roads -->
+                  <path d="M 40 250 L 140 190 L 290 190 L 380 95 L 450 70" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 70 40 L 180 120 L 290 190 L 320 265" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-width="6" stroke-linecap="round" />
+                  <!-- Active route line -->
+                  <path id="routePath" d="M 56 238 L 140 190 L 290 190 L 380 95 L 444 72" fill="none" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" />
+                  <!-- Origin: Pizzeria -->
+                  <circle cx="56" cy="238" r="10" fill="var(--md-surface-high)" stroke="var(--md-primary)" stroke-width="3" />
+                  <text x="42" y="268" fill="currentColor" font-size="11" font-family="Inter" opacity="0.8">Кухня KDS</text>
+                  <!-- Destination: Client -->
+                  <circle cx="444" cy="72" r="10" fill="var(--md-tertiary-container)" stroke="var(--md-tertiary)" stroke-width="3" />
+                  <text x="410" y="52" fill="currentColor" font-size="11" font-family="Inter" opacity="0.8">Ваш адрес</text>
+                  <!-- Moving Courier Marker -->
+                  <g id="courierPin" transform="translate(140, 190)" style="transition: transform 600ms cubic-bezier(0.05,0.7,0.1,1)">
+                    <circle r="14" fill="var(--md-primary)" fill-opacity="0.22" />
+                    <circle r="7" fill="var(--md-primary)" stroke="var(--md-on-primary)" stroke-width="2" />
+                  </g>
+                </svg>
+              </div>
+              <div class="hero-telemetry-grid" style="margin-top:0">
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Курьер</div>
+                  <div class="mini-stat-val" style="font-size:13px">Алексей Б.</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Дистанция</div>
+                  <div class="mini-stat-val" id="trackDist">1.8 км</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Оценка</div>
+                  <div class="mini-stat-val">4.96 ★</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW 5: ELCHO'S PASS LOYALTY ========== -->
+        <section class="view-panel" id="view-profile">
+          <div class="section-head" style="margin-top:0">
+            <h2>Elcho's Pass и история заказов</h2>
+            <span>Уровень Titanium • Кэшбэк 7%</span>
+          </div>
+          <div class="pass-grid">
+            <div class="loyalty-card">
+              <div style="display:flex; justify-content:space-between; align-items:center">
+                <div>
+                  <div style="font-size:11px; color:var(--md-on-surface-variant); letter-spacing:0.06em">ELCHO'S PASS</div>
+                  <div style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-top:2px">Titanium Member</div>
+                </div>
+                <span class="ms fill" style="font-size:28px; color:var(--md-primary)">workspace_premium</span>
+              </div>
+              <div>
+                <div style="font-size:12px; color:var(--md-on-surface-variant)">Доступно к списанию в корзине</div>
+                <div class="mono" style="font-size:36px; font-weight:700; color:var(--md-primary)" id="loyaltyPointsOut">420 ₽</div>
+              </div>
+              <div>
+                <div class="meter-text">
+                  <span>До уровня Black (10% кэшбэк)</span>
+                  <span class="mono">6 840 / 10 000 ₽</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="width:68%; background:var(--md-primary)"></div></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:12px; color:var(--md-on-surface-variant)">
+                <span>ID #EP-88412</span>
+                <span>Списание до 30% чека</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:17px; margin-bottom:12px">Недавние заказы — повтор в 1 клик</h3>
+              <div class="history-list" id="historyMount"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== RIGHT M3 SMART CART SHEET ==================== -->
+    <aside class="cart-sheet" id="cartSheet" aria-label="Корзина заказа">
+      <div class="cart-header">
+        <h2>
+          Корзина
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </h2>
+        <div style="display:flex; gap:4px">
+          <button class="rail-icon-btn" style="width:34px; height:34px" onclick="clearCart()" title="Очистить корзину" aria-label="Очистить корзину">
+            <span class="ms" style="font-size:18px">delete_sweep</span>
+          </button>
+          <button class="rail-icon-btn cart-close-mobile" style="width:34px; height:34px" onclick="toggleCartSheet(false)" aria-label="Закрыть корзину">
+            <span class="ms" style="font-size:18px">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="delivery-meter">
+        <div class="meter-text">
+          <span id="freeDelivLabel">До бесплатной доставки: 800 ₽</span>
+          <span class="mono" id="freeDelivPct">0%</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="freeDelivBar"></div>
+        </div>
+      </div>
+
+      <div class="cart-scroll" id="cartItemsMount"></div>
+
+      <div class="cart-footer">
+        <div>
+          <div class="promo-row">
+            <input class="promo-input" id="promoInput" placeholder="Промокод" aria-label="Промокод" />
+            <button class="btn-tonal" style="height:36px; padding:0 14px; font-size:12.5px" onclick="applyPromo()">Ок</button>
+          </div>
+          <div class="promo-hints" style="margin-top:6px">
+            <button class="promo-pill" onclick="quickPromo('PIZZA10')">PIZZA10 (−10%)</button>
+            <button class="promo-pill" onclick="quickPromo('ELCHOS15')">ELCHOS15 (−15%)</button>
+            <button class="promo-pill" onclick="quickPromo('ELCHOS20')">ELCHOS20 (−20%)</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span>Списать баллы Pass (<span class="mono" id="cartAvailPts">420 ₽</span>)</span>
+          <button class="m3-switch" id="pointsSwitch" role="switch" aria-checked="false" onclick="togglePoints()"></button>
+        </div>
+
+        <div class="toggle-row">
+          <span>Разделить счёт на компанию</span>
+          <button class="m3-switch" id="splitSwitch" role="switch" aria-checked="false" onclick="toggleSplit()"></button>
+        </div>
+        <div class="split-box" id="splitBox">
+          <span>Друзей: <strong class="mono" id="splitCount">2</strong></span>
+          <div style="display:flex; align-items:center; gap:6px">
+            <button class="qty-btn" onclick="changeSplit(-1)">−</button>
+            <button class="qty-btn" onclick="changeSplit(1)">+</button>
+            <strong class="mono" id="splitPerPerson">0 ₽ / чел</strong>
+          </div>
+        </div>
+
+        <div class="summary-lines" id="cartSummaryLines"></div>
+
+        <button class="btn-filled ripple-host" style="width:100%" id="checkoutBtn" onclick="openCheckout()">
+          <span>Оформить заказ</span>
+          <span class="mono" id="checkoutBtnTotal">0 ₽</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Nav & Cart FAB -->
+  <button class="mobile-cart-fab ripple-host" onclick="toggleCartSheet(true)" aria-label="Открыть корзину">
+    <span class="ms">shopping_bag</span>
+    <span id="fabCartText">Корзина • 0 ₽</span>
+  </button>
+
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <button class="m-nav-btn active" data-view="menu" onclick="switchView('menu')"><span class="ms">local_pizza</span>Меню</button>
+    <button class="m-nav-btn" data-view="half" onclick="switchView('half')"><span class="ms">contrast</span>50/50</button>
+    <button class="m-nav-btn" data-view="combo" onclick="switchView('combo')"><span class="ms">bento</span>Комбо</button>
+    <button class="m-nav-btn" data-view="tracker" onclick="switchView('tracker')"><span class="ms">radar</span>Трекинг</button>
+    <button class="m-nav-btn" data-view="profile" onclick="switchView('profile')"><span class="ms">loyalty</span>Pass</button>
+  </nav>
+
+  <!-- ==================== MODAL 1: DEEP PRODUCT CONFIGURATOR ==================== -->
+  <div class="modal-backdrop" id="configModal" onclick="if(event.target===this) closeModal('configModal')">
+    <div class="m3-dialog" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+      <div class="dialog-head">
+        <div>
+          <h3 id="cfgTitle" style="font-family:var(--font-display); font-size:20px; font-weight:600">Пепперони</h3>
+          <div id="cfgSubtitle" style="font-size:12.5px; color:var(--md-on-surface-variant)"></div>
+        </div>
+        <button class="rail-icon-btn" style="width:36px; height:36px" onclick="closeModal('configModal')" aria-label="Закрыть">
+          <span class="ms">close</span>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="cfg-layout">
+          <div class="cfg-stage">
+            <div class="cfg-photo-box">
+              <img id="cfgImg" src="" alt="" />
+            </div>
+            <div class="macro-bar" id="cfgMacros" style="grid-template-columns: repeat(2, 1fr)"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px">
+            <p id="cfgDesc" style="font-size:13.5px; color:var(--md-on-surface-variant)"></p>
+
+            <div id="cfgPizzaControls">
+              <div style="font-size:12px; color:var(--md-on-surface-variant); margin-bottom:6px">Размер</div>
+              <div class="segmented" style="width:100%" id="cfgSizes"></div>
+
+              <div style="font-size:12px; color:var(--md-on-surface-variant); margin:14px 0 6px">Тесто и бортик</div>
+              <div class="filter-chips" id="cfgDoughs"></div>
+
+              <div style="font-size:12px; color:var(--md-on-surface-variant); margin:14px 0 4px">Добавить ингредиенты</div>
+              <div class="toppings-grid" id="cfgToppings"></div>
+
+              <div style="font-size:12px; color:var(--md-on-surface-variant); margin:14px 0 6px">Убрать из рецепта (бесплатно)</div>
+              <div class="filter-chips" id="cfgExcludes"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <div>
+          <div style="font-size:11.5px; color:var(--md-on-surface-variant)">Вес: <span class="mono" id="cfgWeight">420 г</span></div>
+          <div class="mono" style="font-size:22px; font-weight:700" id="cfgPrice">499 ₽</div>
+        </div>
+        <button class="btn-filled ripple-host" onclick="commitConfigToCart()">
+          <span class="ms">add_shopping_cart</span>Добавить в корзину
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: COMMAND PALETTE (CTRL+K) ==================== -->
+  <div class="modal-backdrop" id="cmdModal" onclick="if(event.target===this) closeModal('cmdModal')">
+    <div class="m3-dialog cmd-dialog" role="dialog" aria-modal="true" aria-label="Быстрый поиск">
+      <div class="cmd-input-wrap">
+        <span class="ms">search</span>
+        <input type="text" id="cmdInput" placeholder="Найти блюдо, промокод или раздел..." oninput="renderCmd(this.value)" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CHECKOUT DIALOG ==================== -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeModal('checkoutModal')">
+    <div class="m3-dialog" style="max-width:520px" role="dialog" aria-modal="true" aria-label="Оформление заказа">
+      <div class="dialog-head">
+        <h3 style="font-family:var(--font-display); font-size:20px; font-weight:600">Подтверждение заказа</h3>
+        <button class="rail-icon-btn" style="width:36px; height:36px" onclick="closeModal('checkoutModal')" aria-label="Закрыть">
+          <span class="ms">close</span>
+        </button>
+      </div>
+      <div class="dialog-body" style="display:flex; flex-direction:column; gap:14px">
+        <div class="mini-stat" style="padding:12px 14px">
+          <div class="mini-stat-label">Получение и адрес</div>
+          <div style="font-weight:600; margin-top:2px" id="chkModeAddr">Доставка • ул. Тверская, 14, кв. 42</div>
+        </div>
+        <div>
+          <div style="font-size:12px; color:var(--md-on-surface-variant); margin-bottom:6px">Способ оплаты</div>
+          <div class="segmented" style="width:100%" id="payGroup">
+            <button class="seg-btn active" style="flex:1; justify-content:center" onclick="selectPay('СБП QR', this)"><span class="ms">qr_code_2</span>СБП</button>
+            <button class="seg-btn" style="flex:1; justify-content:center" onclick="selectPay('Картой онлайн', this)"><span class="ms">credit_card</span>Карта</button>
+            <button class="seg-btn" style="flex:1; justify-content:center" onclick="selectPay('При получении', this)"><span class="ms">payments</span>Курьеру</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; color:var(--md-on-surface-variant); margin-bottom:6px">Комментарий кухне / курьеру</div>
+          <input class="promo-input" id="chkComment" style="width:100%; text-transform:none; font-family:var(--font-body)" placeholder="Домофон 42, без звонка в дверь..." />
+        </div>
+        <div class="summary-lines" id="chkSummary"></div>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn-outlined" onclick="closeModal('checkoutModal')">Назад</button>
+        <button class="btn-filled ripple-host" onclick="placeOrder()">
+          <span class="ms">check_circle</span>Оплатить и отправить на кухню
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 Snackbar -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span class="ms" style="color:var(--md-tertiary)">check_circle</span>
+    <span id="snackText">Добавлено в корзину</span>
+  </div>
+
+  <script>
+    /* =====================================================================
+       REAL ELCHO'S PIZZA DATA (FROM SQLITE PIZZA.DB)
+       ===================================================================== */
+    const DB = {"Categories": [{"Id": 1, "Name": "Пиццы", "Icon": "🍕", "Slug": "pizzas", "DisplayOrder": 1}, {"Id": 2, "Name": "Закуски", "Icon": "🍟", "Slug": "snacks", "DisplayOrder": 2}, {"Id": 3, "Name": "Десерты", "Icon": "🍰", "Slug": "desserts", "DisplayOrder": 3}, {"Id": 4, "Name": "Напитки", "Icon": "🥤", "Slug": "drinks", "DisplayOrder": 4}, {"Id": 5, "Name": "Соусы", "Icon": "🥫", "Slug": "sauces", "DisplayOrder": 5}, {"Id": 6, "Name": "Комбо", "Icon": "🎁", "Slug": "combos", "DisplayOrder": 6}], "Products": [{"Id": 1, "CategoryId": 1, "Name": "Пепперони", "Description": "Пикантная пепперони, увеличенная порция сыра моцарелла, фирменный томатный соус Elcho's", "ImageUrl": "img/pizza_1.png", "BasePrice": 499.0, "Badge": "Хит", "IsPizza": 1, "Calories": 290, "WeightGrams": 420, "IsAvailable": 1, "Tags": ["hit", "spicy"], "Protein": 12.8, "Fat": 10.4, "Carbs": 33.4}, {"Id": 2, "CategoryId": 1, "Name": "Elcho's Special", "Description": "Фирменная пицца: бекон, митболы из говядины, пепперони, моцарелла, томаты, шампиньоны, сладкий перец, красный лук, чеснок", "ImageUrl": "img/pizza_2.png", "BasePrice": 589.0, "Badge": "Фирменная", "IsPizza": 1, "Calories": 310, "WeightGrams": 480, "IsAvailable": 1, "Tags": ["hit", "protein"], "Protein": 13.6, "Fat": 11.2, "Carbs": 35.6}, {"Id": 3, "CategoryId": 1, "Name": "Мясное Барбекю", "Description": "Нежный цыпленок, ветчина, пикантная пепперони, острая чоризо, моцарелла, фирменный соус", "ImageUrl": "img/pizza_3.png", "BasePrice": 569.0, "Badge": "Хит", "IsPizza": 1, "Calories": 320, "WeightGrams": 490, "IsAvailable": 1, "Tags": ["hit", "spicy", "protein"], "Protein": 14.1, "Fat": 11.5, "Carbs": 36.8}, {"Id": 4, "CategoryId": 1, "Name": "Четыре сыра", "Description": "Сыр блю чиз с благородной плесенью, смесь сыров чеддер и пармезан, моцарелла, сливочный соус", "ImageUrl": "img/pizza_4.png", "BasePrice": 579.0, "Badge": "Гурмэ", "IsPizza": 1, "Calories": 305, "WeightGrams": 410, "IsAvailable": 1, "Tags": ["hit", "veggie", "protein"], "Protein": 13.4, "Fat": 11.0, "Carbs": 35.1}, {"Id": 5, "CategoryId": 1, "Name": "Сырная Классика", "Description": "Увеличенная порция моцареллы, благородный чеддер и выдержанный пармезан, нежный соус Альфредо", "ImageUrl": "img/pizza_5.png", "BasePrice": 429.0, "Badge": "Любимая", "IsPizza": 1, "Calories": 275, "WeightGrams": 390, "IsAvailable": 1, "Tags": ["hit", "veggie"], "Protein": 12.1, "Fat": 9.9, "Carbs": 31.6}, {"Id": 6, "CategoryId": 1, "Name": "Ветчина и грибы", "Description": "Сочная ветчина, свежие шампиньоны, увеличенная порция моцареллы, томатный соус", "ImageUrl": "img/pizza_6.png", "BasePrice": 469.0, "Badge": "Традиция", "IsPizza": 1, "Calories": 260, "WeightGrams": 430, "IsAvailable": 1, "Tags": ["hit"], "Protein": 11.4, "Fat": 9.4, "Carbs": 29.9}, {"Id": 7, "CategoryId": 1, "Name": "Двойной цыпленок", "Description": "Двойная щедрая порция нежного филе цыпленка, сыр моцарелла, сливочный соус Альфредо", "ImageUrl": "img/pizza_7.png", "BasePrice": 519.0, "Badge": "Белок", "IsPizza": 1, "Calories": 280, "WeightGrams": 450, "IsAvailable": 1, "Tags": ["hit"], "Protein": 12.3, "Fat": 10.1, "Carbs": 32.2}, {"Id": 8, "CategoryId": 1, "Name": "Чоризо Фреш", "Description": "Острые колбаски чоризо, сладкий болгарский перец, моцарелла, томатный соус", "ImageUrl": "img/pizza_8.png", "BasePrice": 449.0, "Badge": "Новинка", "IsPizza": 1, "Calories": 285, "WeightGrams": 420, "IsAvailable": 1, "Tags": ["hit", "spicy"], "Protein": 12.5, "Fat": 10.3, "Carbs": 32.8}, {"Id": 9, "CategoryId": 1, "Name": "Маргарита Итальяна", "Description": "Сочные томаты, увеличенная порция сыра моцарелла, итальянские пряные травы, томатный соус", "ImageUrl": "img/pizza_9.png", "BasePrice": 419.0, "Badge": "Италия", "IsPizza": 1, "Calories": 240, "WeightGrams": 410, "IsAvailable": 1, "Tags": ["hit", "veggie"], "Protein": 10.6, "Fat": 8.6, "Carbs": 27.6}, {"Id": 10, "CategoryId": 1, "Name": "Гавайская", "Description": "Нежное филе цыпленка, сладкие ананасы, сыр моцарелла, фирменный томатный соус", "ImageUrl": "img/pizza_10.png", "BasePrice": 499.0, "Badge": "Экзотика", "IsPizza": 1, "Calories": 255, "WeightGrams": 440, "IsAvailable": 1, "Tags": ["hit"], "Protein": 11.2, "Fat": 9.2, "Carbs": 29.3}, {"Id": 11, "CategoryId": 1, "Name": "Цыпленок Барбекю", "Description": "Филе цыпленка, хрустящий бекон, моцарелла, красный ялтинский лук, дымный соус барбекю", "ImageUrl": "img/pizza_11.png", "BasePrice": 549.0, "Badge": "Хит", "IsPizza": 1, "Calories": 295, "WeightGrams": 460, "IsAvailable": 1, "Tags": ["hit"], "Protein": 13.0, "Fat": 10.6, "Carbs": 33.9}, {"Id": 12, "CategoryId": 1, "Name": "Карбонара Премиум", "Description": "Сыры моцарелла, чеддер и пармезан, нежный бекон, томаты черри, красный лук, чеснок, сливочный соус", "ImageUrl": "img/pizza_12.png", "BasePrice": 579.0, "Badge": "Премиум", "IsPizza": 1, "Calories": 315, "WeightGrams": 460, "IsAvailable": 1, "Tags": ["hit", "protein"], "Protein": 13.9, "Fat": 11.3, "Carbs": 36.2}, {"Id": 13, "CategoryId": 1, "Name": "Диабло Спайси", "Description": "Острые колбаски чоризо, перчики халапеньо, соус барбекю, митболы, моцарелла, томаты, перец", "ImageUrl": "img/pizza_13.png", "BasePrice": 599.0, "Badge": "Острая 🔥", "IsPizza": 1, "Calories": 310, "WeightGrams": 470, "IsAvailable": 1, "Tags": ["hit", "spicy", "protein"], "Protein": 13.6, "Fat": 11.2, "Carbs": 35.6}, {"Id": 14, "CategoryId": 1, "Name": "Сырный цыпленок", "Description": "Нежный цыпленок, сыр моцарелла, насыщенный сырный соус, спелые томаты", "ImageUrl": "img/pizza_14.png", "BasePrice": 539.0, "Badge": "Хит", "IsPizza": 1, "Calories": 285, "WeightGrams": 440, "IsAvailable": 1, "Tags": ["hit"], "Protein": 12.5, "Fat": 10.3, "Carbs": 32.8}, {"Id": 15, "CategoryId": 1, "Name": "Песто Дженовезе", "Description": "Филе цыпленка, ароматный соус песто, нежная брынза кубиками, томаты черри, моцарелла", "ImageUrl": "img/pizza_15.png", "BasePrice": 569.0, "Badge": "Шедевр", "IsPizza": 1, "Calories": 275, "WeightGrams": 430, "IsAvailable": 1, "Tags": ["hit"], "Protein": 12.1, "Fat": 9.9, "Carbs": 31.6}, {"Id": 16, "CategoryId": 2, "Name": "Ролл Элчос классический", "Description": "Легендарная горячая закуска: сочный цыпленок, томаты, сыр моцарелла в тонкой хрустящей пшеничной лепешке с соусом ранч", "ImageUrl": "img/snack_16.png", "BasePrice": 199.0, "Badge": "Топ продаж", "IsPizza": 0, "Calories": 410, "WeightGrams": 210, "IsAvailable": 1, "Tags": ["hit"], "Protein": 18.0, "Fat": 14.8, "Carbs": 47.1}, {"Id": 17, "CategoryId": 2, "Name": "Ролл Элчос острый", "Description": "Нежный цыпленок, острый халапеньо, маринованные огурчики, моцарелла и пикантный соус", "ImageUrl": "img/snack_17.png", "BasePrice": 219.0, "Badge": "Острое 🔥", "IsPizza": 0, "Calories": 420, "WeightGrams": 215, "IsAvailable": 1, "Tags": ["hit", "spicy"], "Protein": 18.5, "Fat": 15.1, "Carbs": 48.3}, {"Id": 18, "CategoryId": 2, "Name": "Сырные палочки с соусом", "Description": "Запеченное хрустящее тесто с тянущимся сыром моцарелла и чесночным соусом", "ImageUrl": "img/snack_18.png", "BasePrice": 249.0, "Badge": "Хит", "IsPizza": 0, "Calories": 360, "WeightGrams": 230, "IsAvailable": 1, "Tags": ["hit", "veggie"], "Protein": 15.8, "Fat": 13.0, "Carbs": 41.4}, {"Id": 19, "CategoryId": 2, "Name": "Куриные наггетсы (8 шт)", "Description": "Нежное филе цыпленка в хрустящей золотистой панировке из печи", "ImageUrl": "img/snack_19.png", "BasePrice": 219.0, "Badge": "Хит", "IsPizza": 0, "Calories": 320, "WeightGrams": 180, "IsAvailable": 1, "Tags": ["hit"], "Protein": 14.1, "Fat": 11.5, "Carbs": 36.8}, {"Id": 20, "CategoryId": 2, "Name": "Картофель из печи с травами", "Description": "Хрустящие горячие дольки картофеля, запеченные с прованскими пряными травами", "ImageUrl": "img/snack_20.png", "BasePrice": 169.0, "Badge": "Гарнир", "IsPizza": 0, "Calories": 240, "WeightGrams": 160, "IsAvailable": 1, "Tags": ["hit", "veggie"], "Protein": 10.6, "Fat": 8.6, "Carbs": 27.6}, {"Id": 21, "CategoryId": 2, "Name": "Куриные крылья Барбекю (7 шт)", "Description": "Сочные запеченные крылышки в пикантном маринаде с ароматом копчения барбекю", "ImageUrl": "img/snack_21.png", "BasePrice": 349.0, "Badge": "Вкусно", "IsPizza": 0, "Calories": 480, "WeightGrams": 280, "IsAvailable": 1, "Tags": ["hit", "spicy"], "Protein": 21.1, "Fat": 17.3, "Carbs": 55.2}, {"Id": 22, "CategoryId": 2, "Name": "Сырный стартер", "Description": "Много расплавленной моцареллы, пикантный пармезан и соус ранч в горячей тортилье", "ImageUrl": "img/snack_22.png", "BasePrice": 189.0, "Badge": "Сыр", "IsPizza": 0, "Calories": 350, "WeightGrams": 160, "IsAvailable": 1, "Tags": ["hit", "spicy", "veggie"], "Protein": 15.4, "Fat": 12.6, "Carbs": 40.2}, {"Id": 23, "CategoryId": 3, "Name": "Чизкейк Нью-Йорк", "Description": "Классический американский нежнейший творожный чизкейк на песочном корже", "ImageUrl": "img/dessert_23.png", "BasePrice": 189.0, "Badge": "Десерт", "IsPizza": 0, "Calories": 310, "WeightGrams": 100, "IsAvailable": 1, "Tags": ["hit"], "Protein": 13.6, "Fat": 11.2, "Carbs": 35.6}, {"Id": 24, "CategoryId": 3, "Name": "Шоколадный фондан", "Description": "Французский шоколадный десерт с хрустящей корочкой и горячим тающим центром", "ImageUrl": "img/dessert_24.png", "BasePrice": 199.0, "Badge": "Хит", "IsPizza": 0, "Calories": 380, "WeightGrams": 85, "IsAvailable": 1, "Tags": ["hit"], "Protein": 16.7, "Fat": 13.7, "Carbs": 43.7}, {"Id": 25, "CategoryId": 3, "Name": "Маффин Три шоколада", "Description": "Пышный шоколадный кекс с кусочками белого, молочного и темного шоколада", "ImageUrl": "img/dessert_25.png", "BasePrice": 149.0, "Badge": "Сладкое", "IsPizza": 0, "Calories": 340, "WeightGrams": 110, "IsAvailable": 1, "Tags": ["hit"], "Protein": 15.0, "Fat": 12.2, "Carbs": 39.1}, {"Id": 26, "CategoryId": 3, "Name": "Рулетики с корицей (16 шт)", "Description": "Горячие мини-рулетики из нежного теста с корицей, сахаром и порцией сгущенки", "ImageUrl": "img/dessert_26.png", "BasePrice": 229.0, "Badge": "Для компании", "IsPizza": 0, "Calories": 460, "WeightGrams": 200, "IsAvailable": 1, "Tags": ["hit"], "Protein": 20.2, "Fat": 16.6, "Carbs": 52.9}, {"Id": 27, "CategoryId": 3, "Name": "Бруслетики со сгущенкой (16 шт)", "Description": "Сладкие горячие рулетики со спелой лесной брусникой и цельным сгущенным молоком", "ImageUrl": "img/dessert_27.png", "BasePrice": 239.0, "Badge": "Новинка", "IsPizza": 0, "Calories": 440, "WeightGrams": 200, "IsAvailable": 1, "Tags": ["hit"], "Protein": 19.4, "Fat": 15.8, "Carbs": 50.6}, {"Id": 28, "CategoryId": 4, "Name": "Добрый Кола 0.5 л", "Description": "Освежающий газированный напиток с ярким карамельным вкусом", "ImageUrl": "img/drink_28.png", "BasePrice": 129.0, "Badge": "Освежает", "IsPizza": 0, "Calories": 210, "WeightGrams": 500, "IsAvailable": 1, "Tags": ["hit"], "Protein": 9.2, "Fat": 7.6, "Carbs": 24.2}, {"Id": 29, "CategoryId": 4, "Name": "Добрый Кола без сахара 0.5 л", "Description": "Освежающий вкус с нулем калорий и сахара", "ImageUrl": "img/drink_29.png", "BasePrice": 129.0, "Badge": "Zero", "IsPizza": 0, "Calories": 0, "WeightGrams": 500, "IsAvailable": 1, "Tags": ["hit"], "Protein": 9.7, "Fat": 7.9, "Carbs": 25.3}, {"Id": 30, "CategoryId": 4, "Name": "Добрый Апельсин 0.5 л", "Description": "Яркий газированный напиток с бодрящим вкусом сочного апельсина", "ImageUrl": "img/drink_30.png", "BasePrice": 129.0, "Badge": "Фрукты", "IsPizza": 0, "Calories": 190, "WeightGrams": 500, "IsAvailable": 1, "Tags": ["hit"], "Protein": 8.4, "Fat": 6.8, "Carbs": 21.9}, {"Id": 31, "CategoryId": 4, "Name": "Морс Клюквенный натуральный 0.45 л", "Description": "Свежий натуральный морс из спелой лесной клюквы собственного приготовления", "ImageUrl": "img/drink_31.png", "BasePrice": 159.0, "Badge": "Эко", "IsPizza": 0, "Calories": 140, "WeightGrams": 450, "IsAvailable": 1, "Tags": ["hit"], "Protein": 6.2, "Fat": 5.0, "Carbs": 16.1}, {"Id": 32, "CategoryId": 4, "Name": "Сок Rich Апельсин 0.3 л", "Description": "100% апельсиновый натуральный сок с мякотью", "ImageUrl": "img/drink_32.png", "BasePrice": 139.0, "Badge": "Rich", "IsPizza": 0, "Calories": 130, "WeightGrams": 300, "IsAvailable": 1, "Tags": ["hit"], "Protein": 5.7, "Fat": 4.7, "Carbs": 15.0}, {"Id": 33, "CategoryId": 4, "Name": "Вода Bonaqua без газа 0.5 л", "Description": "Природная артезианская чистая питьевая вода", "ImageUrl": "img/drink_33.png", "BasePrice": 89.0, "Badge": "Вода", "IsPizza": 0, "Calories": 0, "WeightGrams": 500, "IsAvailable": 1, "Tags": ["hit"], "Protein": 9.7, "Fat": 7.9, "Carbs": 25.3}, {"Id": 34, "CategoryId": 4, "Name": "Кофе Капучино 0.3 л", "Description": "Зерновой кофе из 100% арабики со вспененным молоком", "ImageUrl": "img/drink_34.png", "BasePrice": 159.0, "Badge": "Кофе", "IsPizza": 0, "Calories": 110, "WeightGrams": 300, "IsAvailable": 1, "Tags": ["hit"], "Protein": 4.8, "Fat": 4.0, "Carbs": 12.7}, {"Id": 35, "CategoryId": 4, "Name": "Кофе Латте 0.3 л", "Description": "Нежный кофейный напиток с пышной молочной пенкой", "ImageUrl": "img/drink_35.png", "BasePrice": 169.0, "Badge": "Кофе", "IsPizza": 0, "Calories": 130, "WeightGrams": 300, "IsAvailable": 1, "Tags": ["hit"], "Protein": 5.7, "Fat": 4.7, "Carbs": 15.0}, {"Id": 36, "CategoryId": 4, "Name": "Кофе Американо 0.3 л", "Description": "Классический черный зерновой кофе", "ImageUrl": "img/drink_36.png", "BasePrice": 129.0, "Badge": "Кофе", "IsPizza": 0, "Calories": 10, "WeightGrams": 300, "IsAvailable": 1, "Tags": ["hit"], "Protein": 0.4, "Fat": 0.4, "Carbs": 1.2}, {"Id": 37, "CategoryId": 5, "Name": "Соус Сырный Heinz", "Description": "Классический насыщенный сливочно-сырный соус", "ImageUrl": "img/sauce_37.png", "BasePrice": 49.0, "Badge": "Heinz", "IsPizza": 0, "Calories": 95, "WeightGrams": 25, "IsAvailable": 1, "Tags": ["hit"], "Protein": 4.2, "Fat": 3.4, "Carbs": 10.9}, {"Id": 38, "CategoryId": 5, "Name": "Соус Чесночный Heinz", "Description": "Ароматный сливочно-чесночный соус с травами", "ImageUrl": "img/sauce_38.png", "BasePrice": 49.0, "Badge": "Heinz", "IsPizza": 0, "Calories": 90, "WeightGrams": 25, "IsAvailable": 1, "Tags": ["hit"], "Protein": 4.0, "Fat": 3.2, "Carbs": 10.3}, {"Id": 39, "CategoryId": 5, "Name": "Соус Барбекю Heinz", "Description": "Пикантный соус с ароматом копчения", "ImageUrl": "img/sauce_39.png", "BasePrice": 49.0, "Badge": "Heinz", "IsPizza": 0, "Calories": 45, "WeightGrams": 25, "IsAvailable": 1, "Tags": ["hit", "spicy"], "Protein": 2.0, "Fat": 1.6, "Carbs": 5.2}, {"Id": 40, "CategoryId": 5, "Name": "Соус Кисло-сладкий Heinz", "Description": "Традиционный кисло-сладкий соус со специями", "ImageUrl": "img/sauce_40.png", "BasePrice": 49.0, "Badge": "Heinz", "IsPizza": 0, "Calories": 50, "WeightGrams": 25, "IsAvailable": 1, "Tags": ["hit"], "Protein": 2.2, "Fat": 1.8, "Carbs": 5.8}, {"Id": 41, "CategoryId": 6, "Name": "Комбо Elcho's Дуэт", "Description": "Любые две сочные средние пиццы 30 см со скидкой 20%", "ImageUrl": "img/combo_41.png", "BasePrice": 1099.0, "Badge": "Скидка 20%", "IsPizza": 0, "Calories": 1500, "WeightGrams": 1200, "IsAvailable": 1, "Tags": ["hit"], "Protein": 66.0, "Fat": 54.0, "Carbs": 172.5}, {"Id": 42, "CategoryId": 6, "Name": "Комбо Трио Пицц", "Description": "Три сытные пиццы 30 см для компании с экономией до 600 рублей", "ImageUrl": "img/combo_42.png", "BasePrice": 1549.0, "Badge": "Хит", "IsPizza": 0, "Calories": 2200, "WeightGrams": 1800, "IsAvailable": 1, "Tags": ["hit"], "Protein": 96.8, "Fat": 79.2, "Carbs": 253.0}, {"Id": 43, "CategoryId": 6, "Name": "Бизнес-Ланч с Роллом", "Description": "Горячий ролл + напиток 0.5 л + соус на выбор", "ImageUrl": "img/combo_43.png", "BasePrice": 349.0, "Badge": "Ланч", "IsPizza": 0, "Calories": 620, "WeightGrams": 735, "IsAvailable": 1, "Tags": ["hit"], "Protein": 27.3, "Fat": 22.3, "Carbs": 71.3}, {"Id": 44, "CategoryId": 6, "Name": "Elcho's Party Box", "Description": "3 большие пиццы 35 см + 2 напитка 0.5 л + крылья Барбекю", "ImageUrl": "img/combo_44.png", "BasePrice": 2690.0, "Badge": "Суперсет", "IsPizza": 0, "Calories": 3600, "WeightGrams": 3100, "IsAvailable": 1, "Tags": ["hit"], "Protein": 158.4, "Fat": 129.6, "Carbs": 414.0}], "PizzaSizes": [{"Id": 1, "Name": "Маленькая 25 см", "Diameter": 25, "Multiplier": 1.0, "WeightGrams": 410}, {"Id": 2, "Name": "Средняя 30 см", "Diameter": 30, "Multiplier": 1.38, "WeightGrams": 620}, {"Id": 3, "Name": "Большая 35 см", "Diameter": 35, "Multiplier": 1.76, "WeightGrams": 880}], "DoughTypes": [{"Id": 1, "Name": "Традиционное", "PriceAdd": 0.0}, {"Id": 2, "Name": "Тонкое", "PriceAdd": 0.0}], "Toppings": [{"Id": 1, "Name": "Сырный бортик", "Price": 199.0, "WeightGrams": 120, "Category": "crust", "ImageUrl": "🧀", "IsAvailable": 1}, {"Id": 2, "Name": "Дополнительная Моцарелла", "Price": 99.0, "WeightGrams": 60, "Category": "cheese", "ImageUrl": "🧀", "IsAvailable": 1}, {"Id": 3, "Name": "Острый халапеньо", "Price": 59.0, "WeightGrams": 25, "Category": "veggie", "ImageUrl": "🌶️", "IsAvailable": 1}, {"Id": 4, "Name": "Пикантная пепперони", "Price": 89.0, "WeightGrams": 45, "Category": "meat", "ImageUrl": "🥓", "IsAvailable": 1}, {"Id": 5, "Name": "Хрустящий бекон", "Price": 89.0, "WeightGrams": 40, "Category": "meat", "ImageUrl": "🥓", "IsAvailable": 1}, {"Id": 6, "Name": "Сочная ветчина", "Price": 79.0, "WeightGrams": 50, "Category": "meat", "ImageUrl": "🍖", "IsAvailable": 1}, {"Id": 7, "Name": "Филе цыпленка", "Price": 89.0, "WeightGrams": 60, "Category": "meat", "ImageUrl": "🍗", "IsAvailable": 1}, {"Id": 8, "Name": "Свежие шампиньоны", "Price": 59.0, "WeightGrams": 45, "Category": "veggie", "ImageUrl": "🍄", "IsAvailable": 1}, {"Id": 9, "Name": "Сладкий болгарский перец", "Price": 49.0, "WeightGrams": 40, "Category": "veggie", "ImageUrl": "🫑", "IsAvailable": 1}, {"Id": 10, "Name": "Спелые томаты черри", "Price": 59.0, "WeightGrams": 50, "Category": "veggie", "ImageUrl": "🍅", "IsAvailable": 1}, {"Id": 11, "Name": "Маринованные огурчики", "Price": 49.0, "WeightGrams": 35, "Category": "veggie", "ImageUrl": "🥒", "IsAvailable": 1}, {"Id": 12, "Name": "Красный ялтинский лук", "Price": 39.0, "WeightGrams": 30, "Category": "veggie", "ImageUrl": "🧅", "IsAvailable": 1}, {"Id": 13, "Name": "Чесночный ранч соус", "Price": 49.0, "WeightGrams": 35, "Category": "sauce", "ImageUrl": "🧄", "IsAvailable": 1}], "Promocodes": [{"Id": 1, "Code": "ELCHOS20", "DiscountPercent": 20, "MinOrderAmount": 800.0, "IsActive": 1}, {"Id": 2, "Code": "ELCHOS15", "DiscountPercent": 15, "MinOrderAmount": 1000.0, "IsActive": 1}, {"Id": 3, "Code": "PIZZA10", "DiscountPercent": 10, "MinOrderAmount": 500.0, "IsActive": 1}]};
+
+    const ADDRESSES = [
+      'ул. Тверская, 14, кв. 42',
+      'Пресненская наб., 8с1, офис 1405',
+      'ул. Арбат, 28/1, под. 2',
+      'Самовывоз: Тверская, 10 (Элчос)'
+    ];
+    const TABLES = ['Столик №4 (У окна)', 'Столик №7 (Центр)', 'Столик №12 (Терраса)'];
+
+    const PIPELINE = [
+      { title: 'Заказ принят сервером', desc: 'Передан на кухню KDS через SSE EventBus', icon: 'receipt_long', eta: '28:40', dist: '2.4 км', pin: [56, 238] },
+      { title: 'Раскатка теста и сборка', desc: 'Шеф-повар формует основу и добавляет моцареллу', icon: 'bakery_dining', eta: '24:15', dist: '2.4 км', pin: [56, 238] },
+      { title: 'Выпечка в дровяной печи', desc: 'Температура камня 380°C • Осталось 3 мин', icon: 'local_fire_department', eta: '18:00', dist: '2.4 км', pin: [98, 214] },
+      { title: 'Курьер в пути', desc: 'Алексей Б. едет к вам • Термосумка 74°C', icon: 'two_wheeler', eta: '09:30', dist: '1.1 км', pin: [290, 190] },
+      { title: 'Заказ доставлен', desc: 'Приятного аппетита! Начислен кэшбэк 7%', icon: 'verified', eta: '00:00', dist: '0.0 км', pin: [444, 72] }
+    ];
+
+    const state = {
+      view: 'menu',
+      category: 0, // 0 = All
+      tags: new Set(),
+      search: '',
+      fulfillment: 'delivery', // delivery | pickup | dinein
+      addrIdx: 0,
+      tableIdx: 0,
+      cart: [
+        { uid: 'init-1', productId: 1, name: 'Пепперони', image: 'img/pizza_1.png', meta: '30 см • Традиционное', price: 499, qty: 1 },
+        { uid: 'init-2', productId: 28, name: 'Добрый Кола 0.5 л', image: 'img/drink_28.png', meta: '500 г', price: 129, qty: 1 }
+      ],
+      promo: null,
+      loyaltyPoints: 420,
+      usePoints: false,
+      splitOn: false,
+      splitPeople: 2,
+      payment: 'СБП QR',
+      // Configurator modal state
+      cfgProduct: null,
+      cfgSizeId: 1,
+      cfgDoughId: 1,
+      cfgToppings: new Set(),
+      cfgExcludes: new Set(),
+      // Half & Half state
+      halfSide: 'left',
+      halfLeftId: 1,
+      halfRightId: 4,
+      halfSizeCm: 35,
+      halfSizeMult: 1.32,
+      halfDough: 'Традиционное',
+      halfDoughExtra: 0,
+      // Combo state
+      comboSel: { pizza: 2, snack: 18, drink: 28, sauce: 37 },
+      // Tracker state
+      trackStep: 2,
+      trackOrderId: '#EP-4092',
+      // Order history
+      history: [
+        { id: '#EP-4081', date: '11 дек, 19:40', items: [{ id: 2, qty: 1 }, { id: 18, qty: 1 }, { id: 37, qty: 1 }], total: 887 },
+        { id: '#EP-4019', date: '04 дек, 13:15', items: [{ id: 4, qty: 1 }, { id: 34, qty: 2 }], total: 897 }
+      ]
+    };
+
+    const fmt = (n) => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+
+    /* =====================================================================
+       RIPPLE MICRO-INTERACTION (M3)
+       ===================================================================== */
+    document.addEventListener('pointerdown', (e) => {
+      const host = e.target.closest('.ripple-host');
+      if (!host) return;
+      const rect = host.getBoundingClientRect();
+      const d = Math.max(rect.width, rect.height);
+      const r = document.createElement('span');
+      r.className = 'md-ripple';
+      r.style.width = r.style.height = d + 'px';
+      r.style.left = (e.clientX - rect.left - d / 2) + 'px';
+      r.style.top = (e.clientY - rect.top - d / 2) + 'px';
+      host.appendChild(r);
+      setTimeout(() => r.remove(), 550);
+    });
+
+    /* =====================================================================
+       NAVIGATION & THEME
+       ===================================================================== */
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
+      document.querySelectorAll('.rail-btn, .m-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (v === 'half') renderHalfLab();
+      if (v === 'combo') renderComboBuilder();
+      if (v === 'tracker') renderTracker();
+      if (v === 'profile') renderProfile();
+    }
+
+    function setTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.setTheme === name));
+      localStorage.setItem('elchos_m3_theme', name);
+    }
+
+    function setFulfillment(mode) {
+      state.fulfillment = mode;
+      document.querySelectorAll('.top-bar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      updateAddressUI();
+      renderCart();
+    }
+
+    function cycleAddress() {
+      if (state.fulfillment === 'dinein') {
+        state.tableIdx = (state.tableIdx + 1) % TABLES.length;
+      } else {
+        state.addrIdx = (state.addrIdx + 1) % ADDRESSES.length;
+      }
+      updateAddressUI();
+      showSnack('Локация обновлена: ' + document.getElementById('addressDisplay').textContent);
+    }
+
+    function updateAddressUI() {
+      const txt = state.fulfillment === 'dinein'
+        ? TABLES[state.tableIdx]
+        : (state.fulfillment === 'pickup' ? 'Самовывоз: Тверская, 10' : ADDRESSES[state.addrIdx]);
+      document.getElementById('addressDisplay').textContent = txt;
+      document.getElementById('trackAddrOut').textContent = txt;
+    }
+
+    /* =====================================================================
+       CATALOG RENDERING
+       ===================================================================== */
+    function renderCategoryBar() {
+      const counts = {};
+      DB.Products.forEach(p => { counts[p.CategoryId] = (counts[p.CategoryId] || 0) + 1; });
+      const icons = { 0: 'apps', 1: 'local_pizza', 2: 'fastfood', 3: 'cake', 4: 'local_cafe', 5: 'soup_kitchen', 6: 'redeem' };
+      const cats = [{ Id: 0, Name: 'Всё меню' }, ...DB.Categories];
+      document.getElementById('catBar').innerHTML = cats.map(c => `
+        <button class="cat-chip ripple-host ${state.category === c.Id ? 'active' : ''}" onclick="setCategory(${c.Id})">
+          <span class="ms" style="font-size:18px">${icons[c.Id] || 'category'}</span>
+          <span>${c.Name}</span>
+          <span class="cat-count">${c.Id === 0 ? DB.Products.length : (counts[c.Id] || 0)}</span>
+        </button>
+      `).join('');
+    }
+
+    function setCategory(id) {
+      state.category = id;
+      renderCategoryBar();
+      renderCatalog();
+    }
+
+    function toggleTag(tag) {
+      if (state.tags.has(tag)) state.tags.delete(tag);
+      else state.tags.add(tag);
+      document.querySelectorAll('#filterChips .f-chip').forEach(b => b.classList.toggle('active', state.tags.has(b.dataset.tag)));
+      renderCatalog();
+    }
+
+    function onSearchInput(val) {
+      state.search = val.trim().toLowerCase();
+      if (state.view !== 'menu') switchView('menu');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const sort = document.getElementById('sortSelect').value;
+      let items = DB.Products.filter(p => {
+        if (state.category !== 0 && p.CategoryId !== state.category) return false;
+        if (state.search && !(p.Name.toLowerCase().includes(state.search) || (p.Description || '').toLowerCase().includes(state.search))) return false;
+        for (const t of state.tags) {
+          if (!(p.Tags || []).includes(t)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price-asc') items.sort((a, b) => a.BasePrice - b.BasePrice);
+      else if (sort === 'price-desc') items.sort((a, b) => b.BasePrice - a.BasePrice);
+      else if (sort === 'kcal-asc') items.sort((a, b) => a.Calories - b.Calories);
+
+      const mount = document.getElementById('catalogMount');
+      if (!items.length) {
+        mount.innerHTML = `<div class="cart-empty" style="padding:56px 20px"><span class="ms">search_off</span><div>По выбранным фильтрам ничего не найдено</div><button class="btn-tonal" onclick="resetFilters()">Сбросить фильтры</button></div>`;
+        return;
+      }
+
+      const catName = state.category === 0 ? 'Все позиции меню' : (DB.Categories.find(c => c.Id === state.category)?.Name || 'Меню');
+      mount.innerHTML = `
+        <div class="section-head" style="margin-top:8px">
+          <h2>${catName}</h2>
+          <span>${items.length} шт.</span>
+        </div>
+        <div class="product-grid">
+          ${items.map(p => {
+            const isSpicy = p.Tags.includes('spicy');
+            const isVeg = p.Tags.includes('veggie');
+            return `
+              <article class="p-card">
+                <div class="p-media" onclick="openConfigModal(${p.Id})">
+                  <div class="p-badges">
+                    ${p.Badge ? `<span class="p-badge primary">${p.Badge}</span>` : ''}
+                    ${isSpicy ? `<span class="p-badge">Острое</span>` : ''}
+                    ${isVeg ? `<span class="p-badge">Veggie</span>` : ''}
+                  </div>
+                  <img src="${p.ImageUrl}" alt="${p.Name}" loading="lazy" />
+                  <span class="p-kcal">${p.Calories} ккал</span>
+                </div>
+                <div class="p-body">
+                  <h3 class="p-title" onclick="openConfigModal(${p.Id})">${p.Name}</h3>
+                  <p class="p-desc">${p.Description || ''}</p>
+                </div>
+                <div class="p-footer">
+                  <div class="p-price-wrap">
+                    <span class="p-price">${p.IsPizza ? 'от ' : ''}${fmt(p.BasePrice)}</span>
+                    <span class="p-weight">${p.WeightGrams} г</span>
+                  </div>
+                  <button class="p-add-btn ripple-host" onclick="${p.IsPizza ? `openConfigModal(${p.Id})` : `quickAdd(${p.Id})`}">
+                    <span class="ms" style="font-size:18px">${p.IsPizza ? 'tune' : 'add'}</span>
+                    ${p.IsPizza ? 'Выбрать' : 'В чек'}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function resetFilters() {
+      state.category = 0;
+      state.tags.clear();
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('#filterChips .f-chip').forEach(b => b.classList.remove('active'));
+      renderCategoryBar();
+      renderCatalog();
+    }
+
+    /* =====================================================================
+       DEEP CONFIGURATOR MODAL
+       ===================================================================== */
+    const EXCLUDE_OPTS = ['Без лука', 'Без шампиньонов', 'Без перца', 'Без острого', 'Без чеснока'];
+
+    function openConfigModal(productId) {
+      const p = DB.Products.find(x => x.Id === productId);
+      if (!p) return;
+      state.cfgProduct = p;
+      state.cfgSizeId = 1; // 25cm base default
+      state.cfgDoughId = 1;
+      state.cfgToppings.clear();
+      state.cfgExcludes.clear();
+
+      document.getElementById('cfgTitle').textContent = p.Name;
+      document.getElementById('cfgSubtitle').textContent = p.IsPizza ? 'Настройка диаметра, теста, добавок и исключений' : 'Карточка блюда • КБЖУ на 100 г';
+      document.getElementById('cfgImg').src = p.ImageUrl;
+      document.getElementById('cfgImg').alt = p.Name;
+      document.getElementById('cfgImg').style.transform = 'scale(0.92)';
+      document.getElementById('cfgDesc').textContent = p.Description || '';
+      document.getElementById('cfgPizzaControls').style.display = p.IsPizza ? 'block' : 'none';
+
+      if (p.IsPizza) {
+        document.getElementById('cfgSizes').innerHTML = DB.PizzaSizes.map(s => `
+          <button class="seg-btn ${s.Id === state.cfgSizeId ? 'active' : ''}" style="flex:1; justify-content:center" onclick="selectCfgSize(${s.Id})">
+            ${s.Diameter} см
+          </button>
+        `).join('');
+
+        document.getElementById('cfgDoughs').innerHTML = DB.DoughTypes.map(d => `
+          <button class="f-chip ${d.Id === state.cfgDoughId ? 'active' : ''}" onclick="selectCfgDough(${d.Id})">
+            ${d.Name}${d.PriceAdd > 0 ? ' +' + d.PriceAdd + ' ₽' : ''}
+          </button>
+        `).join('');
+
+        document.getElementById('cfgToppings').innerHTML = DB.Toppings.map(t => `
+          <button class="top-chip" data-tid="${t.Id}" onclick="toggleCfgTopping(${t.Id})">
+            <span style="font-weight:500; line-height:1.2">${t.Name}</span>
+            <span class="mono" style="font-size:11px; opacity:0.8">+${t.Price} ₽ • ${t.WeightGrams} г</span>
+          </button>
+        `).join('');
+
+        document.getElementById('cfgExcludes').innerHTML = EXCLUDE_OPTS.map(ex => `
+          <button class="f-chip" data-ex="${ex}" onclick="toggleCfgExclude('${ex}')">${ex}</button>
+        `).join('');
+      }
+
+      updateConfigCalc();
+      openModal('configModal');
+    }
+
+    function toggleCfgExclude(ex) {
+      if (state.cfgExcludes.has(ex)) state.cfgExcludes.delete(ex);
+      else state.cfgExcludes.add(ex);
+      document.querySelectorAll('#cfgExcludes .f-chip').forEach(b => b.classList.toggle('active', state.cfgExcludes.has(b.dataset.ex)));
+    }
+
+    function selectCfgSize(id) {
+      state.cfgSizeId = id;
+      document.querySelectorAll('#cfgSizes .seg-btn').forEach((b, i) => b.classList.toggle('active', DB.PizzaSizes[i].Id === id));
+      const scale = id === 1 ? 0.90 : (id === 3 ? 1.08 : 0.99);
+      document.getElementById('cfgImg').style.transform = `scale(${scale})`;
+      updateConfigCalc();
+    }
+
+    function selectCfgDough(id) {
+      state.cfgDoughId = id;
+      document.querySelectorAll('#cfgDoughs .f-chip').forEach((b, i) => b.classList.toggle('active', DB.DoughTypes[i].Id === id));
+      updateConfigCalc();
+    }
+
+    function toggleCfgTopping(id) {
+      if (state.cfgToppings.has(id)) state.cfgToppings.delete(id);
+      else state.cfgToppings.add(id);
+      document.querySelectorAll('#cfgToppings .top-chip').forEach(b => b.classList.toggle('active', state.cfgToppings.has(Number(b.dataset.tid))));
+      updateConfigCalc();
+    }
+
+    function calcConfigValues() {
+      const p = state.cfgProduct;
+      if (!p.IsPizza) {
+        return { price: p.BasePrice, weight: p.WeightGrams, meta: `${p.WeightGrams} г` };
+      }
+      const size = DB.PizzaSizes.find(s => s.Id === state.cfgSizeId) || DB.PizzaSizes[0];
+      const dough = DB.DoughTypes.find(d => d.Id === state.cfgDoughId) || DB.DoughTypes[0];
+      let topPrice = 0, topWeight = 0;
+      const topNames = [];
+      state.cfgToppings.forEach(tid => {
+        const t = DB.Toppings.find(x => x.Id === tid);
+        if (t) { topPrice += t.Price; topWeight += t.WeightGrams; topNames.push(t.Name); }
+      });
+      const price = Math.round(p.BasePrice * size.Multiplier + (dough.PriceAdd || 0) + topPrice);
+      const weight = Math.round(size.WeightGrams + topWeight);
+      const exList = [...state.cfgExcludes];
+      const parts = [`${size.Diameter} см`, dough.Name];
+      if (topNames.length) parts.push(`+${topNames.length} доб.`);
+      if (exList.length) parts.push(exList.join(', '));
+      return { price, weight, meta: parts.join(' • ') };
+    }
+
+    function updateConfigCalc() {
+      const p = state.cfgProduct;
+      const v = calcConfigValues();
+      document.getElementById('cfgWeight').textContent = v.weight + ' г';
+      document.getElementById('cfgPrice').textContent = fmt(v.price);
+      document.getElementById('cfgMacros').innerHTML = `
+        <div class="macro-cell"><div class="val">${p.Calories}</div><div class="lbl">ккал / 100г</div></div>
+        <div class="macro-cell"><div class="val">${p.Protein} г</div><div class="lbl">Белки</div></div>
+        <div class="macro-cell"><div class="val">${p.Fat} г</div><div class="lbl">Жиры</div></div>
+        <div class="macro-cell"><div class="val">${p.Carbs} г</div><div class="lbl">Углеводы</div></div>
+      `;
+    }
+
+    function commitConfigToCart() {
+      const p = state.cfgProduct;
+      const v = calcConfigValues();
+      addCartEntry({
+        uid: `${p.Id}-${state.cfgSizeId}-${state.cfgDoughId}-${[...state.cfgToppings].sort().join(',')}-${[...state.cfgExcludes].sort().join(',')}`,
+        productId: p.Id,
+        name: p.Name,
+        image: p.ImageUrl,
+        meta: v.meta,
+        price: v.price
+      });
+      closeModal('configModal');
+    }
+
+    function quickAdd(productId) {
+      const p = DB.Products.find(x => x.Id === productId);
+      if (!p) return;
+      addCartEntry({
+        uid: 'std-' + p.Id,
+        productId: p.Id,
+        name: p.Name,
+        image: p.ImageUrl,
+        meta: p.WeightGrams + ' г',
+        price: p.BasePrice
+      });
+    }
+
+    /* =====================================================================
+       HALF & HALF 50/50 LAB
+       ===================================================================== */
+    function renderHalfLab() {
+      const pizzas = DB.Products.filter(p => p.IsPizza);
+      const left = pizzas.find(p => p.Id === state.halfLeftId) || pizzas[0];
+      const right = pizzas.find(p => p.Id === state.halfRightId) || pizzas[3];
+
+      document.querySelector('#halfLeftImg img').src = left.ImageUrl;
+      document.querySelector('#halfRightImg img').src = right.ImageUrl;
+      document.getElementById('halfLeftName').textContent = left.Name;
+      document.getElementById('halfRightName').textContent = right.Name;
+      document.getElementById('slotLeftBtn').classList.toggle('selected', state.halfSide === 'left');
+      document.getElementById('slotRightBtn').classList.toggle('selected', state.halfSide === 'right');
+      document.getElementById('halfSideHint').textContent = state.halfSide === 'left' ? 'левой половины' : 'правой половины';
+
+      const avgPrice = Math.round(((left.BasePrice + right.BasePrice) / 2) * state.halfSizeMult + state.halfDoughExtra);
+      const avgWeight = Math.round(((left.WeightGrams + right.WeightGrams) / 2) * (state.halfSizeCm === 35 ? 1.38 : 1.0));
+      const kcal = Math.round((left.Calories + right.Calories) / 2);
+      const prot = ((left.Protein + right.Protein) / 2).toFixed(1);
+      const fat = ((left.Fat + right.Fat) / 2).toFixed(1);
+      const carb = ((left.Carbs + right.Carbs) / 2).toFixed(1);
+
+      document.getElementById('halfPriceOut').textContent = fmt(avgPrice);
+      document.getElementById('halfWeightOut').textContent = avgWeight + ' г';
+      document.getElementById('halfMacros').innerHTML = `
+        <div class="macro-cell"><div class="val">${kcal}</div><div class="lbl">ккал/100г</div></div>
+        <div class="macro-cell"><div class="val">${prot} г</div><div class="lbl">Белки</div></div>
+        <div class="macro-cell"><div class="val">${fat} г</div><div class="lbl">Жиры</div></div>
+        <div class="macro-cell"><div class="val">${carb} г</div><div class="lbl">Углеводы</div></div>
+      `;
+
+      const activeId = state.halfSide === 'left' ? state.halfLeftId : state.halfRightId;
+      document.getElementById('halfPickerGrid').innerHTML = pizzas.map(p => `
+        <button class="half-opt ${p.Id === activeId ? 'active' : ''}" onclick="pickHalfPizza(${p.Id})">
+          <img src="${p.ImageUrl}" alt="${p.Name}" />
+          <div>
+            <div class="half-opt-name">${p.Name}</div>
+            <div class="half-opt-price">${fmt(p.BasePrice)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectHalfSide(side) {
+      state.halfSide = side;
+      renderHalfLab();
+    }
+
+    function pickHalfPizza(id) {
+      if (state.halfSide === 'left') state.halfLeftId = id;
+      else state.halfRightId = id;
+      renderHalfLab();
+    }
+
+    function setHalfSize(cm, mult, btn) {
+      state.halfSizeCm = cm;
+      state.halfSizeMult = mult;
+      document.querySelectorAll('#halfSizeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHalfLab();
+    }
+
+    function setHalfDough(name, extra, btn) {
+      state.halfDough = name;
+      state.halfDoughExtra = extra;
+      document.querySelectorAll('#halfDoughGroup .f-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHalfLab();
+    }
+
+    function addHalfToCart() {
+      const left = DB.Products.find(p => p.Id === state.halfLeftId);
+      const right = DB.Products.find(p => p.Id === state.halfRightId);
+      const price = Math.round(((left.BasePrice + right.BasePrice) / 2) * state.halfSizeMult + state.halfDoughExtra);
+      addCartEntry({
+        uid: `half-${left.Id}-${right.Id}-${state.halfSizeCm}-${state.halfDough}`,
+        productId: left.Id,
+        name: `50/50: ${left.Name} + ${right.Name}`,
+        image: left.ImageUrl,
+        meta: `${state.halfSizeCm} см • ${state.halfDough}`,
+        price
+      });
+    }
+
+    /* =====================================================================
+       COMBO BUILDER
+       ===================================================================== */
+    function renderComboBuilder() {
+      const slots = [
+        { key: 'pizza', label: '1. Пицца 30 см', catId: 1 },
+        { key: 'snack', label: '2. Закуска', catId: 2 },
+        { key: 'drink', label: '3. Напиток', catId: 4 },
+        { key: 'sauce', label: '4. Соус', catId: 5 }
+      ];
+      let rawSum = 0;
+      document.getElementById('comboSlotsMount').innerHTML = slots.map(s => {
+        const list = DB.Products.filter(p => p.CategoryId === s.catId);
+        const cur = list.find(p => p.Id === state.comboSel[s.key]) || list[0];
+        rawSum += cur.BasePrice;
+        return `
+          <div class="combo-slot">
+            <div class="combo-slot-header">
+              <strong style="font-size:14px">${s.label}</strong>
+              <span class="mono" style="font-size:12px; color:var(--md-on-surface-variant)">${fmt(cur.BasePrice)}</span>
+            </div>
+            <div class="combo-preview">
+              <img src="${cur.ImageUrl}" alt="${cur.Name}" />
+              <div>
+                <div style="font-weight:600; font-size:14px">${cur.Name}</div>
+                <div style="font-size:12px; color:var(--md-on-surface-variant)">${cur.WeightGrams} г • ${cur.Calories} ккал</div>
+              </div>
+            </div>
+            <select class="sort-select" style="width:100%" onchange="setComboPick('${s.key}', Number(this.value))">
+              ${list.map(item => `<option value="${item.Id}" ${item.Id === cur.Id ? 'selected' : ''}>${item.Name} (${item.BasePrice} ₽)</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      const discPrice = Math.round(rawSum * 0.82);
+      document.getElementById('comboTotalOut').textContent = fmt(discPrice);
+      document.getElementById('comboOldOut').textContent = fmt(rawSum);
+      document.getElementById('comboSaveOut').textContent = 'Экономия ' + fmt(rawSum - discPrice);
+    }
+
+    function setComboPick(key, id) {
+      state.comboSel[key] = id;
+      renderComboBuilder();
+    }
+
+    function addCustomComboToCart() {
+      const chosen = Object.values(state.comboSel).map(id => DB.Products.find(p => p.Id === id)).filter(Boolean);
+      const rawSum = chosen.reduce((a, b) => a + b.BasePrice, 0);
+      const price = Math.round(rawSum * 0.82);
+      addCartEntry({
+        uid: 'combo-' + chosen.map(x => x.Id).join('-'),
+        productId: chosen[0].Id,
+        name: 'Свой Комбо-сет (−18%)',
+        image: 'img/combo_41.png',
+        meta: chosen.map(x => x.Name).join(' + '),
+        price
+      });
+    }
+
+    /* =====================================================================
+       SMART CART ENGINE
+       ===================================================================== */
+    function addCartEntry(entry) {
+      const existing = state.cart.find(c => c.uid === entry.uid);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...entry, qty: 1 });
+      renderCart();
+      showSnack('Добавлено: ' + entry.name);
+    }
+
+    function changeQty(uid, delta) {
+      const idx = state.cart.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      state.promo = null;
+      renderCart();
+    }
+
+    function calcTotals() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const pickupDiscount = state.fulfillment === 'pickup' ? Math.round(subtotal * 0.10) : 0;
+      let promoDiscount = 0;
+      if (state.promo && subtotal >= state.promo.MinOrderAmount) {
+        promoDiscount = Math.round((subtotal - pickupDiscount) * (state.promo.DiscountPercent / 100));
+      }
+      const afterDisc = Math.max(0, subtotal - pickupDiscount - promoDiscount);
+      const maxPoints = Math.min(state.loyaltyPoints, Math.round(afterDisc * 0.30));
+      const pointsUsed = state.usePoints ? maxPoints : 0;
+      const deliveryFee = (state.fulfillment === 'delivery' && subtotal > 0 && subtotal < 800) ? 149 : 0;
+      const total = Math.max(0, afterDisc - pointsUsed + deliveryFee);
+      return { subtotal, pickupDiscount, promoDiscount, pointsUsed, deliveryFee, total };
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      const t = calcTotals();
+      document.getElementById('cartCountBadge').textContent = totalQty;
+      document.getElementById('fabCartText').textContent = `Корзина (${totalQty}) • ${fmt(t.total)}`;
+      document.getElementById('checkoutBtnTotal').textContent = fmt(t.total);
+      document.getElementById('checkoutBtn').disabled = totalQty === 0;
+      document.getElementById('checkoutBtn').style.opacity = totalQty === 0 ? '0.5' : '1';
+      document.getElementById('cartAvailPts').textContent = fmt(state.loyaltyPoints);
+
+      // Free delivery progress
+      const pct = Math.min(100, Math.round((t.subtotal / 800) * 100));
+      document.getElementById('freeDelivBar').style.width = pct + '%';
+      document.getElementById('freeDelivPct').textContent = pct + '%';
+      document.getElementById('freeDelivLabel').textContent =
+        state.fulfillment !== 'delivery'
+          ? 'Доставка не требуется (0 ₽)'
+          : (t.subtotal >= 800 ? 'Бесплатная доставка активна' : `До бесплатной доставки: ${fmt(800 - t.subtotal)}`);
+
+      const mount = document.getElementById('cartItemsMount');
+      if (!state.cart.length) {
+        mount.innerHTML = `
+          <div class="cart-empty">
+            <span class="ms">shopping_bag</span>
+            <div style="font-weight:600; color:var(--md-on-surface)">Корзина пока пуста</div>
+            <div style="font-size:13px">Добавьте пиццу из меню или соберите половинку 50/50</div>
+          </div>
+        `;
+      } else {
+        // Smart upsell suggestion (sauce if none in cart)
+        const hasSauce = state.cart.some(c => c.productId >= 37 && c.productId <= 40);
+        const upsellHtml = !hasSauce ? `
+          <div class="upsell-box">
+            <img src="img/sauce_37.png" alt="Соус Сырный" />
+            <div style="flex:1; min-width:0">
+              <div style="font-size:12px; font-weight:600">Соус Сырный Heinz к бортику?</div>
+              <div style="font-size:11px; color:var(--md-on-surface-variant)">Рекомендация к пицце • 49 ₽</div>
+            </div>
+            <button class="btn-tonal" style="height:30px; padding:0 10px; font-size:12px" onclick="quickAdd(37)">+ 49 ₽</button>
+          </div>
+        ` : '';
+
+        mount.innerHTML = state.cart.map(c => `
+          <div class="c-item">
+            <img src="${c.image}" alt="${c.name}" />
+            <div style="min-width:0">
+              <div class="c-item-title">${c.name}</div>
+              <div class="c-item-meta">${c.meta}</div>
+              <div class="c-item-bottom">
+                <span class="mono" style="font-weight:600; font-size:13.5px">${fmt(c.price * c.qty)}</span>
+                <div class="qty-stepper">
+                  <button class="qty-btn" onclick="changeQty('${c.uid}', -1)" aria-label="Уменьшить">−</button>
+                  <span class="qty-val">${c.qty}</span>
+                  <button class="qty-btn" onclick="changeQty('${c.uid}', 1)" aria-label="Увеличить">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('') + upsellHtml;
+      }
+
+      // Split bill update
+      document.getElementById('splitBox').classList.toggle('show', state.splitOn && t.total > 0);
+      document.getElementById('splitCount').textContent = state.splitPeople;
+      document.getElementById('splitPerPerson').textContent = fmt(Math.ceil(t.total / state.splitPeople)) + ' / чел';
+
+      // Summary lines
+      let lines = `<div class="sum-row"><span>Товары (${totalQty})</span><span class="mono">${fmt(t.subtotal)}</span></div>`;
+      if (t.pickupDiscount > 0) lines += `<div class="sum-row" style="color:var(--md-tertiary)"><span>Самовывоз −10%</span><span class="mono">−${fmt(t.pickupDiscount)}</span></div>`;
+      if (t.promoDiscount > 0) lines += `<div class="sum-row" style="color:var(--md-tertiary)"><span>Промокод ${state.promo.Code}</span><span class="mono">−${fmt(t.promoDiscount)}</span></div>`;
+      if (t.pointsUsed > 0) lines += `<div class="sum-row" style="color:var(--md-primary)"><span>Баллы Elcho's Pass</span><span class="mono">−${fmt(t.pointsUsed)}</span></div>`;
+      if (state.fulfillment === 'delivery' && t.subtotal > 0) {
+        lines += `<div class="sum-row"><span>Доставка</span><span class="mono">${t.deliveryFee === 0 ? 'Бесплатно' : fmt(t.deliveryFee)}</span></div>`;
+      }
+      lines += `<div class="sum-row total"><span>Итого</span><span class="mono">${fmt(t.total)}</span></div>`;
+      document.getElementById('cartSummaryLines').innerHTML = lines;
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const found = DB.Promocodes.find(p => p.Code === code && p.IsActive);
+      if (!found) { showSnack('Промокод не найден'); return; }
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      if (sub < found.MinOrderAmount) {
+        showSnack(`Промокод ${found.Code} действует от ${fmt(found.MinOrderAmount)}`);
+        return;
+      }
+      state.promo = found;
+      renderCart();
+      showSnack(`Применён промокод ${found.Code} (−${found.DiscountPercent}%)`);
+    }
+
+    function quickPromo(code) {
+      document.getElementById('promoInput').value = code;
+      applyPromo();
+    }
+
+    function togglePoints() {
+      state.usePoints = !state.usePoints;
+      const el = document.getElementById('pointsSwitch');
+      el.classList.toggle('on', state.usePoints);
+      el.setAttribute('aria-checked', String(state.usePoints));
+      renderCart();
+    }
+
+    function toggleSplit() {
+      state.splitOn = !state.splitOn;
+      const el = document.getElementById('splitSwitch');
+      el.classList.toggle('on', state.splitOn);
+      el.setAttribute('aria-checked', String(state.splitOn));
+      renderCart();
+    }
+
+    function changeSplit(d) {
+      state.splitPeople = Math.max(2, Math.min(8, state.splitPeople + d));
+      renderCart();
+    }
+
+    function toggleCartSheet(open) {
+      document.getElementById('cartSheet').classList.toggle('open', open);
+    }
+
+    /* =====================================================================
+       CHECKOUT & LIVE TRACKER
+       ===================================================================== */
+    function openCheckout() {
+      if (!state.cart.length) return;
+      const modeNames = { delivery: 'Доставка', pickup: 'Самовывоз', dinein: 'В зале' };
+      document.getElementById('chkModeAddr').textContent = `${modeNames[state.fulfillment]} • ${document.getElementById('addressDisplay').textContent}`;
+      document.getElementById('chkSummary').innerHTML = document.getElementById('cartSummaryLines').innerHTML;
+      openModal('checkoutModal');
+    }
+
+    function selectPay(name, btn) {
+      state.payment = name;
+      document.querySelectorAll('#payGroup .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function placeOrder() {
+      const t = calcTotals();
+      const orderNum = '#EP-' + Math.floor(4100 + Math.random() * 890);
+      const earned = Math.round(t.total * 0.07);
+      state.loyaltyPoints = Math.max(0, state.loyaltyPoints - t.pointsUsed) + earned;
+      state.history.unshift({
+        id: orderNum,
+        date: 'Только что',
+        items: state.cart.map(c => ({ id: c.productId, qty: c.qty })),
+        total: t.total
+      });
+      state.trackOrderId = orderNum;
+      state.trackStep = 0;
+      state.cart = [];
+      state.promo = null;
+      state.usePoints = false;
+      document.getElementById('pointsSwitch').classList.remove('on');
+      document.getElementById('trackerDot').classList.add('show');
+
+      closeModal('checkoutModal');
+      toggleCartSheet(false);
+      renderCart();
+      switchView('tracker');
+      showSnack(`Заказ ${orderNum} отправлен на кухню! +${earned} ₽ кэшбэк`);
+    }
+
+    function renderTracker() {
+      document.getElementById('trackOrderId').textContent = state.trackOrderId;
+      const st = PIPELINE[state.trackStep];
+      document.getElementById('trackEta').textContent = st.eta;
+      document.getElementById('trackStatusBadge').textContent = st.title;
+      document.getElementById('trackDist').textContent = st.dist;
+      document.getElementById('courierPin').setAttribute('transform', `translate(${st.pin[0]}, ${st.pin[1]})`);
+
+      document.getElementById('pipelineMount').innerHTML = PIPELINE.map((p, idx) => {
+        const cls = idx < state.trackStep ? 'done' : (idx === state.trackStep ? 'current' : '');
+        return `
+          <div class="pipe-step ${cls}">
+            <div class="pipe-icon"><span class="ms">${idx < state.trackStep ? 'check' : p.icon}</span></div>
+            <div>
+              <div style="font-size:14px; font-weight:600">${p.title}</div>
+              <div style="font-size:12px; color:var(--md-on-surface-variant)">${p.desc}</div>
+            </div>
+            <span class="mono" style="font-size:11.5px; color:var(--md-on-surface-variant)">${idx <= state.trackStep ? 'ОК' : '—'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function advanceTrackerStep() {
+      state.trackStep = (state.trackStep + 1) % PIPELINE.length;
+      renderTracker();
+    }
+
+    /* =====================================================================
+       PROFILE & ONE-CLICK REORDER
+       ===================================================================== */
+    function renderProfile() {
+      document.getElementById('loyaltyPointsOut').textContent = fmt(state.loyaltyPoints);
+      document.getElementById('historyMount').innerHTML = state.history.map((h, idx) => {
+        const names = h.items.map(it => {
+          const p = DB.Products.find(x => x.Id === it.id);
+          return p ? `${p.Name} ×${it.qty}` : '';
+        }).filter(Boolean).join(', ');
+        return `
+          <div class="history-item">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px">
+                <strong class="mono">${h.id}</strong>
+                <span style="font-size:12px; color:var(--md-on-surface-variant)">${h.date}</span>
+              </div>
+              <div style="font-size:13px; color:var(--md-on-surface-variant); margin-top:4px">${names}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px">
+              <strong class="mono" style="font-size:15px">${fmt(h.total)}</strong>
+              <button class="btn-tonal ripple-host" style="height:36px; padding:0 14px; font-size:12.5px" onclick="repeatOrder(${idx})">
+                <span class="ms" style="font-size:17px">replay</span>Повторить
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function repeatOrder(idx) {
+      const h = state.history[idx];
+      if (!h) return;
+      h.items.forEach(it => {
+        for (let i = 0; i < it.qty; i++) quickAdd(it.id);
+      });
+      showSnack(`Заказ ${h.id} добавлен в корзину`);
+    }
+
+    /* =====================================================================
+       COMMAND PALETTE (CTRL+K)
+       ===================================================================== */
+    function openCmd() {
+      openModal('cmdModal');
+      const inp = document.getElementById('cmdInput');
+      inp.value = '';
+      renderCmd('');
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    function renderCmd(q) {
+      const term = q.trim().toLowerCase();
+      const actions = [
+        { title: 'Собрать пиццу 50 / 50', sub: 'Конструктор половинок', icon: 'contrast', run: () => { closeModal('cmdModal'); switchView('half'); } },
+        { title: 'Открыть Комбо-лабораторию (−18%)', sub: 'Персональный сет', icon: 'bento', run: () => { closeModal('cmdModal'); switchView('combo'); } },
+        { title: 'Live-трекер заказа', sub: 'Телеметрия печи и карты', icon: 'radar', run: () => { closeModal('cmdModal'); switchView('tracker'); } },
+        { title: 'Применить промокод ELCHOS20', sub: 'Скидка 20% от 800 ₽', icon: 'confirmation_number', run: () => { closeModal('cmdModal'); quickPromo('ELCHOS20'); } }
+      ];
+      const prods = DB.Products.filter(p => !term || p.Name.toLowerCase().includes(term) || (p.Description || '').toLowerCase().includes(term)).slice(0, 7);
+
+      const mount = document.getElementById('cmdResults');
+      mount.innerHTML = '';
+
+      actions.filter(a => !term || a.title.toLowerCase().includes(term)).forEach(a => {
+        const b = document.createElement('button');
+        b.className = 'cmd-row';
+        b.innerHTML = `<div style="display:flex; align-items:center; gap:10px"><span class="ms" style="color:var(--md-primary)">${a.icon}</span><div><div style="font-size:13.5px; font-weight:600">${a.title}</div><div style="font-size:11.5px; color:var(--md-on-surface-variant)">${a.sub}</div></div></div><span class="kbd">Перейти</span>`;
+        b.onclick = a.run;
+        mount.appendChild(b);
+      });
+
+      prods.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'cmd-row';
+        b.innerHTML = `<div style="display:flex; align-items:center; gap:10px"><img src="${p.ImageUrl}" style="width:32px; height:32px; object-fit:contain" /><div><div style="font-size:13.5px; font-weight:600">${p.Name}</div><div style="font-size:11.5px; color:var(--md-on-surface-variant)">${p.Calories} ккал • ${p.WeightGrams} г</div></div></div><span class="mono" style="font-size:13px; font-weight:600">${fmt(p.BasePrice)}</span>`;
+        b.onclick = () => { closeModal('cmdModal'); openConfigModal(p.Id); };
+        mount.appendChild(b);
+      });
+    }
+
+    /* =====================================================================
+       MODAL & SNACKBAR HELPERS
+       ===================================================================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let snackTimer;
+    function showSnack(msg) {
+      const el = document.getElementById('snackbar');
+      document.getElementById('snackText').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === 'Escape') {
+        ['configModal', 'cmdModal', 'checkoutModal'].forEach(closeModal);
+      }
+    });
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    (function init() {
+      const savedTheme = localStorage.getItem('elchos_m3_theme');
+      if (savedTheme) setTheme(savedTheme);
+      renderCategoryBar();
+      renderCatalog();
+      renderCart();
+      renderTracker();
+      renderProfile();
+    })();
+  </script>
+</body>
+</html>

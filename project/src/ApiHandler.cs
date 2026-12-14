@@ -11,10 +11,10 @@ namespace PizzaSystem.Api
 {
     public class ApiHandler
     {
-        private readonly SQLiteDatabase _db;
+        private readonly IDatabase _db;
         private readonly JavaScriptSerializer _json;
 
-        public ApiHandler(SQLiteDatabase db)
+        public ApiHandler(IDatabase db)
         {
             _db = db;
             _json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
@@ -219,6 +219,32 @@ namespace PizzaSystem.Api
                 return HandleCheckPromocode(body);
             }
 
+            // 8. СИСТЕМНАЯ ТЕЛЕМЕТРИЯ, БОНУСЫ, АДРЕСА И ОТМЕНА ЗАКАЗА
+            if (path == "/api/system/info" && method == "GET")
+            {
+                return HandleSystemInfo();
+            }
+            if (path.StartsWith("/api/orders/") && path.EndsWith("/cancel") && method == "POST")
+            {
+                return HandleCancelOrder(path, req);
+            }
+            if (path == "/api/user/addresses" && method == "GET")
+            {
+                return HandleGetUserAddresses(req);
+            }
+            if (path == "/api/user/addresses" && method == "POST")
+            {
+                return HandleSaveUserAddress(body, req);
+            }
+            if (path.StartsWith("/api/user/addresses/") && method == "DELETE")
+            {
+                return HandleDeleteUserAddress(path, req);
+            }
+            if (path == "/api/user/bonuses" && method == "GET")
+            {
+                return HandleGetUserBonuses(req);
+            }
+
             return new { error = "API маршрут не найден: " + path };
         }
 
@@ -252,7 +278,8 @@ namespace PizzaSystem.Api
                     phone = user["Phone"],
                     fullName = user["FullName"],
                     address = user["Address"],
-                    role = user["Role"]
+                    role = user["Role"],
+                    bonusBalance = user.ContainsKey("BonusBalance") && user["BonusBalance"] != null ? Convert.ToDouble(user["BonusBalance"]) : 300.0
                 }
             };
         }
@@ -282,7 +309,8 @@ namespace PizzaSystem.Api
                     phone = user["Phone"],
                     fullName = user["FullName"],
                     address = user["Address"],
-                    role = user["Role"]
+                    role = user["Role"],
+                    bonusBalance = user.ContainsKey("BonusBalance") && user["BonusBalance"] != null ? Convert.ToDouble(user["BonusBalance"]) : 300.0
                 }
             };
         }
@@ -309,9 +337,11 @@ namespace PizzaSystem.Api
 
             string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             long id = _db.InsertAndGetId(@"
-                INSERT INTO Users (Email, Phone, Password, FullName, Address, Role, CreatedAt, IsActive)
-                VALUES (?, ?, ?, ?, ?, 'Client', ?, 1);
+                INSERT INTO Users (Email, Phone, Password, FullName, Address, Role, CreatedAt, IsActive, BonusBalance)
+                VALUES (?, ?, ?, ?, ?, 'Client', ?, 1, 300.0);
             ", email, phone, pass, name, address, now);
+
+            _db.ExecuteNonQuery("INSERT INTO BonusTransactions (UserId, OrderId, Delta, Reason, CreatedAt) VALUES (?, NULL, 300.0, 'Приветственный бонус Elcho''s Pass', ?);", id, now);
 
             return new
             {
@@ -323,17 +353,19 @@ namespace PizzaSystem.Api
                     phone = phone,
                     fullName = name,
                     address = address,
-                    role = "Client"
+                    role = "Client",
+                    bonusBalance = 300.0
                 }
             };
         }
 
         private object HandleGetMe(SimpleHttpRequest req)
         {
-            string uid = req.Query.ContainsKey("userId") ? req.Query["userId"] : null;
-            if (string.IsNullOrEmpty(uid)) return new { authenticated = false };
+            string uidStr = req.Query.ContainsKey("userId") ? req.Query["userId"] : null;
+            long uid;
+            if (string.IsNullOrEmpty(uidStr) || !long.TryParse(uidStr, out uid)) return new { authenticated = false };
 
-            var users = _db.Query("SELECT Id, Email, Phone, FullName, Address, Role FROM Users WHERE Id = ?;", uid);
+            var users = _db.Query("SELECT Id, Email, Phone, FullName, Address, Role, BonusBalance FROM Users WHERE Id = ?;", uid);
             if (users.Count == 0) return new { authenticated = false };
 
             return new { authenticated = true, user = users[0] };
@@ -346,12 +378,22 @@ namespace PizzaSystem.Api
             string cat = req.Query.ContainsKey("category") ? req.Query["category"] : null;
             if (!string.IsNullOrEmpty(cat))
             {
+                int catId;
+                if (int.TryParse(cat, out catId))
+                {
+                    return _db.Query(@"
+                        SELECT p.*, c.Name as CategoryName 
+                        FROM Products p 
+                        JOIN Categories c ON p.CategoryId = c.Id 
+                        WHERE c.Id = ? 
+                        ORDER BY p.IsAvailable DESC, p.Id ASC;", catId);
+                }
                 return _db.Query(@"
                     SELECT p.*, c.Name as CategoryName 
                     FROM Products p 
                     JOIN Categories c ON p.CategoryId = c.Id 
-                    WHERE c.Slug = ? OR c.Id = ? 
-                    ORDER BY p.IsAvailable DESC, p.Id ASC;", cat, cat);
+                    WHERE c.Slug = ? 
+                    ORDER BY p.IsAvailable DESC, p.Id ASC;", cat);
             }
 
             return _db.Query(@"
@@ -437,9 +479,26 @@ namespace PizzaSystem.Api
             string phone = GetString(data, "customerPhone", "-");
             string addr = GetString(data, "deliveryAddress", "");
             string comment = GetString(data, "comment", "");
+            string scheduledTime = GetString(data, "scheduledTime", "").Trim();
+            int cutleryCount = GetInt(data, "cutleryCount", 0);
+            bool contactless = data.ContainsKey("contactless") && data["contactless"] != null && Convert.ToBoolean(data["contactless"]);
+            string cashChangeFrom = GetString(data, "cashChangeFrom", "").Trim();
+
+            var metaNotes = new List<string>();
+            if (!string.IsNullOrEmpty(scheduledTime) && scheduledTime != "asap") metaNotes.Add("Ко времени: " + scheduledTime);
+            if (cutleryCount > 0) metaNotes.Add("Приборов: " + cutleryCount);
+            if (contactless) metaNotes.Add("Оставить у двери");
+            if (!string.IsNullOrEmpty(cashChangeFrom)) metaNotes.Add("Сдача с: " + cashChangeFrom);
+            if (metaNotes.Count > 0)
+            {
+                string extra = "[" + string.Join(" | ", metaNotes.ToArray()) + "]";
+                comment = string.IsNullOrEmpty(comment) ? extra : (extra + " " + comment);
+            }
+
             string payment = GetString(data, "paymentMethod", "CardOnline");
             string promo = GetString(data, "promoCode", "").Trim().ToUpperInvariant();
             double discount = GetDouble(data, "discountAmount", 0);
+            double requestedBonus = Math.Max(0, GetDouble(data, "bonusUsed", 0));
 
             int? table = null;
             if (data.ContainsKey("tableNumber") && data["tableNumber"] != null)
@@ -472,6 +531,15 @@ namespace PizzaSystem.Api
                 if (it == null) continue;
 
                 long pid = GetLong(it, "productId", 0);
+                // Проверка стоп-листа (если товар существует в БД и отключен)
+                if (pid > 0)
+                {
+                    var pRow = _db.Query("SELECT IsAvailable, Name FROM Products WHERE Id = ? LIMIT 1;", pid);
+                    if (pRow.Count > 0 && Convert.ToInt32(pRow[0]["IsAvailable"]) == 0)
+                    {
+                        return new { success = false, message = "Блюдо «" + pRow[0]["Name"] + "» временно в стоп-листе" };
+                    }
+                }
                 int qty = Math.Max(1, GetInt(it, "quantity", 1));
                 double unitPrice = GetDouble(it, "unitPrice", 0);
                 string pName = GetString(it, "productName", "Пицца");
@@ -504,14 +572,33 @@ namespace PizzaSystem.Api
                 return new { success = false, message = "В корзине нет доступных товаров" };
             }
 
-            double finalTotal = Math.Max(0, total - discount);
+            // Серверная проверка и списание бонусов Elcho's Pass (до 30% от суммы после скидок)
+            double actualBonusUsed = 0;
+            double newBonusBalance = 0;
+            double bonusEarned = 0;
+            double preBonusTotal = Math.Max(0, total - discount);
+
+            if (userId.HasValue)
+            {
+                var uBal = _db.ExecuteScalar("SELECT BonusBalance FROM Users WHERE Id = ?;", userId.Value);
+                double currentBal = uBal != null ? Convert.ToDouble(uBal) : 0;
+                if (requestedBonus > 0 && currentBal > 0)
+                {
+                    double maxAllowed = Math.Floor(preBonusTotal * 0.30);
+                    actualBonusUsed = Math.Min(requestedBonus, Math.Min(currentBal, maxAllowed));
+                }
+                newBonusBalance = currentBal;
+            }
+
+            double finalTotal = Math.Max(0, preBonusTotal - actualBonusUsed);
+            double totalDiscountSaved = discount + actualBonusUsed;
             string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             string paymentStatus = (payment == "CardOnline" || payment == "CardTerminal" || payment == "SBP") ? "Paid" : "Pending";
 
             long orderId = _db.InsertAndGetId(@"
                 INSERT INTO Orders (OrderNumber, OrderType, UserId, CustomerName, CustomerPhone, DeliveryAddress, Comment, PaymentMethod, PaymentStatus, TotalAmount, DiscountAmount, PromoCode, Status, CreatedAt, TableNumber)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Created', ?, ?);",
-                orderNumber, orderType, userId, name, phone, addr, comment, payment, paymentStatus, finalTotal, discount, promo, now, table);
+                orderNumber, orderType, userId, name, phone, addr, comment, payment, paymentStatus, finalTotal, totalDiscountSaved, promo, now, table);
 
             foreach (var vit in validatedItems)
             {
@@ -519,6 +606,26 @@ namespace PizzaSystem.Api
                     INSERT INTO OrderItems (OrderId, ProductId, ProductName, SizeName, DoughName, SelectedToppings, Quantity, UnitPrice, TotalPrice)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);",
                     orderId, vit["productId"], vit["productName"], vit["sizeName"], vit["doughName"], vit["toppingsJson"], vit["quantity"], vit["unitPrice"], vit["totalPrice"]);
+            }
+
+            // Применяем списание и начисление 7% кэшбэка в PostgreSQL
+            if (userId.HasValue)
+            {
+                if (actualBonusUsed > 0)
+                {
+                    _db.ExecuteNonQuery("UPDATE Users SET BonusBalance = MAX(0, BonusBalance - ?) WHERE Id = ?;", actualBonusUsed, userId.Value);
+                    _db.ExecuteNonQuery("INSERT INTO BonusTransactions (UserId, OrderId, Delta, Reason, CreatedAt) VALUES (?, ?, ?, ?, ?);",
+                        userId.Value, orderId, -actualBonusUsed, "Списание на заказ " + orderNumber, now);
+                }
+                bonusEarned = Math.Round(finalTotal * 0.07);
+                if (bonusEarned > 0)
+                {
+                    _db.ExecuteNonQuery("UPDATE Users SET BonusBalance = BonusBalance + ? WHERE Id = ?;", bonusEarned, userId.Value);
+                    _db.ExecuteNonQuery("INSERT INTO BonusTransactions (UserId, OrderId, Delta, Reason, CreatedAt) VALUES (?, ?, ?, ?, ?);",
+                        userId.Value, orderId, bonusEarned, "Кэшбэк 7% за заказ " + orderNumber, now);
+                }
+                var updatedBal = _db.ExecuteScalar("SELECT BonusBalance FROM Users WHERE Id = ?;", userId.Value);
+                newBonusBalance = updatedBal != null ? Convert.ToDouble(updatedBal) : newBonusBalance;
             }
 
             // Автоматическое списание ингредиентов со склада
@@ -551,6 +658,9 @@ namespace PizzaSystem.Api
                 orderId = orderId,
                 orderNumber = orderNumber,
                 totalAmount = finalTotal,
+                bonusUsed = actualBonusUsed,
+                bonusEarned = bonusEarned,
+                newBonusBalance = newBonusBalance,
                 status = "Created",
                 createdAt = now
             };
@@ -1105,6 +1215,137 @@ namespace PizzaSystem.Api
                 VALUES (?, ?, ?, ?, ?, ?, 1);", orderId, orderNumber, name, rating, comment, now);
 
             return new { success = true, reviewId = id, message = "Спасибо за ваш отзыв! Нам важно ваше мнение." };
+        }
+        #endregion
+
+        #region Enterprise Production Handlers (System Info, Addresses, Bonuses, Self-Cancel)
+        private object HandleSystemInfo()
+        {
+            var activeCount = _db.ExecuteScalar("SELECT COUNT(*) FROM Orders WHERE Status IN ('Created', 'Cooking', 'Oven');");
+            var prodCount = _db.ExecuteScalar("SELECT COUNT(*) FROM Products;");
+            return new
+            {
+                dbProvider = _db.ProviderName,
+                dbVersion = _db.ServerVersion,
+                activeKitchenOrders = activeCount != null ? Convert.ToInt64(activeCount) : 0,
+                productsCount = prodCount != null ? Convert.ToInt64(prodCount) : 0,
+                serverTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                estimatedMinutes = 20 + Math.Min(25, (activeCount != null ? Convert.ToInt32(activeCount) : 0) * 3)
+            };
+        }
+
+        private object HandleCancelOrder(string path, SimpleHttpRequest req)
+        {
+            string[] parts = path.Split('/');
+            long orderId;
+            if (parts.Length < 4 || !long.TryParse(parts[3], out orderId))
+                return new { success = false, message = "Некорректный ID заказа" };
+
+            var orders = _db.Query("SELECT * FROM Orders WHERE Id = ? LIMIT 1;", orderId);
+            if (orders.Count == 0) return new { success = false, message = "Заказ не найден" };
+
+            var ord = orders[0];
+            string st = ord["Status"] != null ? ord["Status"].ToString() : "";
+            string callerRole = GetCallerRole(req);
+            if (st != "Created" && callerRole != "Admin")
+            {
+                return new { success = false, message = "Отмена возможна только до начала приготовления (статус «Принят»)" };
+            }
+
+            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            _db.ExecuteNonQuery("UPDATE Orders SET Status = 'Cancelled' WHERE Id = ?;", orderId);
+
+            // Возврат бонусных списаний / откат кэшбэка
+            if (ord["UserId"] != null)
+            {
+                long uid = Convert.ToInt64(ord["UserId"]);
+                var txs = _db.Query("SELECT Delta FROM BonusTransactions WHERE OrderId = ? AND UserId = ?;", orderId, uid);
+                double netDelta = 0;
+                foreach (var tx in txs) netDelta += Convert.ToDouble(tx["Delta"]);
+                if (Math.Abs(netDelta) > 0.01)
+                {
+                    _db.ExecuteNonQuery("UPDATE Users SET BonusBalance = MAX(0, BonusBalance - ?) WHERE Id = ?;", netDelta, uid);
+                    _db.ExecuteNonQuery("INSERT INTO BonusTransactions (UserId, OrderId, Delta, Reason, CreatedAt) VALUES (?, ?, ?, ?, ?);",
+                        uid, orderId, -netDelta, "Корректировка при отмене " + ord["OrderNumber"], now);
+                }
+            }
+
+            _db.ExecuteNonQuery("INSERT INTO ActivityLogs (UserId, UserName, Action, Details, IpAddress, Timestamp) VALUES (?, ?, 'Отмена заказа', ?, '127.0.0.1', ?);",
+                ord["UserId"], ord["CustomerName"], "Заказ " + ord["OrderNumber"] + " отменен", now);
+
+            EventBus.Publish("order_status_updated", new { id = orderId, orderNumber = ord["OrderNumber"], status = "Cancelled" });
+            return new { success = true, status = "Cancelled", message = "Заказ " + ord["OrderNumber"] + " успешно отменен" };
+        }
+
+        private long GetCallerUserId(SimpleHttpRequest req)
+        {
+            if (req != null && req.Query != null && req.Query.ContainsKey("userId"))
+            {
+                long qid;
+                if (long.TryParse(req.Query["userId"], out qid)) return qid;
+            }
+            if (req != null && req.Headers != null && req.Headers.ContainsKey("X-User-Id"))
+            {
+                long hid;
+                if (long.TryParse(req.Headers["X-User-Id"], out hid)) return hid;
+            }
+            return 0;
+        }
+
+        private object HandleGetUserAddresses(SimpleHttpRequest req)
+        {
+            long uid = GetCallerUserId(req);
+            if (uid <= 0) return new List<object>();
+            return _db.Query("SELECT * FROM UserAddresses WHERE UserId = ? ORDER BY IsDefault DESC, Id DESC;", uid);
+        }
+
+        private object HandleSaveUserAddress(string body, SimpleHttpRequest req)
+        {
+            var data = _json.Deserialize<Dictionary<string, object>>(body);
+            long uid = GetLong(data, "userId", GetCallerUserId(req));
+            if (uid <= 0) return new { success = false, message = "Требуется авторизация" };
+
+            string label = GetString(data, "label", "Дом").Trim();
+            string address = GetString(data, "address", "").Trim();
+            if (string.IsNullOrEmpty(address)) return new { success = false, message = "Укажите адрес" };
+
+            string entrance = GetString(data, "entrance", "");
+            string floor = GetString(data, "floor", "");
+            string apartment = GetString(data, "apartment", "");
+            string intercom = GetString(data, "intercom", "");
+            int isDef = (data.ContainsKey("isDefault") && Convert.ToBoolean(data["isDefault"])) ? 1 : 0;
+            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+            if (isDef == 1) _db.ExecuteNonQuery("UPDATE UserAddresses SET IsDefault = 0 WHERE UserId = ?;", uid);
+
+            long id = _db.InsertAndGetId(@"
+                INSERT INTO UserAddresses (UserId, Label, Address, Entrance, Floor, Apartment, Intercom, IsDefault, CreatedAt)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);", uid, label, address, entrance, floor, apartment, intercom, isDef, now);
+
+            _db.ExecuteNonQuery("UPDATE Users SET Address = ? WHERE Id = ?;", address, uid);
+            return new { success = true, id = id };
+        }
+
+        private object HandleDeleteUserAddress(string path, SimpleHttpRequest req)
+        {
+            string idStr = path.Replace("/api/user/addresses/", "").Trim();
+            long aid;
+            if (!long.TryParse(idStr, out aid)) return new { success = false, message = "Некорректный ID адреса" };
+            _db.ExecuteNonQuery("DELETE FROM UserAddresses WHERE Id = ?;", aid);
+            return new { success = true };
+        }
+
+        private object HandleGetUserBonuses(SimpleHttpRequest req)
+        {
+            long uid = GetCallerUserId(req);
+            if (uid <= 0) return new { balance = 0.0, transactions = new List<object>() };
+            var bal = _db.ExecuteScalar("SELECT BonusBalance FROM Users WHERE Id = ?;", uid);
+            var txs = _db.Query("SELECT * FROM BonusTransactions WHERE UserId = ? ORDER BY Id DESC LIMIT 20;", uid);
+            return new
+            {
+                balance = bal != null ? Convert.ToDouble(bal) : 0.0,
+                transactions = txs
+            };
         }
         #endregion
 

@@ -48,11 +48,39 @@ namespace PizzaSystem.Tests
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
             string dbPath = Path.Combine(baseDir, "pizza.db");
             if (!File.Exists(dbPath)) dbPath = Path.Combine(baseDir, "project", "pizza.db");
+            string cfgPath = Path.Combine(baseDir, "appsettings.json");
+            if (!File.Exists(cfgPath)) cfgPath = Path.Combine(baseDir, "project", "appsettings.json");
 
-            var db = new SQLiteDatabase(dbPath);
+            var json = new JavaScriptSerializer();
+            string dbProvider = "PostgreSQL";
+            string pgConn = "Host=127.0.0.1;Port=5432;Database=elchos_pizza;Username=elchos;Password=elchos2026;Pooling=true";
+            string pgBin = @"D:\projects\_deps\pgsql\bin";
+            string pgData = @"D:\projects\_deps\pgdata";
+            if (File.Exists(cfgPath))
+            {
+                try
+                {
+                    var cfg = json.Deserialize<Dictionary<string, object>>(File.ReadAllText(cfgPath, Encoding.UTF8));
+                    if (cfg.ContainsKey("DbProvider") && cfg["DbProvider"] != null) dbProvider = cfg["DbProvider"].ToString();
+                    if (cfg.ContainsKey("PostgresConnection") && cfg["PostgresConnection"] != null) pgConn = cfg["PostgresConnection"].ToString();
+                    if (cfg.ContainsKey("PostgresBinPath") && cfg["PostgresBinPath"] != null) pgBin = cfg["PostgresBinPath"].ToString();
+                    if (cfg.ContainsKey("PostgresDataPath") && cfg["PostgresDataPath"] != null) pgData = cfg["PostgresDataPath"].ToString();
+                }
+                catch { }
+            }
+
+            IDatabase db;
+            if (dbProvider.Equals("PostgreSQL", StringComparison.OrdinalIgnoreCase))
+            {
+                db = new PostgresDatabase(pgConn, pgBin, pgData);
+            }
+            else
+            {
+                db = new SQLiteDatabase(dbPath);
+            }
+            Console.WriteLine("Движок СУБД: " + db.ServerVersion + "\n");
             DbInitializer.Initialize(db);
             var api = new ApiHandler(db);
-            var json = new JavaScriptSerializer();
 
             // БЛОК 1: Авторизация и безопасность
             Console.ForegroundColor = ConsoleColor.Cyan;
@@ -334,6 +362,42 @@ namespace PizzaSystem.Tests
             catch (Exception ex)
             {
                 Assert(false, "Сбой блока трекера/смен/отзывов: " + ex.Message);
+            }
+
+            // БЛОК 7: PostgreSQL 16, бонусы Elcho's Pass, книга адресов и отмена заказа
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("\n--- БЛОК 7: PostgreSQL 16, Программа лояльности, Адресная книга и Отмена заказа ---");
+            Console.ResetColor();
+            try
+            {
+                var sysInfo = api.Execute(new SimpleHttpRequest { Method = "GET", Path = "/api/system/info" });
+                var dictSys = json.Deserialize<Dictionary<string, object>>(json.Serialize(sysInfo));
+                Assert(dictSys.ContainsKey("dbProvider") && dictSys["dbProvider"].ToString() == "PostgreSQL", "СУБД: Подтверждена работа на промышленной PostgreSQL (" + dictSys["dbVersion"] + ")");
+
+                var saveAddr = api.Execute(new SimpleHttpRequest {
+                    Method = "POST",
+                    Path = "/api/user/addresses",
+                    Body = "{\"userId\":5,\"label\":\"Офис\",\"address\":\"ул. Тверская, д. 14, офис 305\",\"intercom\":\"305\",\"isDefault\":true}"
+                });
+                var dictAddr = json.Deserialize<Dictionary<string, object>>(json.Serialize(saveAddr));
+                Assert(dictAddr.ContainsKey("success") && Convert.ToBoolean(dictAddr["success"]), "Личный кабинет: Сохранение адреса доставки в PostgreSQL");
+
+                var bonusOrder = api.Execute(new SimpleHttpRequest {
+                    Method = "POST",
+                    Path = "/api/orders",
+                    Body = "{\"orderType\":\"Delivery\",\"userId\":5,\"customerName\":\"Петр Клиентов\",\"customerPhone\":\"+79991112233\",\"deliveryAddress\":\"ул. Тверская, 14\",\"paymentMethod\":\"SBP\",\"bonusUsed\":50,\"cutleryCount\":2,\"contactless\":true,\"scheduledTime\":\"19:30\",\"items\":[{\"productId\":1,\"productName\":\"Пепперони\",\"sizeName\":\"Средняя 30 см\",\"doughName\":\"Традиционное\",\"selectedToppings\":[],\"unitPrice\":699,\"quantity\":1}]}"
+                });
+                var dictBonusOrd = json.Deserialize<Dictionary<string, object>>(json.Serialize(bonusOrder));
+                Assert(dictBonusOrd.ContainsKey("success") && Convert.ToBoolean(dictBonusOrd["success"]) && Convert.ToDouble(dictBonusOrd["bonusEarned"]) > 0, "Elcho's Pass: Списание бонусов и начисление 7% кэшбэка в PostgreSQL");
+
+                long cancelOrdId = Convert.ToInt64(dictBonusOrd["orderId"]);
+                var cancelRes = api.Execute(new SimpleHttpRequest { Method = "POST", Path = "/api/orders/" + cancelOrdId + "/cancel", Body = "{}" });
+                var dictCancel = json.Deserialize<Dictionary<string, object>>(json.Serialize(cancelRes));
+                Assert(dictCancel.ContainsKey("success") && Convert.ToBoolean(dictCancel["success"]), "Самообслуживание: Отмена заказа клиентом в статусе Created с откатом бонусов");
+            }
+            catch (Exception ex)
+            {
+                Assert(false, "Сбой блока PostgreSQL/лояльности: " + ex.Message);
             }
 
             Console.WriteLine("\n================================================================================");

@@ -61,7 +61,7 @@ namespace PizzaSystem.Server
             { ".wav", "audio/wav" }
         };
 
-        public HttpServer(SQLiteDatabase db, string wwwroot, int port)
+        public HttpServer(IDatabase db, string wwwroot, int port)
         {
             _wwwroot = Path.GetFullPath(wwwroot);
             _port = port;

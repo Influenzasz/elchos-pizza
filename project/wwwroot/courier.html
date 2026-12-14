@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -277,7 +277,25 @@
             gap: 16px;
         }
         .courier-map-panel .map-icon { font-size: 5rem; }
+
+        /* Контраст мобильного фрейма под 4 темы Material You */
+        .courier-phone-frame { color: var(--ui-fg, #F8FAFC) !important; }
+        .courier-phone-frame h3,
+        .courier-phone-frame strong,
+        .courier-section-head,
+        .courier-section-head h3 { color: var(--ui-fg, #F8FAFC) !important; }
+        .courier-sheet-overlay {
+            position: fixed; inset: 0; background: rgba(2,6,23,0.72);
+            display: none; align-items: flex-end; justify-content: center; z-index: 900;
+        }
+        .courier-sheet-overlay.open { display: flex; }
+        .courier-sheet {
+            width: 100%; max-width: 480px; background: #1E293B; color: #F8FAFC;
+            border-radius: 24px 24px 0 0; padding: 24px 20px 28px;
+            border-top: 1px solid #334155; box-shadow: 0 -16px 40px rgba(0,0,0,0.45);
+        }
     </style>
+  <link rel="stylesheet" href="/css/ui-system.css" />
 </head>
 <body>
 
@@ -426,10 +444,10 @@
 
             if (orders.length === 0) {
                 container.innerHTML = `
-                    <div style="text-align:center; padding:50px 20px; color:#64748B;">
+                    <div style="text-align:center; padding:50px 20px; color:var(--ui-muted-fg, #CBD5E1);">
                         <div style="font-size:3rem; margin-bottom:10px;">🛵</div>
-                        <h3>Все доставки выполнены!</h3>
-                        <p style="font-size:0.85rem; margin-top:6px;">Ожидайте, пока кухня соберет новые заказы</p>
+                        <h3 style="color:var(--ui-fg, #F8FAFC) !important; margin:0 0 6px;">Все доставки выполнены!</h3>
+                        <p style="font-size:0.88rem; color:var(--ui-muted-fg, #94A3B8); margin-top:6px;">Ожидайте, пока кухня соберет новые заказы</p>
                     </div>
                 `;
                 return;
@@ -496,15 +514,47 @@
 
         async function updateCourierStatus(orderId, newStatus) {
             try {
-                await fetch(`/api/orders/${orderId}/status`, {
+                const res = await fetch(`/api/orders/${orderId}/status`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus })
                 });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 await loadCourierOrders();
+                showCourierToast(newStatus === 'OnTheWay' ? '🛵 Заказ принят в доставку' : '✅ Заказ успешно доставлен!');
             } catch (e) {
-                alert('Ошибка обновления статуса');
+                showCourierToast('⚠️ Ошибка обновления статуса', true);
             }
+        }
+
+        function showCourierToast(msg, isErr) {
+            let el = document.getElementById('courierToast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'courierToast';
+                el.style.cssText = 'position:fixed;bottom:84px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:12px;font-weight:800;font-size:0.9rem;z-index:1200;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.4);transition:opacity 0.2s;';
+                document.body.appendChild(el);
+            }
+            el.style.background = isErr ? '#DC2626' : '#059669';
+            el.textContent = msg;
+            el.style.opacity = '1';
+            clearTimeout(el._t);
+            el._t = setTimeout(() => { el.style.opacity = '0'; }, 2500);
+        }
+
+        function openCourierSheet(title, html) {
+            let ov = document.getElementById('courierSheetOverlay');
+            if (!ov) {
+                ov = document.createElement('div');
+                ov.id = 'courierSheetOverlay';
+                ov.className = 'courier-sheet-overlay';
+                ov.onclick = (e) => { if (e.target === ov) ov.classList.remove('open'); };
+                ov.innerHTML = `<div class="courier-sheet"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><strong id="cSheetTitle" style="font-size:1.15rem;color:#F8FAFC;"></strong><button onclick="document.getElementById('courierSheetOverlay').classList.remove('open')" style="background:#334155;color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-weight:900;cursor:pointer;">✕</button></div><div id="cSheetBody"></div></div>`;
+                document.body.appendChild(ov);
+            }
+            document.getElementById('cSheetTitle').textContent = title;
+            document.getElementById('cSheetBody').innerHTML = html;
+            ov.classList.add('open');
         }
 
         function toggleNavMode() {
@@ -516,17 +566,52 @@
 
         function switchTab(tab) {
             document.querySelectorAll('.courier-nav-item').forEach(el => el.classList.remove('active'));
-            event.currentTarget.classList.add('active');
+            if (event && event.currentTarget) event.currentTarget.classList.add('active');
             if (tab === 'orders' || tab === 'home') {
                 if (navModeActive) toggleNavMode();
+                const ov = document.getElementById('courierSheetOverlay');
+                if (ov) ov.classList.remove('open');
             }
             if (tab === 'stats') {
-                alert(`📊 Статистика смены:\nДоставок: ${document.getElementById('shiftDeliveries').textContent}\nЗаработано: ${document.getElementById('shiftEarned').textContent}`);
+                const deliv = document.getElementById('shiftDeliveries').textContent;
+                const earned = document.getElementById('shiftEarned').textContent;
+                const zone = document.getElementById('shiftZone').textContent;
+                openCourierSheet('📊 Статистика смены', `
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+                        <div style="background:#0F172A;padding:14px;border-radius:14px;text-align:center;">
+                            <div style="font-size:1.6rem;font-weight:900;color:#FBBF24;">${deliv}</div>
+                            <div style="font-size:0.78rem;color:#94A3B8;">Выполнено доставок</div>
+                        </div>
+                        <div style="background:#0F172A;padding:14px;border-radius:14px;text-align:center;">
+                            <div style="font-size:1.6rem;font-weight:900;color:#10B981;">${earned}</div>
+                            <div style="font-size:0.78rem;color:#94A3B8;">Заработано за смену</div>
+                        </div>
+                    </div>
+                    <div style="background:#0F172A;padding:12px 14px;border-radius:14px;font-size:0.9rem;color:#CBD5E1;">
+                        📍 Зона доставки: <strong style="color:#fff;">${zone}</strong><br>
+                        ⏱️ Среднее время доставки: <strong style="color:#10B981;">18 мин</strong>
+                    </div>
+                `);
             }
             if (tab === 'profile') {
-                alert('👤 Алексей Быстров\nID: #CR-04 | Зона: Центр\nРейтинг: ⭐⭐⭐⭐⭐');
+                openCourierSheet('👤 Профиль курьера', `
+                    <div style="display:flex;align-items:center;gap:14px;background:#0F172A;padding:14px;border-radius:16px;margin-bottom:12px;">
+                        <div style="width:52px;height:52px;border-radius:50%;background:#FF6900;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🛵</div>
+                        <div>
+                            <div style="font-size:1.05rem;font-weight:900;color:#fff;">Алексей Быстров</div>
+                            <div style="font-size:0.82rem;color:#94A3B8;">ID: #CR-04 • Зона: Центр</div>
+                            <div style="font-size:0.85rem;color:#FBBF24;margin-top:2px;">★★★★★ 5.0</div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.84rem;color:#94A3B8;line-height:1.5;">
+                        Статус: <span style="color:#10B981;font-weight:800;">● Активная смена</span><br>
+                        Транспорт: Электровелосипед с термокоробом (65°C)
+                    </div>
+                `);
             }
         }
     </script>
+  <script src="/js/ui-system.js"></script>
 </body>
 </html>
+

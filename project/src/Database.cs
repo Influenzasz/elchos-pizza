@@ -7,11 +7,14 @@ using System.Text;
 
 namespace PizzaSystem.Data
 {
-    public class SQLiteDatabase : IDisposable
+    public class SQLiteDatabase : IDatabase
     {
         private IntPtr _db = IntPtr.Zero;
         private readonly object _lock = new object();
         private readonly string _dbPath;
+
+        public string ProviderName { get { return "SQLite"; } }
+        public string ServerVersion { get { return "SQLite (WAL)"; } }
 
         #region Native Imports (winsqlite3.dll - встроенная библиотека Windows)
         [DllImport("winsqlite3.dll", EntryPoint = "sqlite3_open16", CallingConvention = CallingConvention.Cdecl)]

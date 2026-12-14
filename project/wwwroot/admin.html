@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -644,6 +644,7 @@
             .admin-sidebar { display: none; }
         }
     </style>
+  <link rel="stylesheet" href="/css/ui-system.css" />
 </head>
 <body>
 
@@ -1234,11 +1235,26 @@
             document.getElementById('productModal').classList.add('open');
         }
 
+        function showAdminToast(msg, isErr) {
+            let t = document.getElementById('adminToastBar');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'adminToastBar';
+                t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:12px;font-weight:800;font-size:0.92rem;color:#fff;z-index:9999;box-shadow:0 10px 28px rgba(0,0,0,0.3);transition:opacity 0.2s;';
+                document.body.appendChild(t);
+            }
+            t.style.background = isErr ? '#DC2626' : '#059669';
+            t.textContent = msg;
+            t.style.opacity = '1';
+            clearTimeout(t._tm);
+            t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+        }
+
         async function saveProductSubmit() {
             const name = document.getElementById('prodEditName').value.trim();
             const price = parseFloat(document.getElementById('prodEditPrice').value);
-            if (!name || isNaN(price)) { alert('Укажите название и цену'); return; }
-            await fetch('/api/products/save', {
+            if (!name || isNaN(price) || price <= 0) { showAdminToast('Укажите корректное название и цену (> 0)', true); return; }
+            const res = await fetch('/api/products/save', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -1252,8 +1268,10 @@
                     imageUrl: document.getElementById('prodEditImg').value.trim()
                 })
             });
+            if (!res.ok) { showAdminToast('Ошибка сохранения позиции', true); return; }
             closeModal('productModal');
             await loadMenu();
+            showAdminToast('Позиция меню сохранена', false);
         }
 
         // ── INVENTORY ──
@@ -1384,7 +1402,7 @@
                     <tr>
                         <td style="color:#94A3B8;font-size:0.78rem;">#${l.Id}</td>
                         <td><strong>${l.UserName || 'Система'}</strong></td>
-                        <td><span style="display:inline-block;background:#EFF6FF;color:#1D4ED8;font-size:0.72rem;font-weight:800;padding:3px 9px;border-radius:50px;">${l.Action}</span></td>
+                        <td><span class="status-badge status-cooking" style="display:inline-block;font-size:0.72rem;font-weight:800;padding:3px 9px;border-radius:50px;">${l.Action}</span></td>
                         <td style="font-size:0.82rem;">${l.Details}</td>
                         <td style="font-family:monospace;font-size:0.8rem;color:#64748B;">${l.IpAddress}</td>
                         <td style="font-size:0.78rem;color:#94A3B8;">${l.Timestamp}</td>
@@ -1397,5 +1415,7 @@
             document.getElementById(id).classList.remove('open');
         }
     </script>
+  <script src="/js/ui-system.js"></script>
 </body>
 </html>
+

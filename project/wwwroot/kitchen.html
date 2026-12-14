@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -287,6 +287,7 @@
         .btn-ready { background: #10B981; color: white; }
         .btn-ready:hover { background: #059669; }
     </style>
+  <link rel="stylesheet" href="/css/ui-system.css" />
 </head>
 <body>
 
@@ -539,16 +540,27 @@
 
         async function updateStatus(orderId, newStatus) {
             try {
-                await fetch(`/api/orders/${orderId}/status`, {
+                const res = await fetch(`/api/orders/${orderId}/status`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus })
                 });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 if (newStatus === 'Ready') statCompletedCount++;
                 document.getElementById('statCompleted').textContent = statCompletedCount;
                 await loadKitchenOrders();
             } catch (err) {
-                alert('Ошибка обновления статуса');
+                let t = document.getElementById('kdsToast');
+                if (!t) {
+                    t = document.createElement('div');
+                    t.id = 'kdsToast';
+                    t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#DC2626;color:#fff;padding:12px 22px;border-radius:12px;font-weight:800;z-index:9999;';
+                    document.body.appendChild(t);
+                }
+                t.textContent = '⚠️ Ошибка обновления статуса заказа';
+                t.style.display = 'block';
+                clearTimeout(t._tm);
+                t._tm = setTimeout(() => { t.style.display = 'none'; }, 2800);
             }
         }
 
@@ -658,5 +670,7 @@
             document.getElementById(id).classList.remove('open');
         }
     </script>
+  <script src="/js/ui-system.js"></script>
 </body>
 </html>
+
