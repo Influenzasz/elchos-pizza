@@ -1726,7 +1726,11 @@
         const ord = await fetch(`/api/orders/${aid}`).then(r => r.json());
         if (ord && !ord.error) {
           const nextSt = ord.Status || ord.status;
+          const prevServerSt = app.lastServerStatus;
+          app.lastServerStatus = nextSt;
+          if (app.demoOverride && nextSt === prevServerSt) return;
           if (nextSt && nextSt !== st) {
+            app.demoOverride = false;
             app.activeOrder = { ...app.activeOrder, ...ord, status: nextSt, Status: nextSt };
             localStorage.setItem('elchos_active_order', JSON.stringify(app.activeOrder));
             renderTracker(); playChime();
@@ -2188,6 +2192,8 @@
 
         const ord = { ...res, id: res.orderId, orderId: res.orderId, status: 'Created', Status: 'Created', totalAmount: res.totalAmount, deliveryAddress: payload.deliveryAddress, customerName: name, paymentMethod: app.payment, items: payload.items };
         app.activeOrder = ord;
+        app.demoOverride = false;
+        app.lastServerStatus = 'Created';
         localStorage.setItem('elchos_active_order', JSON.stringify(ord));
         app.cart = []; app.promo = null; app.usePoints = false;
         document.getElementById('pointsSwitch').classList.remove('on');
@@ -2209,7 +2215,7 @@
       if (!q) return showSnack('Введите номер заказа (#101) или телефон');
       try {
         const ord = await fetch(`/api/orders/track?q=${encodeURIComponent(q)}`).then(r => r.json());
-        if (ord && !ord.error) { app.activeOrder = ord; localStorage.setItem('elchos_active_order', JSON.stringify(ord)); renderTracker(); showSnack('Заказ загружен из PostgreSQL'); }
+        if (ord && !ord.error) { app.activeOrder = ord; app.demoOverride = false; app.lastServerStatus = ord.Status || ord.status || 'Created'; localStorage.setItem('elchos_active_order', JSON.stringify(ord)); renderTracker(); showSnack('Заказ загружен из PostgreSQL'); }
         else showSnack(ord.error || 'Заказ не найден');
       } catch (e) { showSnack('Сервер недоступен'); }
     }
@@ -2255,9 +2261,20 @@
 
     function advanceDemoStep() {
       const seq = ['Created','Cooking','Oven','OnTheWay','Delivered'];
-      if (app.activeOrder) { const cur = app.activeOrder.status || app.activeOrder.Status || 'Created'; app.activeOrder.status = app.activeOrder.Status = seq[(seq.indexOf(cur) + 1) % seq.length]; }
-      else app.demoStep = (app.demoStep + 1) % seq.length;
+      app.demoOverride = true;
+      let nextSt;
+      if (app.activeOrder) {
+        const cur = app.activeOrder.status || app.activeOrder.Status || 'Created';
+        const idx = cur === 'Ready' ? 3 : seq.indexOf(cur);
+        nextSt = seq[(idx + 1) % seq.length];
+        app.activeOrder.status = app.activeOrder.Status = nextSt;
+        localStorage.setItem('elchos_active_order', JSON.stringify(app.activeOrder));
+      } else {
+        app.demoStep = (app.demoStep + 1) % seq.length;
+        nextSt = seq[app.demoStep];
+      }
       renderTracker();
+      showSnack(`Демо-этап: ${STATUS_MAP[nextSt]?.ru || nextSt}`);
     }
 
     async function openReceiptForOrder(orderId) {
