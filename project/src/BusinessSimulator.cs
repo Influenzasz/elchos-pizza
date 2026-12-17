@@ -67,12 +67,19 @@ namespace PizzaSystem.Server
                 if (_db != null)
                 {
                     // Закрываем старые зависшие заказы с прошлых запусков, чтобы на KDS не было больших таймеров
-                    string cutoff = DateTime.Now.AddMinutes(-15).ToString("yyyy-MM-dd HH:mm:ss");
-                    string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    string cutoff = DateTime.UtcNow.AddMinutes(-15).ToString("yyyy-MM-ddTHH:mm:ssZ");
+                    string now = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
                     _db.ExecuteNonQuery(
                         "UPDATE Orders SET Status = 'Delivered', DeliveredAt = ? " +
                         "WHERE Status IN ('Created', 'Cooking', 'Oven', 'Ready', 'OnTheWay') AND CreatedAt < ?;",
                         now, cutoff);
+
+                    // Стартовая волна: сразу создаём 4 живых заказа, чтобы бизнес кипел с первой секунды
+                    for (int s = 0; s < 4; s++)
+                    {
+                        MaybeCreateOrder(true);
+                        if (s > 0) StepActiveOrder();
+                    }
                 }
             }
             catch { }
@@ -85,7 +92,8 @@ namespace PizzaSystem.Server
                     {
                         _tickCount++;
                         StepActiveOrder();
-                        MaybeCreateOrder();
+                        if (_tickCount % 2 == 0) StepActiveOrder();
+                        MaybeCreateOrder(false);
                     }
                 }
                 catch (Exception ex)
@@ -93,8 +101,8 @@ namespace PizzaSystem.Server
                     Console.WriteLine("[Автопилот] Пропуск тика: " + ex.Message);
                 }
 
-                // Ускоренный темп: 6 секунд на тик (полный цикл заказа ~30-40 сек)
-                for (int i = 0; i < 12 && _running; i++)
+                // Высокая проходимость: тик каждые 4 секунды
+                for (int i = 0; i < 8 && _running; i++)
                     Thread.Sleep(500);
             }
         }
@@ -136,7 +144,7 @@ namespace PizzaSystem.Server
 
             if (next == null) return;
 
-            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            string now = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
             if (timeCol != null)
                 _db.ExecuteNonQuery("UPDATE Orders SET Status = ?, " + timeCol + " = ? WHERE Id = ?;", next, now, id);
             else
@@ -152,15 +160,15 @@ namespace PizzaSystem.Server
             });
         }
 
-        private static void MaybeCreateOrder()
+        private static void MaybeCreateOrder(bool force)
         {
             var cntObj = _db.ExecuteScalar(
                 "SELECT COUNT(*) FROM Orders WHERE Status IN ('Created', 'Cooking', 'Oven', 'Ready', 'OnTheWay');");
             int activeCount = cntObj != null ? Convert.ToInt32(cntObj) : 0;
 
-            // Держим на кухне 2..5 живых заказов, не перегружая БД
-            if (activeCount >= 5) return;
-            if (activeCount >= 2 && _rng.Next(100) > 55) return;
+            // Хорошая проходимость: держим 5..8 живых заказов одновременно
+            if (activeCount >= 8) return;
+            if (!force && activeCount >= 5 && _rng.Next(100) > 65) return;
 
             var products = _db.Query("SELECT Id, Name, BasePrice FROM Products WHERE IsAvailable = 1 LIMIT 30;");
             if (products.Count == 0) return;
@@ -182,7 +190,7 @@ namespace PizzaSystem.Server
             string addr = oType == "Delivery" ? Addresses[_rng.Next(Addresses.Length)] : (oType == "Pickup" ? "Самовывоз (ул. Тверская, 10)" : "В зале");
             string pay = PayMethods[_rng.Next(PayMethods.Length)];
             string tableNum = oType == "DineIn" ? ("Столик " + _rng.Next(1, 12)) : "";
-            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            string now = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
 
             var maxIdObj = _db.ExecuteScalar("SELECT COALESCE(MAX(Id), 100) FROM Orders;");
             long nextNum = (maxIdObj != null ? Convert.ToInt64(maxIdObj) : 100) + 1;
