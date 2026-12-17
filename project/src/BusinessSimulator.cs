@@ -127,12 +127,12 @@ namespace PizzaSystem.Server
             string timeCol = null;
             string actor = "Повар (Автопилот)";
 
-            if (cur == "Created") { next = "Cooking"; timeCol = "CookingAt"; }
-            else if (cur == "Cooking") { next = "Oven"; timeCol = "OvenAt"; }
+            if (cur == "Created") { next = "Cooking"; timeCol = "CookingStartedAt"; }
+            else if (cur == "Cooking") { next = "Oven"; timeCol = null; }
             else if (cur == "Oven") { next = "Ready"; timeCol = "ReadyAt"; }
             else if (cur == "Ready")
             {
-                if (orderType == "Delivery") { next = "OnTheWay"; timeCol = "OnTheWayAt"; actor = "Курьер (Автопилот)"; }
+                if (orderType == "Delivery") { next = "OnTheWay"; timeCol = null; actor = "Курьер (Автопилот)"; }
                 else { next = "Delivered"; timeCol = "DeliveredAt"; actor = "Выдача (Автопилот)"; }
             }
             else if (cur == "OnTheWay")
@@ -209,9 +209,9 @@ namespace PizzaSystem.Server
                 string sz = Sizes[_rng.Next(Sizes.Length)];
                 string dg = Doughs[_rng.Next(Doughs.Length)];
                 _db.ExecuteNonQuery(
-                    "INSERT INTO OrderItems (OrderId, ProductId, ProductName, SizeName, DoughName, ToppingsJson, UnitPrice, Quantity) " +
-                    "VALUES (?, ?, ?, ?, ?, '[]', ?, 1);",
-                    orderId, pid, pname, sz, dg, price);
+                    "INSERT INTO OrderItems (OrderId, ProductId, ProductName, SizeName, DoughName, SelectedToppings, Quantity, UnitPrice, TotalPrice) " +
+                    "VALUES (?, ?, ?, ?, ?, '[]', 1, ?, ?);",
+                    orderId, pid, pname, sz, dg, price, price);
             }
 
             EventBus.Publish("order_created", new

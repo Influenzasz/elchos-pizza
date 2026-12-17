@@ -601,7 +601,7 @@ namespace PizzaSystem.Api
 
             double finalTotal = Math.Max(0, preBonusTotal - actualBonusUsed);
             double totalDiscountSaved = discount + actualBonusUsed;
-            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            string now = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
             string paymentStatus = (payment == "CardOnline" || payment == "CardTerminal" || payment == "SBP") ? "Paid" : "Pending";
 
             long orderId = _db.InsertAndGetId(@"
@@ -824,7 +824,7 @@ namespace PizzaSystem.Api
                 }
             }
 
-            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            string now = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
             string timeCol = null;
             if (newStatus == "Cooking") timeCol = "CookingStartedAt";
             else if (newStatus == "Ready") timeCol = "ReadyAt";
