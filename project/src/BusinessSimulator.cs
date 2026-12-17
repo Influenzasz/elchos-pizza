@@ -60,8 +60,23 @@ namespace PizzaSystem.Server
 
         private static void Loop()
         {
-            // Даём серверу 4 секунды на полный прогрев
-            Thread.Sleep(4000);
+            // Даём серверу 2 секунды на полный прогрев
+            Thread.Sleep(2000);
+            try
+            {
+                if (_db != null)
+                {
+                    // Закрываем старые зависшие заказы с прошлых запусков, чтобы на KDS не было больших таймеров
+                    string cutoff = DateTime.Now.AddMinutes(-15).ToString("yyyy-MM-dd HH:mm:ss");
+                    string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    _db.ExecuteNonQuery(
+                        "UPDATE Orders SET Status = 'Delivered', DeliveredAt = ? " +
+                        "WHERE Status IN ('Created', 'Cooking', 'Oven', 'Ready', 'OnTheWay') AND CreatedAt < ?;",
+                        now, cutoff);
+                }
+            }
+            catch { }
+
             while (_running)
             {
                 try
@@ -78,8 +93,8 @@ namespace PizzaSystem.Server
                     Console.WriteLine("[Автопилот] Пропуск тика: " + ex.Message);
                 }
 
-                // Спим 10 секунд порциями по 500мс для быстрой остановки
-                for (int i = 0; i < 20 && _running; i++)
+                // Ускоренный темп: 6 секунд на тик (полный цикл заказа ~30-40 сек)
+                for (int i = 0; i < 12 && _running; i++)
                     Thread.Sleep(500);
             }
         }
