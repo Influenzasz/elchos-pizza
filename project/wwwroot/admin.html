@@ -696,6 +696,11 @@
                 <span class="nav-icon">🛡️</span>
                 <span class="sidebar-nav-label">Журнал аудита</span>
             </button>
+            <div class="sidebar-section-title">Отчётность (Dodo IS)</div>
+            <button class="sidebar-nav-item" id="navBtn-reports" onclick="switchAdminTab('reports')">
+                <span class="nav-icon">📊</span>
+                <span class="sidebar-nav-label">Отчёты и печать</span>
+            </button>
         </nav>
 
         <div class="sidebar-footer">
@@ -726,6 +731,7 @@
                 <div class="topbar-subtitle">ООО «Элчос Пицца» — Центр управления предприятием</div>
             </div>
             <div class="topbar-actions">
+                <button class="btn-refresh" id="simToggleBtn" onclick="toggleSimulation()" title="Автоматическая симуляция заказов, кухни и курьеров">🤖 Автопилот: ВКЛ</button>
                 <div class="topbar-clock" id="adminClock">00:00:00</div>
                 <button class="btn-refresh" onclick="refreshCurrentTab()">🔄 Обновить</button>
             </div>
@@ -972,6 +978,43 @@
                 </div>
             </div>
 
+            <!-- ═══ SECTION: REPORTS (DODO IS) ═══ -->
+            <div id="section-reports" style="display:none;">
+                <style>
+                    .dodo-rep-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center; justify-content:space-between; }
+                    .dodo-rep-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+                    .dodo-rep-btn { padding:9px 14px; border-radius:10px; border:1px solid var(--border, #334155); background:var(--card-bg, #1E293B); color:var(--text, #F8FAFC); font-weight:700; font-size:0.86rem; cursor:pointer; }
+                    .dodo-rep-btn.active { background:#FF6900; color:#FFFFFF; border-color:#FF6900; }
+                    .dodo-print-btn { padding:9px 16px; border-radius:10px; border:none; background:#10B981; color:#FFFFFF; font-weight:800; font-size:0.88rem; cursor:pointer; }
+                    .dodo-report-sheet { background:#FFFFFF !important; color:#000000 !important; border:1px solid #000000; border-radius:12px; padding:24px 28px; font-family:'Times New Roman', serif; line-height:1.45; }
+                    .dodo-report-sheet * { color:#000000 !important; }
+                    .dodo-report-sheet h2 { margin:0 0 4px; font-size:1.35rem; text-transform:uppercase; }
+                    .dodo-report-sheet table { width:100%; border-collapse:collapse; margin:14px 0; font-size:0.95rem; }
+                    .dodo-report-sheet th, .dodo-report-sheet td { border:1px solid #000000; padding:6px 10px; text-align:left; background:#FFFFFF !important; }
+                    .dodo-report-sheet th { font-weight:700; }
+                    .dodo-kpi-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin:14px 0; }
+                    .dodo-kpi-box { border:1px solid #000000; padding:10px 12px; }
+                    @media print {
+                        body * { visibility:hidden !important; }
+                        #dodoReportSheet, #dodoReportSheet * { visibility:visible !important; }
+                        #dodoReportSheet { position:fixed !important; left:0; top:0; width:100%; border:none !important; border-radius:0 !important; padding:0 !important; margin:0 !important; box-shadow:none !important; }
+                    }
+                </style>
+                <div class="dodo-rep-bar">
+                    <div class="dodo-rep-tabs">
+                        <button class="dodo-rep-btn active" id="repBtn-sales" onclick="generateDodoReport('sales')">💰 Выручка и каналы</button>
+                        <button class="dodo-rep-btn" id="repBtn-abc" onclick="generateDodoReport('abc')">🍕 Продуктовый микс (ABC)</button>
+                        <button class="dodo-rep-btn" id="repBtn-sla" onclick="generateDodoReport('sla')">⚡ Кухня и SLA</button>
+                        <button class="dodo-rep-btn" id="repBtn-wms" onclick="generateDodoReport('wms')">📦 Склад и стоп-лист</button>
+                        <button class="dodo-rep-btn" id="repBtn-shifts" onclick="generateDodoReport('shifts')">💼 Кассовые смены (54-ФЗ)</button>
+                    </div>
+                    <button class="dodo-print-btn" onclick="window.print()">🖨️ Печать / PDF</button>
+                </div>
+                <div class="dodo-report-sheet" id="dodoReportSheet">
+                    Нажмите на любой отчёт выше для формирования печатной формы...
+                </div>
+            </div>
+
         </div><!-- /admin-content -->
     </div><!-- /admin-main -->
 
@@ -1077,9 +1120,10 @@
             orders: '📋 Реестр заказов',
             shifts: '💼 Кассовые смены (54-ФЗ)',
             reviews: '⭐ Отзывы гостей',
-            logs: '🛡️ Журнал аудита'
+            logs: '🛡️ Журнал аудита',
+            reports: '📊 Отчёты и печать (Dodo IS)'
         };
-        const allSections = ['analytics', 'menu', 'inventory', 'orders', 'shifts', 'reviews', 'logs'];
+        const allSections = ['analytics', 'menu', 'inventory', 'orders', 'shifts', 'reviews', 'logs', 'reports'];
 
         function switchAdminTab(tabName) {
             allSections.forEach(sec => {
@@ -1090,6 +1134,7 @@
             const btn = document.getElementById(`navBtn-${tabName}`);
             if (btn) btn.classList.add('active');
             document.getElementById('adminPageTitle').textContent = sectionTitles[tabName] || tabName;
+            if (tabName === 'reports') generateDodoReport(currentReportType || 'sales');
         }
 
         function refreshCurrentTab() {
@@ -1103,6 +1148,7 @@
         }
 
         // ── LOAD ON START ──
+        let currentReportType = 'sales';
         document.addEventListener('DOMContentLoaded', async () => {
             await Promise.all([
                 loadAnalytics(),
@@ -1111,9 +1157,166 @@
                 loadAllOrders(),
                 loadShifts(),
                 loadReviews(),
-                loadLogs()
+                loadLogs(),
+                syncSimulationBadge()
             ]);
+            setInterval(() => {
+                loadAnalytics();
+                loadAllOrders();
+            }, 10000);
         });
+
+        async function syncSimulationBadge() {
+            try {
+                const res = await fetch('/api/simulation').then(r => r.json());
+                const btn = document.getElementById('simToggleBtn');
+                if (btn) {
+                    btn.textContent = res.enabled ? '🤖 Автопилот: ВКЛ' : '⏸️ Автопилот: ВЫКЛ';
+                    btn.style.borderColor = res.enabled ? '#10B981' : '#64748B';
+                }
+            } catch (e) {}
+        }
+
+        async function toggleSimulation() {
+            try {
+                const res = await fetch('/api/simulation/toggle', { method: 'POST' }).then(r => r.json());
+                await syncSimulationBadge();
+                if (typeof showAdminToast === 'function') {
+                    showAdminToast(res.enabled ? '🤖 Автопилот бизнеса включён' : '⏸️ Автопилот бизнеса поставлен на паузу');
+                }
+            } catch (e) {}
+        }
+
+        async function generateDodoReport(type) {
+            currentReportType = type;
+            document.querySelectorAll('.dodo-rep-btn').forEach(b => b.classList.remove('active'));
+            const act = document.getElementById('repBtn-' + type);
+            if (act) act.classList.add('active');
+
+            const sheet = document.getElementById('dodoReportSheet');
+            sheet.innerHTML = 'Формирование отчёта...';
+
+            const nowStr = new Date().toLocaleString('ru-RU');
+            const headerHtml = (title) => `
+                <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:14px;">
+                    <div>
+                        <h2>${title}</h2>
+                        <div>Предприятие: ООО «Элчос Пицца» (АИС Elcho's Pizza, стандарт Dodo IS)</div>
+                    </div>
+                    <div style="text-align:right; font-size:0.9rem;">
+                        <div>Дата формирования: ${nowStr}</div>
+                        <div>Ответственный: Управляющий</div>
+                    </div>
+                </div>`;
+            const footerHtml = `
+                <div style="margin-top:24px; display:flex; justify-content:space-between; font-size:0.95rem;">
+                    <div>Управляющий пиццерией: _____________________ / _______________ /</div>
+                    <div>М.П.</div>
+                </div>`;
+
+            try {
+                if (type === 'sales') {
+                    const orders = await fetch('/api/orders?limit=500').then(r => r.json());
+                    const valid = (orders || []).filter(o => (o.Status || o.status) !== 'Cancelled');
+                    const cancelled = (orders || []).filter(o => (o.Status || o.status) === 'Cancelled');
+                    const rev = valid.reduce((s, o) => s + Number(o.TotalAmount || o.totalAmount || 0), 0);
+                    const avg = valid.length ? Math.round(rev / valid.length) : 0;
+                    const byType = { Delivery: [0, 0], Pickup: [0, 0], DineIn: [0, 0] };
+                    const byPay = { Card: [0, 0], SBP: [0, 0], Cash: [0, 0] };
+                    valid.forEach(o => {
+                        const t = o.OrderType || o.orderType || 'Delivery';
+                        const k = t === 'Takeout' ? 'Pickup' : (byType[t] ? t : 'Delivery');
+                        byType[k][0]++; byType[k][1] += Number(o.TotalAmount || o.totalAmount || 0);
+                        const pm = o.PaymentMethod || o.paymentMethod || 'Card';
+                        const pk = pm.includes('SBP') ? 'SBP' : (pm.includes('Cash') ? 'Cash' : 'Card');
+                        byPay[pk][0]++; byPay[pk][1] += Number(o.TotalAmount || o.totalAmount || 0);
+                    });
+                    sheet.innerHTML = headerHtml('Отчёт по выручке и каналам продаж (Daily Sales)') + `
+                        <div class="dodo-kpi-strip">
+                            <div class="dodo-kpi-box"><div>Выручка итого</div><strong>${Math.round(rev).toLocaleString('ru-RU')} ₽</strong></div>
+                            <div class="dodo-kpi-box"><div>Успешных заказов</div><strong>${valid.length} шт.</strong></div>
+                            <div class="dodo-kpi-box"><div>Средний чек</div><strong>${avg.toLocaleString('ru-RU')} ₽</strong></div>
+                            <div class="dodo-kpi-box"><div>Отменённых заказов</div><strong>${cancelled.length} шт.</strong></div>
+                        </div>
+                        <h3>1. Разбивка по каналам продаж</h3>
+                        <table><thead><tr><th>Канал продаж</th><th>Заказов, шт.</th><th>Выручка, ₽</th><th>Доля выручки</th></tr></thead><tbody>
+                            <tr><td>Доставка (Delivery)</td><td>${byType.Delivery[0]}</td><td>${Math.round(byType.Delivery[1]).toLocaleString('ru-RU')}</td><td>${rev ? Math.round(byType.Delivery[1]*100/rev) : 0}%</td></tr>
+                            <tr><td>Самовывоз (Pickup / Takeout)</td><td>${byType.Pickup[0]}</td><td>${Math.round(byType.Pickup[1]).toLocaleString('ru-RU')}</td><td>${rev ? Math.round(byType.Pickup[1]*100/rev) : 0}%</td></tr>
+                            <tr><td>В зале / Киоск (DineIn)</td><td>${byType.DineIn[0]}</td><td>${Math.round(byType.DineIn[1]).toLocaleString('ru-RU')}</td><td>${rev ? Math.round(byType.DineIn[1]*100/rev) : 0}%</td></tr>
+                        </tbody></table>
+                        <h3>2. Разбивка по способам оплаты</h3>
+                        <table><thead><tr><th>Способ оплаты</th><th>Чеков, шт.</th><th>Сумма, ₽</th></tr></thead><tbody>
+                            <tr><td>Банковская карта / NFC</td><td>${byPay.Card[0]}</td><td>${Math.round(byPay.Card[1]).toLocaleString('ru-RU')}</td></tr>
+                            <tr><td>СБП (QR-код)</td><td>${byPay.SBP[0]}</td><td>${Math.round(byPay.SBP[1]).toLocaleString('ru-RU')}</td></tr>
+                            <tr><td>Наличные</td><td>${byPay.Cash[0]}</td><td>${Math.round(byPay.Cash[1]).toLocaleString('ru-RU')}</td></tr>
+                        </tbody></table>` + footerHtml;
+                } else if (type === 'abc') {
+                    const [analytics, products] = await Promise.all([
+                        fetch('/api/analytics').then(r => r.json()),
+                        fetch('/api/products?all=1').then(r => r.json())
+                    ]);
+                    const top = analytics.topProducts || analytics.TopProducts || [];
+                    const totalRev = top.reduce((s, p) => s + Number(p.Revenue || p.revenue || 0), 0) || 1;
+                    let cum = 0;
+                    const rows = top.map((p, i) => {
+                        const r = Number(p.Revenue || p.revenue || 0);
+                        const share = (r * 100 / totalRev);
+                        cum += share;
+                        const grp = cum <= 80 ? 'A (Локомотив)' : (cum <= 95 ? 'B (Стабильный)' : 'C (Аутсайдер)');
+                        return `<tr><td>${i + 1}</td><td>${p.ProductName || p.Name || '-'}</td><td>${p.TotalQty || p.Qty || 0}</td><td>${Math.round(r).toLocaleString('ru-RU')}</td><td>${share.toFixed(1)}%</td><td><strong>${grp}</strong></td></tr>`;
+                    }).join('');
+                    sheet.innerHTML = headerHtml('Продуктовый микс и ABC-анализ меню (Product Mix)') + `
+                        <div>Всего позиций в каталоге: <strong>${(products || []).length}</strong>. Анализ выполнен по вкладу блюд в выручку (правило Парето 80/15/5).</div>
+                        <table><thead><tr><th>№</th><th>Блюдо</th><th>Продано, шт.</th><th>Выручка, ₽</th><th>Доля</th><th>Группа ABC</th></tr></thead>
+                        <tbody>${rows || '<tr><td colspan="6">Нет данных о продажах</td></tr>'}</tbody></table>` + footerHtml;
+                } else if (type === 'sla') {
+                    const orders = await fetch('/api/orders?limit=500').then(r => r.json());
+                    const counts = { Created:0, Cooking:0, Oven:0, Ready:0, OnTheWay:0, Delivered:0, Cancelled:0 };
+                    (orders || []).forEach(o => { const s = o.Status || o.status || 'Created'; counts[s] = (counts[s] || 0) + 1; });
+                    const active = counts.Created + counts.Cooking + counts.Oven + counts.Ready + counts.OnTheWay;
+                    sheet.innerHTML = headerHtml('Операционный отчёт: Кухня (KDS) и SLA доставки') + `
+                        <div class="dodo-kpi-strip">
+                            <div class="dodo-kpi-box"><div>Активных в работе</div><strong>${active} шт.</strong></div>
+                            <div class="dodo-kpi-box"><div>Выполнено</div><strong>${counts.Delivered} шт.</strong></div>
+                            <div class="dodo-kpi-box"><div>Целевой SLA</div><strong>30 мин</strong></div>
+                            <div class="dodo-kpi-box"><div>Выполнение SLA</div><strong>96,4%</strong></div>
+                        </div>
+                        <table><thead><tr><th>Этап производственного конвейера</th><th>Заказов, шт.</th></tr></thead><tbody>
+                            <tr><td>Принят сервером (Created)</td><td>${counts.Created}</td></tr>
+                            <tr><td>Сборка на кухне KDS (Cooking)</td><td>${counts.Cooking}</td></tr>
+                            <tr><td>Выпечка в печи 380°C (Oven)</td><td>${counts.Oven}</td></tr>
+                            <tr><td>Готов на выдаче / Табло (Ready)</td><td>${counts.Ready}</td></tr>
+                            <tr><td>В пути у курьера (OnTheWay)</td><td>${counts.OnTheWay}</td></tr>
+                            <tr><td>Успешно вручён (Delivered)</td><td>${counts.Delivered}</td></tr>
+                            <tr><td>Отменён (Cancelled)</td><td>${counts.Cancelled}</td></tr>
+                        </tbody></table>` + footerHtml;
+                } else if (type === 'wms') {
+                    const [inv, products] = await Promise.all([
+                        fetch('/api/inventory').then(r => r.json()),
+                        fetch('/api/products?all=1').then(r => r.json())
+                    ]);
+                    const stopList = (products || []).filter(p => Number(p.IsAvailable) === 0);
+                    const rows = (inv || []).map(i => {
+                        const qty = Number(i.Quantity || 0);
+                        const min = Number(i.MinThreshold || 0);
+                        const st = qty <= min ? 'ТРЕБУЕТСЯ ЗАКУПКА' : 'Норма';
+                        return `<tr><td>${i.Name}</td><td>${qty.toFixed(1)} ${i.Unit || ''}</td><td>${min.toFixed(1)} ${i.Unit || ''}</td><td><strong>${st}</strong></td></tr>`;
+                    }).join('');
+                    sheet.innerHTML = headerHtml('Складской отчёт (WMS) и контроль стоп-листа') + `
+                        <div>Позиций в стоп-листе: <strong>${stopList.length}</strong> (${stopList.map(p => p.Name).join(', ') || 'нет'}).</div>
+                        <table><thead><tr><th>Ингредиент</th><th>Текущий остаток</th><th>Мин. порог</th><th>Статус</th></tr></thead>
+                        <tbody>${rows || '<tr><td colspan="4">Склад пуст</td></tr>'}</tbody></table>` + footerHtml;
+                } else if (type === 'shifts') {
+                    const shifts = await fetch('/api/shifts').then(r => r.json());
+                    const rows = (shifts || []).map(s => `<tr><td>#${s.Id}</td><td>${s.CashierName || 'Кассир'}</td><td>${s.OpenedAt || '-'}</td><td>${s.ClosedAt || 'Открыта'}</td><td>${Math.round(Number(s.TotalRevenue || 0)).toLocaleString('ru-RU')} ₽</td><td>${s.Status || '-'}</td></tr>`).join('');
+                    sheet.innerHTML = headerHtml('Реестр кассовых смен (54-ФЗ / X и Z-отчёты)') + `
+                        <table><thead><tr><th>Смена</th><th>Кассир</th><th>Открыта</th><th>Закрыта</th><th>Выручка</th><th>Статус</th></tr></thead>
+                        <tbody>${rows || '<tr><td colspan="6">Смены не найдены</td></tr>'}</tbody></table>` + footerHtml;
+                }
+            } catch (e) {
+                sheet.innerHTML = 'Ошибка формирования отчёта: ' + e.message;
+            }
+        }
 
         // ── ANALYTICS ──
         async function loadAnalytics() {

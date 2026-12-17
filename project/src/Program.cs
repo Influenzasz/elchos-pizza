@@ -128,6 +128,7 @@ namespace PizzaSystem
             {
                 server = new HttpServer(db, wwwroot, port);
                 server.Start();
+                BusinessSimulator.Start(db);
             }
             catch (Exception ex)
             {

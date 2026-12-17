@@ -62,6 +62,15 @@ namespace PizzaSystem.Api
             }
 
             // 2. КАТАЛОГ И МЕНЮ
+            if (path == "/api/simulation" && method == "GET")
+            {
+                return new { enabled = BusinessSimulator.Enabled, ticks = BusinessSimulator.TickCount };
+            }
+            if (path == "/api/simulation/toggle" && method == "POST")
+            {
+                BusinessSimulator.Enabled = !BusinessSimulator.Enabled;
+                return new { success = true, enabled = BusinessSimulator.Enabled, ticks = BusinessSimulator.TickCount };
+            }
             if (path == "/api/categories")
             {
                 return _db.Query("SELECT * FROM Categories ORDER BY DisplayOrder ASC;");
