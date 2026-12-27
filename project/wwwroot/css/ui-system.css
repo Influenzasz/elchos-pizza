@@ -1896,3 +1896,47 @@ html[data-theme="obsidian"] body.ui-themed .kiosk-pay-btn:hover,
 html[data-theme="obsidian"] body.ui-themed .kiosk-p-add:hover {
   background: #E86B38 !important;
 }
+
+
+/* =====================================================
+   WARM LIGHT ORANGE THEME (warm) - ALL STATIONS
+   ===================================================== */
+html[data-theme="warm"],
+html[data-theme="warm"] body.ui-themed {
+  --ui-bg: #F6F5F3 !important;
+  --ui-surface: #FFFFFF !important;
+  --ui-surface-2: #FAF9F7 !important;
+  --ui-card: #FFFFFF !important;
+  --ui-fg: #18181B !important;
+  --ui-text: #18181B !important;
+  --ui-muted: #EEECE8 !important;
+  --ui-text-muted: #52525B !important;
+  --ui-border: #D4D4D8 !important;
+  --ui-primary: #FF7A45 !important;
+  --ui-primary-hover: #E86B38 !important;
+  --ui-accent: #FF7A45 !important;
+  --k-bg: #F6F5F3 !important;
+  --k-surface: #FFFFFF !important;
+  --k-surface-alt: #FAF9F7 !important;
+  --k-text: #18181B !important;
+  --k-muted: #52525B !important;
+  --k-border: #D4D4D8 !important;
+  --k-primary: #FF7A45 !important;
+  --k-primary-dark: #E86B38 !important;
+  background: #F6F5F3 !important;
+  color: #18181B !important;
+}
+html[data-theme="warm"] body.ui-themed .btn-primary,
+html[data-theme="warm"] body.ui-themed .kiosk-pay-btn,
+html[data-theme="warm"] body.ui-themed .kiosk-p-add,
+html[data-theme="warm"] body.ui-themed .kiosk-type-btn.active,
+html[data-theme="warm"] body.ui-themed .kiosk-cat-card.active,
+html[data-theme="warm"] body.ui-themed .dodo-rep-btn.active,
+html[data-theme="warm"] body.ui-themed .sidebar-nav-item.active {
+  background: #FF7A45 !important;
+  color: #1A0A03 !important;
+  border-color: #FF7A45 !important;
+}
+html[data-theme="warm"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
+  color: #1A0A03 !important;
+}

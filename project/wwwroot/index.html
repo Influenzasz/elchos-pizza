@@ -96,6 +96,36 @@
       --md-elev-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
 
+    html[data-theme="warm"] {
+      color-scheme: light;
+      --md-surface: #F6F5F3;
+      --md-surface-lowest: #FFFFFF;
+      --md-surface-low: #FAF9F7;
+      --md-surface-container: #FFFFFF;
+      --md-surface-high: #EEECE8;
+      --md-surface-highest: #E4E1DB;
+      --md-on-surface: #18181B;
+      --md-on-surface-variant: #52525B;
+      --md-outline: #D4D4D8;
+      --md-outline-variant: rgba(24, 24, 27, 0.10);
+      --md-primary: #FF7A45;
+      --md-on-primary: #1A0A03;
+      --md-primary-container: #FF7A45;
+      --md-on-primary-container: #1A0A03;
+      --md-secondary-container: #FFE8DE;
+      --md-on-secondary-container: #4A1C08;
+      --md-tertiary: #0F8A68;
+      --md-on-tertiary: #FFFFFF;
+      --md-tertiary-container: #D5F5EA;
+      --md-on-tertiary-container: #063D2D;
+      --md-error: #BA1A1A;
+      --md-error-container: #FFDAD6;
+      --md-on-error-container: #410002;
+      --md-scrim: rgba(15, 23, 42, 0.46);
+      --md-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --md-elev-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
     html[data-theme="porcelain"] {
       color-scheme: light;
       --md-surface: #F4F4F5;
@@ -332,6 +362,7 @@
     .swatch:hover { transform: scale(1.12); }
     .swatch.active { border-color: var(--md-on-surface); }
     .swatch[data-set-theme="obsidian"] { background: linear-gradient(135deg, #2E3440 50%, #FF7A45 50%); }
+    .swatch[data-set-theme="warm"] { background: linear-gradient(135deg, #FFFFFF 50%, #FF7A45 50%); }
     .swatch[data-set-theme="porcelain"] { background: linear-gradient(135deg, #FFFFFF 50%, #111111 50%); }
 
     /* =====================================================================
@@ -981,6 +1012,7 @@
 
           <div class="theme-swatches" role="group" aria-label="Тема интерфейса">
             <button class="swatch active" data-set-theme="obsidian" onclick="setTheme('obsidian')" title="Графит Оранжевый"></button>
+            <button class="swatch" data-set-theme="warm" onclick="setTheme('warm')" title="Светлая Оранжевая"></button>
             <button class="swatch" data-set-theme="porcelain" onclick="setTheme('porcelain')" title="Ч/Б Монохром"></button>
           </div>
         </div>
