@@ -1873,3 +1873,26 @@ html[data-theme="obsidian"] body.ui-themed {
   background: #1F232B !important;
   color: #F4F6FA !important;
 }
+
+
+/* Vibrant Orange Buttons & Active Controls in Graphite Orange Theme */
+html[data-theme="obsidian"] body.ui-themed .btn-primary,
+html[data-theme="obsidian"] body.ui-themed .kiosk-pay-btn,
+html[data-theme="obsidian"] body.ui-themed .kiosk-p-add,
+html[data-theme="obsidian"] body.ui-themed .kiosk-type-btn.active,
+html[data-theme="obsidian"] body.ui-themed .kiosk-cat-card.active,
+html[data-theme="obsidian"] body.ui-themed .dodo-rep-btn.active,
+html[data-theme="obsidian"] body.ui-themed .sidebar-nav-item.active,
+html[data-theme="obsidian"] body.ui-themed .btn-refresh {
+  background: #FF6B2B !important;
+  color: #FFFFFF !important;
+  border-color: #FF6B2B !important;
+}
+html[data-theme="obsidian"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
+  color: #FFFFFF !important;
+}
+html[data-theme="obsidian"] body.ui-themed .btn-primary:hover,
+html[data-theme="obsidian"] body.ui-themed .kiosk-pay-btn:hover,
+html[data-theme="obsidian"] body.ui-themed .kiosk-p-add:hover {
+  background: #FF824A !important;
+}
