@@ -1940,3 +1940,16 @@ html[data-theme="warm"] body.ui-themed .sidebar-nav-item.active {
 html[data-theme="warm"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
   color: #1A0A03 !important;
 }
+
+
+/* Preserve bright studio product photos on dark themes (obsidian & black B&W porcelain) */
+html[data-theme="porcelain"] body.ui-themed .kiosk-p-img-wrap,
+html[data-theme="porcelain"] body.ui-themed .pos-product-img-wrap,
+html[data-theme="obsidian"] body.ui-themed .kiosk-p-img-wrap,
+html[data-theme="obsidian"] body.ui-themed .pos-product-img-wrap {
+  background: #FFFFFF !important;
+}
+html[data-theme="porcelain"] body.ui-themed img,
+html[data-theme="obsidian"] body.ui-themed img {
+  mix-blend-mode: normal !important;
+}
