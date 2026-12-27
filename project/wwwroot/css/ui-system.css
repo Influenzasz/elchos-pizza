@@ -1708,32 +1708,32 @@ body.ui-themed .kiosk-cart-badge {
 
 
 /* =====================================================
-   STRICT HIGH-CONTRAST B&W THEME (porcelain) - ALL STATIONS
+   STRICT HIGH-CONTRAST DARK B&W THEME (porcelain) - ALL STATIONS
    ===================================================== */
 html[data-theme="porcelain"],
 html[data-theme="porcelain"] body.ui-themed {
-  --ui-bg: #F4F4F5 !important;
-  --ui-surface: #FFFFFF !important;
-  --ui-surface-2: #FAFAFA !important;
-  --ui-card: #FFFFFF !important;
-  --ui-fg: #0A0A0A !important;
-  --ui-text: #0A0A0A !important;
-  --ui-muted: #E4E4E7 !important;
-  --ui-text-muted: #3F3F46 !important;
-  --ui-border: #D4D4D8 !important;
-  --ui-primary: #111111 !important;
-  --ui-primary-hover: #27272A !important;
-  --ui-accent: #111111 !important;
-  --k-bg: #F4F4F5 !important;
-  --k-surface: #FFFFFF !important;
-  --k-surface-alt: #FAFAFA !important;
-  --k-text: #0A0A0A !important;
-  --k-muted: #3F3F46 !important;
-  --k-border: #D4D4D8 !important;
-  --k-primary: #111111 !important;
-  --k-primary-dark: #000000 !important;
-  background: #F4F4F5 !important;
-  color: #0A0A0A !important;
+  --ui-bg: #0A0A0A !important;
+  --ui-surface: #121212 !important;
+  --ui-surface-2: #161616 !important;
+  --ui-card: #161616 !important;
+  --ui-fg: #FFFFFF !important;
+  --ui-text: #FFFFFF !important;
+  --ui-muted: #222222 !important;
+  --ui-text-muted: #B3B3B3 !important;
+  --ui-border: #333333 !important;
+  --ui-primary: #FFFFFF !important;
+  --ui-primary-hover: #E5E5E5 !important;
+  --ui-accent: #FFFFFF !important;
+  --k-bg: #0A0A0A !important;
+  --k-surface: #161616 !important;
+  --k-surface-alt: #222222 !important;
+  --k-text: #FFFFFF !important;
+  --k-muted: #B3B3B3 !important;
+  --k-border: #333333 !important;
+  --k-primary: #FFFFFF !important;
+  --k-primary-dark: #E5E5E5 !important;
+  background: #0A0A0A !important;
+  color: #FFFFFF !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kds-header,
@@ -1743,9 +1743,9 @@ html[data-theme="porcelain"] body.ui-themed .admin-sidebar,
 html[data-theme="porcelain"] body.ui-themed .board-header,
 html[data-theme="porcelain"] body.ui-themed .courier-header,
 html[data-theme="porcelain"] body.ui-themed .kiosk-header {
-  background: #FFFFFF !important;
-  color: #0A0A0A !important;
-  border-color: #D4D4D8 !important;
+  background: #121212 !important;
+  color: #FFFFFF !important;
+  border-color: #333333 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kds-order-card,
@@ -1755,18 +1755,18 @@ html[data-theme="porcelain"] body.ui-themed .kpi-card,
 html[data-theme="porcelain"] body.ui-themed .courier-order-card,
 html[data-theme="porcelain"] body.ui-themed .board-card,
 html[data-theme="porcelain"] body.ui-themed .kiosk-p-card {
-  background: #FFFFFF !important;
-  color: #0A0A0A !important;
-  border: 1.5px solid #D4D4D8 !important;
+  background: #161616 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #333333 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .status-badge,
 html[data-theme="porcelain"] body.ui-themed .stock-badge-ok,
 html[data-theme="porcelain"] body.ui-themed .stock-badge-low,
 html[data-theme="porcelain"] body.ui-themed .shift-open-pill {
-  background: #E4E4E7 !important;
-  color: #0A0A0A !important;
-  border: 1px solid #111111 !important;
+  background: #262626 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #FFFFFF !important;
   font-weight: 700 !important;
 }
 
@@ -1776,25 +1776,25 @@ html[data-theme="porcelain"] body.ui-themed .kiosk-p-add,
 html[data-theme="porcelain"] body.ui-themed .kiosk-type-btn.active,
 html[data-theme="porcelain"] body.ui-themed .dodo-rep-btn.active,
 html[data-theme="porcelain"] body.ui-themed .sidebar-nav-item.active {
-  background: #111111 !important;
-  color: #FFFFFF !important;
-  border-color: #111111 !important;
+  background: #FFFFFF !important;
+  color: #0A0A0A !important;
+  border-color: #FFFFFF !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active {
-  background: #111111 !important;
-  border-color: #111111 !important;
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
 }
 html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
-  color: #FFFFFF !important;
+  color: #0A0A0A !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed input,
 html[data-theme="porcelain"] body.ui-themed select,
 html[data-theme="porcelain"] body.ui-themed textarea {
-  background: #FFFFFF !important;
-  color: #0A0A0A !important;
-  border: 1.5px solid #A1A1AA !important;
+  background: #161616 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #404040 !important;
 }
 
 /* =====================================================
