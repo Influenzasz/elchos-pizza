@@ -1843,3 +1843,33 @@ html[data-theme="porcelain"] body.ui-themed textarea {
     animation: none !important;
   }
 }
+
+
+/* =====================================================
+   GRAPHITE ORANGE THEME (obsidian) - ALL STATIONS
+   ===================================================== */
+html[data-theme="obsidian"],
+html[data-theme="obsidian"] body.ui-themed {
+  --ui-bg: #1F232B !important;
+  --ui-surface: #252A34 !important;
+  --ui-surface-2: #2A303B !important;
+  --ui-card: #2E3440 !important;
+  --ui-fg: #F4F6FA !important;
+  --ui-text: #F4F6FA !important;
+  --ui-muted: #363D4B !important;
+  --ui-text-muted: #B3BBCB !important;
+  --ui-border: #434C5E !important;
+  --ui-primary: #FF7A45 !important;
+  --ui-primary-hover: #FF8E5E !important;
+  --ui-accent: #FF7A45 !important;
+  --k-bg: #1F232B !important;
+  --k-surface: #2E3440 !important;
+  --k-surface-alt: #363D4B !important;
+  --k-text: #F4F6FA !important;
+  --k-muted: #B3BBCB !important;
+  --k-border: #434C5E !important;
+  --k-primary: #FF7A45 !important;
+  --k-primary-dark: #E85D26 !important;
+  background: #1F232B !important;
+  color: #F4F6FA !important;
+}

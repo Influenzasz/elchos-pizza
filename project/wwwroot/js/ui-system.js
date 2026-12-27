@@ -3,7 +3,7 @@
   const THEME_KEY = 'elchos_m3_theme';
   const VALID_THEMES = ['obsidian', 'porcelain'];
   const THEME_LABELS = {
-    obsidian: 'Тема: Obsidian Ember',
+    obsidian: 'Тема: Графит Оранжевый',
     porcelain: 'Тема: Ч/Б Монохром'
   };
 
@@ -125,7 +125,7 @@
     wrap.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9990;display:flex;align-items:center;gap:8px;';
     wrap.innerHTML = `
       <div class="ui-m3-swatches" role="group" aria-label="Тема интерфейса">
-        <button class="ui-m3-swatch" data-theme-btn="obsidian" onclick="setElchosTheme('obsidian')" title="Obsidian Ember" style="background:linear-gradient(135deg,#14171F 50%,#FF7849 50%);"></button>
+        <button class="ui-m3-swatch" data-theme-btn="obsidian" onclick="setElchosTheme('obsidian')" title="Графит Оранжевый" style="background:linear-gradient(135deg,#2E3440 50%,#FF7A45 50%);"></button>
         <button class="ui-m3-swatch" data-theme-btn="porcelain" onclick="setElchosTheme('porcelain')" title="Ч/Б Монохром" style="background:linear-gradient(135deg,#FFFFFF 50%,#111111 50%);"></button>
       </div>
     `;
