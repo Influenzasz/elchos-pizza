@@ -1708,32 +1708,32 @@ body.ui-themed .kiosk-cart-badge {
 
 
 /* =====================================================
-   STANDARD DARK SLATE THEME (porcelain) - ALL STATIONS
+   STANDARD DARK SLATE THEME (porcelain) - ALL STATIONS (#6BA3D6)
    ===================================================== */
 html[data-theme="porcelain"],
 html[data-theme="porcelain"] body.ui-themed {
-  --ui-bg: #0F172A !important;
-  --ui-surface: #162033 !important;
-  --ui-surface-2: #1E293B !important;
-  --ui-card: #1E293B !important;
-  --ui-fg: #F1F5F9 !important;
-  --ui-text: #F1F5F9 !important;
-  --ui-muted: #273549 !important;
-  --ui-text-muted: #94A3B8 !important;
-  --ui-border: #334155 !important;
-  --ui-primary: #7CEAF0 !important;
-  --ui-primary-hover: #5CE1E6 !important;
-  --ui-accent: #7CEAF0 !important;
-  --k-bg: #0F172A !important;
-  --k-surface: #1E293B !important;
-  --k-surface-alt: #273549 !important;
-  --k-text: #F1F5F9 !important;
-  --k-muted: #94A3B8 !important;
-  --k-border: #334155 !important;
-  --k-primary: #7CEAF0 !important;
-  --k-primary-dark: #5CE1E6 !important;
-  background: #0F172A !important;
-  color: #F1F5F9 !important;
+  --ui-bg: #1E242E !important;
+  --ui-surface: #252C38 !important;
+  --ui-surface-2: #2E3746 !important;
+  --ui-card: #2E3746 !important;
+  --ui-fg: #EDF2F7 !important;
+  --ui-text: #EDF2F7 !important;
+  --ui-muted: #3A4557 !important;
+  --ui-text-muted: #9FAEC2 !important;
+  --ui-border: #475469 !important;
+  --ui-primary: #6BA3D6 !important;
+  --ui-primary-hover: #5792C7 !important;
+  --ui-accent: #6BA3D6 !important;
+  --k-bg: #1E242E !important;
+  --k-surface: #2E3746 !important;
+  --k-surface-alt: #3A4557 !important;
+  --k-text: #EDF2F7 !important;
+  --k-muted: #9FAEC2 !important;
+  --k-border: #475469 !important;
+  --k-primary: #6BA3D6 !important;
+  --k-primary-dark: #5792C7 !important;
+  background: #1E242E !important;
+  color: #EDF2F7 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kds-header,
@@ -1743,9 +1743,9 @@ html[data-theme="porcelain"] body.ui-themed .admin-sidebar,
 html[data-theme="porcelain"] body.ui-themed .board-header,
 html[data-theme="porcelain"] body.ui-themed .courier-header,
 html[data-theme="porcelain"] body.ui-themed .kiosk-header {
-  background: #162033 !important;
-  color: #F1F5F9 !important;
-  border-color: #334155 !important;
+  background: #252C38 !important;
+  color: #EDF2F7 !important;
+  border-color: #475469 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kds-order-card,
@@ -1755,18 +1755,18 @@ html[data-theme="porcelain"] body.ui-themed .kpi-card,
 html[data-theme="porcelain"] body.ui-themed .courier-order-card,
 html[data-theme="porcelain"] body.ui-themed .board-card,
 html[data-theme="porcelain"] body.ui-themed .kiosk-p-card {
-  background: #1E293B !important;
-  color: #F1F5F9 !important;
-  border: 1.5px solid #334155 !important;
+  background: #2E3746 !important;
+  color: #EDF2F7 !important;
+  border: 1.5px solid #475469 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .status-badge,
 html[data-theme="porcelain"] body.ui-themed .stock-badge-ok,
 html[data-theme="porcelain"] body.ui-themed .stock-badge-low,
 html[data-theme="porcelain"] body.ui-themed .shift-open-pill {
-  background: rgba(124, 234, 240, 0.16) !important;
-  color: #C6F8FA !important;
-  border: 1px solid rgba(124, 234, 240, 0.4) !important;
+  background: rgba(107, 163, 214, 0.20) !important;
+  color: #D3E6F8 !important;
+  border: 1px solid rgba(107, 163, 214, 0.45) !important;
   font-weight: 700 !important;
 }
 
@@ -1776,25 +1776,25 @@ html[data-theme="porcelain"] body.ui-themed .kiosk-p-add,
 html[data-theme="porcelain"] body.ui-themed .kiosk-type-btn.active,
 html[data-theme="porcelain"] body.ui-themed .dodo-rep-btn.active,
 html[data-theme="porcelain"] body.ui-themed .sidebar-nav-item.active {
-  background: #7CEAF0 !important;
-  color: #042429 !important;
-  border-color: #7CEAF0 !important;
+  background: #6BA3D6 !important;
+  color: #0D1B2A !important;
+  border-color: #6BA3D6 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active {
-  background: #7CEAF0 !important;
-  border-color: #7CEAF0 !important;
+  background: #6BA3D6 !important;
+  border-color: #6BA3D6 !important;
 }
 html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
-  color: #042429 !important;
+  color: #0D1B2A !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed input,
 html[data-theme="porcelain"] body.ui-themed select,
 html[data-theme="porcelain"] body.ui-themed textarea {
-  background: #0F172A !important;
-  color: #F1F5F9 !important;
-  border: 1.5px solid #475569 !important;
+  background: #1E242E !important;
+  color: #EDF2F7 !important;
+  border: 1.5px solid #526178 !important;
 }
 
 /* =====================================================

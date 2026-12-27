@@ -128,7 +128,7 @@
       <div class="ui-m3-swatches" role="group" aria-label="Тема интерфейса">
         <button class="ui-m3-swatch" data-theme-btn="obsidian" onclick="setElchosTheme('obsidian')" title="Графит Оранжевый" style="background:linear-gradient(135deg,#2E3440 50%,#FF7A45 50%);"></button>
         <button class="ui-m3-swatch" data-theme-btn="warm" onclick="setElchosTheme('warm')" title="Светлая Оранжевая" style="background:linear-gradient(135deg,#FFFFFF 50%,#FF7A45 50%);"></button>
-        <button class="ui-m3-swatch" data-theme-btn="porcelain" onclick="setElchosTheme('porcelain')" title="Стандартная Тёмная" style="background:linear-gradient(135deg,#1E293B 50%,#7CEAF0 50%);"></button>
+        <button class="ui-m3-swatch" data-theme-btn="porcelain" onclick="setElchosTheme('porcelain')" title="Стандартная Тёмная" style="background:linear-gradient(135deg,#2E3746 50%,#6BA3D6 50%);"></button>
       </div>
     `;
     document.body.appendChild(wrap);
