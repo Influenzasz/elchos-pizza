@@ -1721,17 +1721,17 @@ html[data-theme="porcelain"] body.ui-themed {
   --ui-muted: #273549 !important;
   --ui-text-muted: #94A3B8 !important;
   --ui-border: #334155 !important;
-  --ui-primary: #3B82F6 !important;
-  --ui-primary-hover: #2563EB !important;
-  --ui-accent: #3B82F6 !important;
+  --ui-primary: #7CEAF0 !important;
+  --ui-primary-hover: #5CE1E6 !important;
+  --ui-accent: #7CEAF0 !important;
   --k-bg: #0F172A !important;
   --k-surface: #1E293B !important;
   --k-surface-alt: #273549 !important;
   --k-text: #F1F5F9 !important;
   --k-muted: #94A3B8 !important;
   --k-border: #334155 !important;
-  --k-primary: #3B82F6 !important;
-  --k-primary-dark: #2563EB !important;
+  --k-primary: #7CEAF0 !important;
+  --k-primary-dark: #5CE1E6 !important;
   background: #0F172A !important;
   color: #F1F5F9 !important;
 }
@@ -1764,9 +1764,9 @@ html[data-theme="porcelain"] body.ui-themed .status-badge,
 html[data-theme="porcelain"] body.ui-themed .stock-badge-ok,
 html[data-theme="porcelain"] body.ui-themed .stock-badge-low,
 html[data-theme="porcelain"] body.ui-themed .shift-open-pill {
-  background: rgba(59, 130, 246, 0.18) !important;
-  color: #93C5FD !important;
-  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+  background: rgba(124, 234, 240, 0.16) !important;
+  color: #C6F8FA !important;
+  border: 1px solid rgba(124, 234, 240, 0.4) !important;
   font-weight: 700 !important;
 }
 
@@ -1776,17 +1776,17 @@ html[data-theme="porcelain"] body.ui-themed .kiosk-p-add,
 html[data-theme="porcelain"] body.ui-themed .kiosk-type-btn.active,
 html[data-theme="porcelain"] body.ui-themed .dodo-rep-btn.active,
 html[data-theme="porcelain"] body.ui-themed .sidebar-nav-item.active {
-  background: #3B82F6 !important;
-  color: #FFFFFF !important;
-  border-color: #3B82F6 !important;
+  background: #7CEAF0 !important;
+  color: #042429 !important;
+  border-color: #7CEAF0 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active {
-  background: #3B82F6 !important;
-  border-color: #3B82F6 !important;
+  background: #7CEAF0 !important;
+  border-color: #7CEAF0 !important;
 }
 html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
-  color: #FFFFFF !important;
+  color: #042429 !important;
 }
 
 html[data-theme="porcelain"] body.ui-themed input,
