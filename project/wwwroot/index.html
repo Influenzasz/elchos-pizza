@@ -881,6 +881,40 @@
       }
       .snackbar { bottom: 14px; }
     }
+
+    /* =====================================================================
+       D3MOTION / SHOWCASE MOTION CHOREOGRAPHY
+       ===================================================================== */
+    #cfgImg { transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1); will-change: transform; }
+    @keyframes motionStaggerIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .motion-stagger-in {
+      animation: motionStaggerIn 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    @keyframes cartBump {
+      0% { transform: scale(1); }
+      38% { transform: scale(1.16); }
+      72% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+    .cart-bump { animation: cartBump 340ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes ovenBreath {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-primary) 45%, transparent); transform: scale(1); }
+      50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-primary) 0%, transparent); transform: scale(1.06); }
+    }
+    .pipe-step.current .pipe-icon { animation: ovenBreath 2.1s ease-in-out infinite; }
+    .fly-pizza-ghost {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35); border: 2px solid var(--md-primary);
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-stagger-in, .cart-bump, .pipe-step.current .pipe-icon { animation: none !important; }
+      #cfgImg { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1939,7 +1973,7 @@
       }
       updateConfigCalc(); openModal('configModal');
     }
-    function selectCfgSize(id) { app.cfgSizeId = id; document.querySelectorAll('#cfgSizes .seg-btn').forEach((b, i) => b.classList.toggle('active', app.sizes[i].Id === id)); document.getElementById('cfgImg').style.transform = `scale(${id===1?0.9:(id===3?1.07:0.98)})`; updateConfigCalc(); }
+    function selectCfgSize(id) { app.cfgSizeId = id; document.querySelectorAll('#cfgSizes .seg-btn').forEach((b, i) => b.classList.toggle('active', app.sizes[i].Id === id)); document.getElementById('cfgImg').style.transform = `scale(${id===1?0.85:(id===3?1.08:0.96)}) rotate(${id===1?-6:(id===3?8:0)}deg)`; updateConfigCalc(); }
     function selectCfgDough(id) { app.cfgDoughId = id; document.querySelectorAll('#cfgDoughs .f-chip').forEach((b, i) => b.classList.toggle('active', app.doughTypes[i].Id === id)); updateConfigCalc(); }
     function toggleCfgTopping(id) { if (app.cfgToppings.has(id)) app.cfgToppings.delete(id); else app.cfgToppings.add(id); document.querySelectorAll('#cfgToppings .top-chip').forEach(b => b.classList.toggle('active', app.cfgToppings.has(Number(b.dataset.tid)))); updateConfigCalc(); }
     function toggleCfgExclude(ex) { if (app.cfgExcludes.has(ex)) app.cfgExcludes.delete(ex); else app.cfgExcludes.add(ex); document.querySelectorAll('#cfgExcludes .f-chip').forEach(b => b.classList.toggle('active', app.cfgExcludes.has(b.dataset.ex))); }
@@ -2480,6 +2514,80 @@
       if (app.activeOrder) document.getElementById('trackerDot').classList.add('show');
       loadServerData();
       renderTracker();
+    })();
+  </script>
+  <script>
+    /* D3Motion Choreographed Interactions (Fly-to-Cart, Stagger Reveal, Smooth Price Roll) */
+    (() => {
+      const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function launchFlyToCart(imgEl) {
+        if (reduced() || !imgEl) return;
+        const fab = document.querySelector('.mobile-cart-fab');
+        const target = (fab && fab.offsetParent !== null) ? fab : document.getElementById('cartCountBadge');
+        if (!target) return;
+        const sr = imgEl.getBoundingClientRect();
+        const tr = target.getBoundingClientRect();
+        if (!sr.width || !tr.width) return;
+
+        const ghost = document.createElement('img');
+        ghost.src = imgEl.currentSrc || imgEl.src;
+        ghost.className = 'fly-pizza-ghost';
+        const sx = sr.left + sr.width / 2 - 28;
+        const sy = sr.top + sr.height / 2 - 28;
+        const ex = tr.left + tr.width / 2 - 28;
+        const ey = tr.top + tr.height / 2 - 28;
+        ghost.style.left = sx + 'px';
+        ghost.style.top = sy + 'px';
+        document.body.appendChild(ghost);
+
+        const dx = ex - sx, dy = ey - sy;
+        const arcY = Math.min(dy * 0.5 - 70, -55);
+        const start = performance.now(), dur = 460;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const x = dx * ease;
+          const y = dy * ease + arcY * Math.sin(Math.PI * t);
+          const sc = 1 - 0.58 * ease;
+          ghost.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${sc}) rotate(${ease * 22}deg)`;
+          ghost.style.opacity = String(1 - 0.35 * t);
+          if (t < 1) requestAnimationFrame(tick);
+          else {
+            ghost.remove();
+            target.classList.remove('cart-bump');
+            void target.offsetWidth;
+            target.classList.add('cart-bump');
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      document.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('.p-add-btn');
+        if (addBtn && !addBtn.disabled) {
+          const card = addBtn.closest('.p-card');
+          const img = card && card.querySelector('.p-media img');
+          if (img) launchFlyToCart(img);
+        }
+        if (e.target.closest('#cfgAddBtn')) {
+          const img = document.getElementById('cfgImg');
+          if (img) launchFlyToCart(img);
+        }
+      }, true);
+
+      // Choreographed Stagger Reveal on menu grid updates
+      const grid = document.getElementById('productGrid');
+      if (grid && !reduced()) {
+        new MutationObserver(() => {
+          const cards = grid.querySelectorAll('.p-card');
+          cards.forEach((c, i) => {
+            c.classList.remove('motion-stagger-in');
+            c.style.animationDelay = Math.min(i * 26, 220) + 'ms';
+            c.classList.add('motion-stagger-in');
+          });
+        }).observe(grid, { childList: true });
+      }
     })();
   </script>
 </body>

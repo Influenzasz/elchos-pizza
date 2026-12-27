@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -1088,6 +1088,27 @@
                 grid-template-columns: 1fr !important;
             }
         }
+
+        /* ══ D3MOTION KIOSK CHOREOGRAPHY ══ */
+        @keyframes kioskCardIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .kiosk-card-in { animation: kioskCardIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        @keyframes kioskCartPulse {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .kiosk-cart-pulse { animation: kioskCartPulse 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .kiosk-fly-ghost {
+            position: fixed; z-index: 9999; pointer-events: none;
+            width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--k-primary); box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .kiosk-card-in, .kiosk-cart-pulse { animation: none !important; }
+        }
     </style>
     <link rel="stylesheet" href="/css/ui-system.css" />
 </head>
@@ -1959,5 +1980,55 @@
         }
     </script>
     <script src="/js/ui-system.js"></script>
+    <script>
+        /* D3Motion Kiosk Interactions (Fly-to-Cart + Category Stagger) */
+        (() => {
+            const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.addEventListener('click', (e) => {
+                if (reduced()) return;
+                const btn = e.target.closest('.kiosk-p-add');
+                if (!btn || btn.disabled) return;
+                const card = btn.closest('.kiosk-p-card');
+                const img = card && card.querySelector('img');
+                const target = document.getElementById('kioskPayBtn') || document.querySelector('.kiosk-cart-footer');
+                if (!img || !target) return;
+                const sr = img.getBoundingClientRect(), tr = target.getBoundingClientRect();
+                if (!sr.width || !tr.width) return;
+                const g = document.createElement('img');
+                g.src = img.currentSrc || img.src;
+                g.className = 'kiosk-fly-ghost';
+                const sx = sr.left + sr.width / 2 - 26, sy = sr.top + sr.height / 2 - 26;
+                const dx = (tr.left + tr.width / 2 - 26) - sx, dy = (tr.top + tr.height / 2 - 26) - sy;
+                g.style.left = sx + 'px'; g.style.top = sy + 'px';
+                document.body.appendChild(g);
+                const start = performance.now(), dur = 420;
+                function tick(now) {
+                    const t = Math.min(1, (now - start) / dur);
+                    const ease = 1 - Math.pow(1 - t, 3);
+                    g.style.transform = `translate3d(${dx * ease}px, ${dy * ease - 48 * Math.sin(Math.PI * t)}px, 0) scale(${1 - 0.55 * ease})`;
+                    g.style.opacity = String(1 - 0.3 * t);
+                    if (t < 1) requestAnimationFrame(tick);
+                    else {
+                        g.remove();
+                        target.classList.remove('kiosk-cart-pulse');
+                        void target.offsetWidth;
+                        target.classList.add('kiosk-cart-pulse');
+                    }
+                }
+                requestAnimationFrame(tick);
+            }, true);
+
+            const grid = document.getElementById('kioskProductsGrid');
+            if (grid && !reduced()) {
+                new MutationObserver(() => {
+                    grid.querySelectorAll('.kiosk-p-card').forEach((c, i) => {
+                        c.classList.remove('kiosk-card-in');
+                        c.style.animationDelay = Math.min(i * 24, 190) + 'ms';
+                        c.classList.add('kiosk-card-in');
+                    });
+                }).observe(grid, { childList: true });
+            }
+        })();
+    </script>
 </body>
 </html>
