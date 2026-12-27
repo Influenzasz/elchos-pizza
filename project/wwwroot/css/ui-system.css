@@ -1875,7 +1875,7 @@ html[data-theme="obsidian"] body.ui-themed {
 }
 
 
-/* Vibrant Orange Buttons & Active Controls in Graphite Orange Theme */
+/* Soft Terracotta Orange (#FF7A45) Buttons & Active Controls in Graphite Orange Theme */
 html[data-theme="obsidian"] body.ui-themed .btn-primary,
 html[data-theme="obsidian"] body.ui-themed .kiosk-pay-btn,
 html[data-theme="obsidian"] body.ui-themed .kiosk-p-add,
@@ -1884,15 +1884,15 @@ html[data-theme="obsidian"] body.ui-themed .kiosk-cat-card.active,
 html[data-theme="obsidian"] body.ui-themed .dodo-rep-btn.active,
 html[data-theme="obsidian"] body.ui-themed .sidebar-nav-item.active,
 html[data-theme="obsidian"] body.ui-themed .btn-refresh {
-  background: #FF6B2B !important;
-  color: #FFFFFF !important;
-  border-color: #FF6B2B !important;
+  background: #FF7A45 !important;
+  color: #1A0A03 !important;
+  border-color: #FF7A45 !important;
 }
 html[data-theme="obsidian"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
-  color: #FFFFFF !important;
+  color: #1A0A03 !important;
 }
 html[data-theme="obsidian"] body.ui-themed .btn-primary:hover,
 html[data-theme="obsidian"] body.ui-themed .kiosk-pay-btn:hover,
 html[data-theme="obsidian"] body.ui-themed .kiosk-p-add:hover {
-  background: #FF824A !important;
+  background: #E86B38 !important;
 }
