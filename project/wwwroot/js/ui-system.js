@@ -1,12 +1,10 @@
 // Elcho's Pizza - Shared UI System (Material You 4-Theme Switcher + Sonner + cmdk + NumberFlow)
 (function () {
   const THEME_KEY = 'elchos_m3_theme';
-  const VALID_THEMES = ['obsidian', 'cyber', 'porcelain', 'sage'];
+  const VALID_THEMES = ['obsidian', 'porcelain'];
   const THEME_LABELS = {
     obsidian: 'Тема: Obsidian Ember',
-    cyber: 'Тема: Titanium Cyber',
-    porcelain: 'Тема: Porcelain Light',
-    sage: 'Тема: Sage Light'
+    porcelain: 'Тема: Ч/Б Монохром'
   };
 
   function normalizeTheme(theme) {
@@ -126,11 +124,9 @@
     wrap.id = 'ui-floating-switcher';
     wrap.style.cssText = 'position:fixed;bottom:16px;left:16px;z-index:9990;display:flex;align-items:center;gap:8px;';
     wrap.innerHTML = `
-      <div class="ui-m3-swatches" role="group" aria-label="Тема Material You">
+      <div class="ui-m3-swatches" role="group" aria-label="Тема интерфейса">
         <button class="ui-m3-swatch" data-theme-btn="obsidian" onclick="setElchosTheme('obsidian')" title="Obsidian Ember" style="background:linear-gradient(135deg,#14171F 50%,#FF7849 50%);"></button>
-        <button class="ui-m3-swatch" data-theme-btn="cyber" onclick="setElchosTheme('cyber')" title="Titanium Cyber" style="background:linear-gradient(135deg,#0D1322 50%,#4DE8E0 50%);"></button>
-        <button class="ui-m3-swatch" data-theme-btn="porcelain" onclick="setElchosTheme('porcelain')" title="Porcelain Light" style="background:linear-gradient(135deg,#FAF8F5 50%,#D4451A 50%);"></button>
-        <button class="ui-m3-swatch" data-theme-btn="sage" onclick="setElchosTheme('sage')" title="Sage Light" style="background:linear-gradient(135deg,#F1F5F2 50%,#1B6B50 50%);"></button>
+        <button class="ui-m3-swatch" data-theme-btn="porcelain" onclick="setElchosTheme('porcelain')" title="Ч/Б Монохром" style="background:linear-gradient(135deg,#FFFFFF 50%,#111111 50%);"></button>
       </div>
     `;
     document.body.appendChild(wrap);

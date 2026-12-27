@@ -98,32 +98,32 @@
 
     html[data-theme="porcelain"] {
       color-scheme: light;
-      --md-surface: #F3F4F7;
+      --md-surface: #F4F4F5;
       --md-surface-lowest: #FFFFFF;
-      --md-surface-low: #F8F9FB;
+      --md-surface-low: #FAFAFA;
       --md-surface-container: #FFFFFF;
-      --md-surface-high: #ECEFF5;
-      --md-surface-highest: #E1E6F0;
-      --md-on-surface: #12151C;
-      --md-on-surface-variant: #525B6E;
-      --md-outline: #C6CEDD;
-      --md-outline-variant: rgba(18, 21, 28, 0.08);
-      --md-primary: #D9461F;
+      --md-surface-high: #E4E4E7;
+      --md-surface-highest: #D4D4D8;
+      --md-on-surface: #0A0A0A;
+      --md-on-surface-variant: #3F3F46;
+      --md-outline: #A1A1AA;
+      --md-outline-variant: rgba(10, 10, 10, 0.14);
+      --md-primary: #111111;
       --md-on-primary: #FFFFFF;
-      --md-primary-container: #FFE3DA;
-      --md-on-primary-container: #5C1907;
-      --md-secondary-container: #E4EBF7;
-      --md-on-secondary-container: #1B2A40;
-      --md-tertiary: #0F8A68;
+      --md-primary-container: #E4E4E7;
+      --md-on-primary-container: #0A0A0A;
+      --md-secondary-container: #E4E4E7;
+      --md-on-secondary-container: #0A0A0A;
+      --md-tertiary: #27272A;
       --md-on-tertiary: #FFFFFF;
-      --md-tertiary-container: #D5F5EA;
-      --md-on-tertiary-container: #063D2D;
-      --md-error: #BA1A1A;
-      --md-error-container: #FFDAD6;
-      --md-on-error-container: #410002;
-      --md-scrim: rgba(15, 23, 42, 0.46);
-      --md-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --md-elev-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      --md-tertiary-container: #E4E4E7;
+      --md-on-tertiary-container: #0A0A0A;
+      --md-error: #18181B;
+      --md-error-container: #E4E4E7;
+      --md-on-error-container: #0A0A0A;
+      --md-scrim: rgba(0, 0, 0, 0.55);
+      --md-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --md-elev-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
     }
 
     html[data-theme="sage"] {
@@ -332,9 +332,7 @@
     .swatch:hover { transform: scale(1.12); }
     .swatch.active { border-color: var(--md-on-surface); }
     .swatch[data-set-theme="obsidian"] { background: linear-gradient(135deg, #171B22 50%, #FF7A45 50%); }
-    .swatch[data-set-theme="cyber"] { background: linear-gradient(135deg, #141B29 50%, #5CE1E6 50%); }
-    .swatch[data-set-theme="porcelain"] { background: linear-gradient(135deg, #FFFFFF 50%, #D9461F 50%); }
-    .swatch[data-set-theme="sage"] { background: linear-gradient(135deg, #F1F4F0 50%, #1F6F54 50%); }
+    .swatch[data-set-theme="porcelain"] { background: linear-gradient(135deg, #FFFFFF 50%, #111111 50%); }
 
     /* =====================================================================
        VIEWS & HERO
@@ -981,11 +979,9 @@
             <span class="ms">person</span><span id="authHeaderLabel">Войти</span>
           </button>
 
-          <div class="theme-swatches" role="group" aria-label="Тема Material You">
+          <div class="theme-swatches" role="group" aria-label="Тема интерфейса">
             <button class="swatch active" data-set-theme="obsidian" onclick="setTheme('obsidian')" title="Obsidian Ember"></button>
-            <button class="swatch" data-set-theme="cyber" onclick="setTheme('cyber')" title="Titanium Cyber"></button>
-            <button class="swatch" data-set-theme="porcelain" onclick="setTheme('porcelain')" title="Porcelain Light"></button>
-            <button class="swatch" data-set-theme="sage" onclick="setTheme('sage')" title="Sage Light"></button>
+            <button class="swatch" data-set-theme="porcelain" onclick="setTheme('porcelain')" title="Ч/Б Монохром"></button>
           </div>
         </div>
       </header>

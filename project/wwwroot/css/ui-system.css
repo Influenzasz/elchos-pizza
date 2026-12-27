@@ -1705,3 +1705,141 @@ body.ui-themed .kiosk-cart-badge {
   background: var(--ui-primary) !important;
   color: #FFFFFF !important;
 }
+
+
+/* =====================================================
+   STRICT HIGH-CONTRAST B&W THEME (porcelain) - ALL STATIONS
+   ===================================================== */
+html[data-theme="porcelain"],
+html[data-theme="porcelain"] body.ui-themed {
+  --ui-bg: #F4F4F5 !important;
+  --ui-surface: #FFFFFF !important;
+  --ui-surface-2: #FAFAFA !important;
+  --ui-card: #FFFFFF !important;
+  --ui-fg: #0A0A0A !important;
+  --ui-text: #0A0A0A !important;
+  --ui-muted: #E4E4E7 !important;
+  --ui-text-muted: #3F3F46 !important;
+  --ui-border: #D4D4D8 !important;
+  --ui-primary: #111111 !important;
+  --ui-primary-hover: #27272A !important;
+  --ui-accent: #111111 !important;
+  --k-bg: #F4F4F5 !important;
+  --k-surface: #FFFFFF !important;
+  --k-surface-alt: #FAFAFA !important;
+  --k-text: #0A0A0A !important;
+  --k-muted: #3F3F46 !important;
+  --k-border: #D4D4D8 !important;
+  --k-primary: #111111 !important;
+  --k-primary-dark: #000000 !important;
+  background: #F4F4F5 !important;
+  color: #0A0A0A !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .kds-header,
+html[data-theme="porcelain"] body.ui-themed .pos-header,
+html[data-theme="porcelain"] body.ui-themed .admin-topbar,
+html[data-theme="porcelain"] body.ui-themed .admin-sidebar,
+html[data-theme="porcelain"] body.ui-themed .board-header,
+html[data-theme="porcelain"] body.ui-themed .courier-header,
+html[data-theme="porcelain"] body.ui-themed .kiosk-header {
+  background: #FFFFFF !important;
+  color: #0A0A0A !important;
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .kds-order-card,
+html[data-theme="porcelain"] body.ui-themed .pos-product-card,
+html[data-theme="porcelain"] body.ui-themed .admin-card,
+html[data-theme="porcelain"] body.ui-themed .kpi-card,
+html[data-theme="porcelain"] body.ui-themed .courier-order-card,
+html[data-theme="porcelain"] body.ui-themed .board-card,
+html[data-theme="porcelain"] body.ui-themed .kiosk-p-card {
+  background: #FFFFFF !important;
+  color: #0A0A0A !important;
+  border: 1.5px solid #D4D4D8 !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .status-badge,
+html[data-theme="porcelain"] body.ui-themed .stock-badge-ok,
+html[data-theme="porcelain"] body.ui-themed .stock-badge-low,
+html[data-theme="porcelain"] body.ui-themed .shift-open-pill {
+  background: #E4E4E7 !important;
+  color: #0A0A0A !important;
+  border: 1px solid #111111 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .btn-primary,
+html[data-theme="porcelain"] body.ui-themed .kiosk-pay-btn,
+html[data-theme="porcelain"] body.ui-themed .kiosk-p-add,
+html[data-theme="porcelain"] body.ui-themed .kiosk-type-btn.active,
+html[data-theme="porcelain"] body.ui-themed .dodo-rep-btn.active,
+html[data-theme="porcelain"] body.ui-themed .sidebar-nav-item.active {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active {
+  background: #111111 !important;
+  border-color: #111111 !important;
+}
+html[data-theme="porcelain"] body.ui-themed .kiosk-cat-card.active .kiosk-cat-name {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="porcelain"] body.ui-themed input,
+html[data-theme="porcelain"] body.ui-themed select,
+html[data-theme="porcelain"] body.ui-themed textarea {
+  background: #FFFFFF !important;
+  color: #0A0A0A !important;
+  border: 1.5px solid #A1A1AA !important;
+}
+
+/* =====================================================
+   D3MOTION STATION MICRO-INTERACTIONS (KDS, BOARD, POS, COURIER, ADMIN)
+   ===================================================== */
+@keyframes stationCardSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes boardReadyPop {
+  0% { opacity: 0; transform: scale(0.86); }
+  65% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes softStatusPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 120, 73, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 120, 73, 0); }
+}
+
+.kds-order-card,
+.courier-order-card,
+.kpi-card {
+  animation: stationCardSlide 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.board-ready-item,
+.board-card.ready {
+  animation: boardReadyPop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.pos-product-card {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 140ms ease;
+}
+.pos-product-card:active {
+  transform: scale(0.96);
+}
+.stock-badge-low {
+  animation: softStatusPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kds-order-card,
+  .courier-order-card,
+  .kpi-card,
+  .board-ready-item,
+  .board-card.ready,
+  .stock-badge-low {
+    animation: none !important;
+  }
+}
